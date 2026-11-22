@@ -1,0 +1,787 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Verde Residence 3D Tour</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500;1,6..96,600&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+  /* Layout: full-bleed 3D forest scene; floating navy glass UI — title card top-left, lighting switch top-right, detail panel right, view dock bottom-left. Committed dark UI over a live sky. */
+  :root {
+    --navy: #0b1324;
+    --glass: rgba(10, 17, 32, 0.82);
+    --line: rgba(217, 179, 108, 0.30);
+    --gold: #d9b36c;
+    --gold-soft: #e9cf98;
+    --cream: #f4efe6;
+    --muted: #a4adbe;
+    --display: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
+    --ui: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+    --sky-top: #8fb3d6;
+    --sky-low: #e8eef2;
+    color-scheme: dark;
+  }
+  html, body { height: 100%; }
+  body { margin: 0; background: var(--navy); color: var(--cream); font-family: var(--ui); overflow: hidden; }
+  .stage { position: fixed; inset: 0; background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-low) 64%); }
+  canvas#scene { display: block; width: 100%; height: 100%; touch-action: none; outline: none; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  button:focus-visible, .pin:focus-visible { outline: 2px solid var(--gold-soft); outline-offset: 3px; }
+
+  /* entrance choreography for the UI */
+  .enter { animation: enter 0.9s cubic-bezier(.2,.8,.2,1) both; animation-delay: var(--d, 0s); }
+  @keyframes enter { from { opacity: 0; transform: translateY(14px); filter: blur(4px); } }
+
+  .top {
+    position: fixed; left: 0; right: 0; top: 0;
+    padding-top: calc(env(safe-area-inset-top, 0px) + 14px);
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; flex-wrap: wrap;
+    pointer-events: none;
+  }
+  .brand { pointer-events: auto; background: var(--glass); border: 1px solid var(--line); border-radius: 18px; padding: 14px 20px 14px; backdrop-filter: blur(10px); min-width: 0; }
+  .kicker { font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); }
+  .brand h1 { margin: 4px 0 0; font-family: var(--display); font-weight: 500; font-size: clamp(26px, 3.2vw, 40px); line-height: 1; letter-spacing: -0.01em; }
+  .brand h1 em { font-style: italic; font-weight: 600; color: var(--gold-soft); }
+  .facts { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 4px 0; font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+  .facts span + span::before { content: "/"; margin: 0 10px; color: rgba(217,179,108,0.55); }
+  .facts b { color: var(--cream); font-weight: 500; }
+  .right { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; pointer-events: auto; }
+  .tag { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cream); background: var(--glass); border: 1px solid var(--line); border-radius: 999px; padding: 7px 12px; }
+  .tod { display: flex; gap: 4px; background: var(--glass); border: 1px solid var(--line); border-radius: 999px; padding: 4px; backdrop-filter: blur(10px); }
+  .tod button { border: 0; background: transparent; color: var(--muted); border-radius: 999px; padding: 7px 12px; font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; transition: color .25s, background .25s; }
+  .tod button[aria-pressed="true"] { background: var(--cream); color: var(--navy); }
+  .tod button:hover:not([aria-pressed="true"]) { color: var(--cream); }
+
+  .views {
+    position: fixed; left: max(16px, env(safe-area-inset-left, 0px)); bottom: calc(env(safe-area-inset-bottom, 0px) + 16px);
+    display: flex; gap: 4px; flex-wrap: wrap; align-items: center;
+    background: var(--glass); border: 1px solid var(--line); border-radius: 16px; padding: 6px;
+    backdrop-filter: blur(10px); max-width: calc(100% - 32px);
+  }
+  .seg { position: relative; border: 0; background: transparent; color: var(--muted); padding: 10px 14px; border-radius: 11px; font-size: 14px; font-weight: 600; letter-spacing: 0.01em; transition: color .25s, background .25s; }
+  .seg .n { font-family: var(--mono); font-size: 10.5px; font-weight: 400; opacity: 0.7; margin-right: 6px; }
+  .seg[aria-pressed="true"] { background: var(--gold); color: var(--navy); }
+  .seg:hover:not([aria-pressed="true"]) { color: var(--cream); }
+  .tour { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--gold); color: var(--gold-soft); background: transparent; padding: 9px 14px; border-radius: 11px; font-size: 14px; font-weight: 700; }
+  .tour .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 0 rgba(217,179,108,.7); }
+  .tour[aria-pressed="true"] .dot { animation: ping 1.4s infinite; }
+  @keyframes ping { 70% { box-shadow: 0 0 0 9px rgba(217,179,108,0); } 100% { box-shadow: 0 0 0 0 rgba(217,179,108,0); } }
+
+  .panel {
+    position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); top: calc(env(safe-area-inset-top, 0px) + 112px);
+    width: min(370px, calc(100% - 32px)); max-height: calc(100% - 210px); overflow: auto;
+    background: var(--glass); border: 1px solid var(--line); border-radius: 20px; padding: 22px;
+    backdrop-filter: blur(10px);
+  }
+  .panel.swap > * { animation: enter 0.6s cubic-bezier(.2,.8,.2,1) both; }
+  .panel.swap > *:nth-child(2) { animation-delay: .05s } .panel.swap > *:nth-child(3) { animation-delay: .1s }
+  .panel.swap > *:nth-child(4) { animation-delay: .15s } .panel.swap > *:nth-child(5) { animation-delay: .2s }
+  .eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); }
+  .panel h2 { font-family: var(--display); font-weight: 500; font-size: 38px; line-height: 1.02; margin: 8px 0 10px; letter-spacing: -0.01em; text-wrap: balance; }
+  .panel h2 em { font-style: italic; color: var(--gold-soft); font-weight: 600; }
+  .reveal span { display: inline-block; animation: rise .7s cubic-bezier(.2,.9,.2,1) both; animation-delay: calc(var(--i) * 26ms + .08s); }
+  @keyframes rise { from { opacity: 0; transform: translateY(55%) rotate(5deg); } }
+  .dims { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; font-family: var(--mono); font-size: 12px; color: var(--muted); letter-spacing: 0.04em; font-variant-numeric: tabular-nums; }
+  .dims i { height: 1px; background: var(--muted); position: relative; opacity: .6; }
+  .dims i::before, .dims i::after { content: ""; position: absolute; top: -4px; width: 1px; height: 9px; background: var(--muted); }
+  .dims i::before { left: 0 } .dims i::after { right: 0 }
+  .area { margin-top: 12px; display: flex; align-items: baseline; gap: 10px; }
+  .area b { font-family: var(--display); font-size: 34px; font-weight: 500; font-variant-numeric: tabular-nums; }
+  .area span { font-family: var(--mono); font-size: 12px; color: var(--muted); letter-spacing: .06em; }
+  .panel ul { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 11px; }
+  .panel li { display: grid; grid-template-columns: 26px 1fr; gap: 8px; align-items: baseline; font-size: 15px; line-height: 1.45; }
+  .panel li::before { content: counter(f, decimal-leading-zero); counter-increment: f; font-family: var(--mono); font-size: 11px; color: var(--gold); }
+  .panel ul { counter-reset: f; }
+  .nav { display: flex; gap: 8px; margin-top: 20px; flex-wrap: wrap; }
+  .nav button { flex: 1 1 auto; border: 1px solid var(--line); background: transparent; border-radius: 11px; padding: 10px 12px; font-size: 13.5px; font-weight: 600; transition: border-color .2s, color .2s; }
+  .nav button:hover { border-color: var(--gold); color: var(--gold-soft); }
+  .intro { font-size: 15px; line-height: 1.55; color: var(--cream); margin: 0; }
+  .group { margin-top: 18px; }
+  .group h3 { margin: 0 0 9px; font-family: var(--mono); font-size: 11px; font-weight: 400; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { position: relative; border: 1px solid var(--line); background: transparent; border-radius: 999px; padding: 7px 13px; font-size: 13px; font-weight: 500; transition: border-color .2s, color .2s, transform .2s; }
+  .chip:hover { border-color: var(--gold); color: var(--gold-soft); transform: translateY(-1px); }
+  .agent { margin-top: 20px; padding-top: 14px; border-top: 1px solid rgba(244,239,230,0.1); display: grid; gap: 2px; }
+  .agent .name { font-family: var(--display); font-style: italic; font-size: 20px; }
+  .agent .role { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+
+  .pins { position: fixed; inset: 0; pointer-events: none; }
+  .pin {
+    position: absolute; left: 0; top: 0; pointer-events: none; opacity: 0;
+    transform: translate(-50%, -100%) scale(.6); transform-origin: 50% 100%;
+    transition: opacity .35s, transform .45s cubic-bezier(.2,1.4,.4,1), background .2s, color .2s;
+    background: var(--navy); color: var(--cream); border: 1px solid var(--gold);
+    border-radius: 999px; padding: 6px 12px; font-size: 12.5px; font-weight: 600; white-space: nowrap;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.28);
+  }
+  .pin::after { content: ""; position: absolute; left: 50%; bottom: -7px; width: 1px; height: 7px; background: var(--gold); }
+  .pin.on { opacity: 1; pointer-events: auto; transform: translate(-50%, -100%) scale(1); }
+  .pin:hover { background: var(--gold-soft); color: var(--navy); }
+  .pin.active { background: var(--gold); color: var(--navy); transform: translate(-50%, -100%) scale(1.08); }
+  .hint { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom, 0px) + 86px); font-family: var(--mono); font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--navy); background: rgba(244,239,230,0.88); padding: 7px 14px; border-radius: 999px; pointer-events: none; transition: opacity .6s; }
+
+  @media (max-width: 720px) {
+    .panel { top: auto; bottom: calc(env(safe-area-inset-bottom, 0px) + 80px); max-height: 36%; padding: 16px; }
+    .panel h2 { font-size: 28px; }
+    .views { bottom: calc(env(safe-area-inset-bottom, 0px) + 12px); }
+    .seg .n { display: none; }
+    .tag, .hint { display: none; }
+    .facts { font-size: 11px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .enter, .reveal span, .panel.swap > * { animation: none; }
+    .pin { transition: none; }
+  }
+</style>
+
+<div class="stage" id="stage"><canvas id="scene" tabindex="0" aria-label="Interactive 3D model of the Verde Residence in a forest setting. Drag to orbit, scroll or pinch to zoom, choose a floor and click a room to explore it."></canvas></div>
+<div class="pins" id="pins"></div>
+
+<header class="top">
+  <div class="brand enter" style="--d:.2s">
+    <div class="kicker">3D Listing Tour · Sample work</div>
+    <h1>The Verde <em>Residence</em></h1>
+    <div class="facts"><span><b>3</b> Beds</span><span><b>2</b> Baths</span><span><b>≈200</b> m²</span><span>Carport</span></div>
+  </div>
+  <div class="right enter" style="--d:.45s">
+    <div class="tag">Fictional model</div>
+    <div class="tod" role="group" aria-label="Lighting">
+      <button id="t-day" aria-pressed="true">Day</button>
+      <button id="t-golden" aria-pressed="false">Golden hour</button>
+      <button id="t-night" aria-pressed="false">Night</button>
+    </div>
+  </div>
+</header>
+
+<aside class="panel enter" id="panel" style="--d:.7s" aria-live="polite"></aside>
+
+<nav class="views enter" style="--d:.9s" aria-label="Choose a view">
+  <button class="seg" id="v-exterior" aria-pressed="true"><span class="n">00</span>Exterior</button>
+  <button class="seg" id="v-ground" aria-pressed="false"><span class="n">GF</span>Ground floor</button>
+  <button class="seg" id="v-upper" aria-pressed="false"><span class="n">UF</span>Upper floor</button>
+  <button class="tour" id="tour" aria-pressed="false"><span class="dot"></span><span id="tour-label">Walkthrough</span></button>
+</nav>
+<div class="hint" id="hint">Drag to look around · open a floor · tap any room</div>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// ---------- renderer ----------
+const canvas = document.getElementById("scene");
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+const scene = new THREE.Scene();
+scene.fog = new THREE.Fog(0xe4e9ee, 40, 150);
+const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 400);
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true;
+controls.maxPolarAngle = Math.PI * 0.47;
+controls.minDistance = 4;
+controls.maxDistance = 60;
+controls.autoRotateSpeed = 0.45;
+
+const hemi = new THREE.HemisphereLight(0xffffff, 0x8f8571, 1.15);
+scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xfff0dc, 2.3);
+sun.position.set(14, 22, 16);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -22, right: 22, top: 22, bottom: -22, near: 1, far: 80 });
+sun.shadow.bias = -0.0004;
+scene.add(sun);
+
+// ---------- helpers ----------
+const mats = new Map();
+function mat(color, o = {}) {
+  const key = color + JSON.stringify(o);
+  if (!mats.has(key)) mats.set(key, new THREE.MeshStandardMaterial({ color, roughness: 0.8, ...o }));
+  return mats.get(key);
+}
+/** Box from min/max bounds (metres). */
+function B(parent, x0, x1, y0, y1, z0, z1, color, o = {}) {
+  const { cast = true, receive = true, ...m } = o;
+  const mesh = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, y1 - y0, z1 - z0), m.material || mat(color, m));
+  mesh.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
+  mesh.castShadow = cast; mesh.receiveShadow = receive;
+  parent.add(mesh);
+  return mesh;
+}
+function cyl(parent, x, y0, y1, z, r, color, o = {}) {
+  const mesh = new THREE.Mesh(new THREE.CylinderGeometry(r, r, y1 - y0, 32), mat(color, o));
+  mesh.position.set(x, (y0 + y1) / 2, z); mesh.castShadow = true; mesh.receiveShadow = true;
+  parent.add(mesh); return mesh;
+}
+function rod(parent, a, b, r, color) {
+  const A = new THREE.Vector3(...a), Bv = new THREE.Vector3(...b);
+  const mesh = new THREE.Mesh(new THREE.CylinderGeometry(r, r, A.distanceTo(Bv), 10), mat(color, { roughness: 0.4 }));
+  mesh.position.copy(A).add(Bv).multiplyScalar(0.5);
+  mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), Bv.clone().sub(A).normalize());
+  mesh.castShadow = true; parent.add(mesh); return mesh;
+}
+// seeded random so the forest is the same for every visitor
+let seed = 7;
+const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+
+const glass = new THREE.MeshStandardMaterial({ color: 0xb8cfe0, roughness: 0.05, metalness: 0.1, transparent: true, opacity: 0.32 });
+const windowMat = new THREE.MeshStandardMaterial({ color: 0xc7dbea, emissive: 0xffc97a, emissiveIntensity: 0.15, roughness: 0.15 });
+const pendantMat = new THREE.MeshStandardMaterial({ color: 0x8a8f96, emissive: 0xffd9a0, emissiveIntensity: 0.6, roughness: 0.1, transparent: true, opacity: 0.85 });
+
+const P = {
+  marble: "#d9d7d2", wood: "#9a6a44", oak: "#b08a63", wall: "#ece8e1", sage: "#5e6c56", sageDark: "#45523f",
+  black: "#1d1f22", sofa: "#7d8086", linen: "#e6e1d8", stone: "#575b60", beige: "#d6c6aa",
+  white: "#f1efeb", mustard: "#c79f35", tile: "#cdc9c2", lawn: "#6c8a4b", leaf: "#4f7a3e",
+};
+
+const ground = new THREE.Group();          // ground-floor rooms
+const upper = new THREE.Group();           // upper-floor rooms
+upper.position.y = 3;
+const shell = new THREE.Group();           // exterior envelope (lifts off like a lid)
+const yard = new THREE.Group();            // carport + garden
+const site = new THREE.Group();            // lawn, road, forest, sky props
+scene.add(ground, upper, shell, yard, site);
+
+// ---------- rooms ----------
+const H = 2.7;
+const ROOMS = [
+  { id: "living", name: "Living Room", floor: 0, x: [0, 6], z: [0, 5], fl: P.marble, open: ["n", "w"], accent: { e: P.sage },
+    win: [{ s: "s", a: 1, b: 5.2, y0: 0.3, y1: 2.5 }],
+    features: ["Sage-green feature wall with a floating TV console", "Linear ceiling lights and warm cove lighting", "Marble-look porcelain floors", "Floor-to-ceiling windows with sheer and olive curtains"] },
+  { id: "dining", name: "Dining Area", floor: 0, x: [0, 6], z: [-2.5, 0], fl: P.marble, open: ["n", "s"],
+    features: ["Marble-top table for four", "Smoked-glass globe pendant lights", "Open to the living room and kitchen"] },
+  { id: "kitchen", name: "Kitchen", floor: 0, x: [0, 6], z: [-6, -2.5], fl: P.marble, open: ["s"],
+    win: [{ s: "n", a: 0.6, b: 2.0, y0: 1.5, y1: 2.4 }],
+    features: ["Sage-green base cabinets with wood-grain uppers", "Stainless steel range and hood", "Glass-front display cabinets with strip lighting", "L-shaped counter with a breakfast return"] },
+  { id: "entry", name: "Entry & Staircase", floor: 0, x: [-3, 0], z: [1, 5], fl: P.marble, open: ["e"],
+    win: [{ s: "s", a: -1.4, b: -0.4, y0: 0, y1: 2.3, door: true }],
+    features: ["Wood treads with black steel balusters", "Step lights on every flight", "Lit glass-front storage under the stairs"] },
+  { id: "gbath", name: "Guest Bathroom", floor: 0, x: [-3, 0], z: [-1.5, 1], fl: P.tile, wall: P.tile,
+    features: ["Glass-enclosed rain shower", "Matte-black fixtures", "Floating vanity with vessel sink"] },
+  { id: "bed1", name: "Guest Bedroom", floor: 0, x: [-3, 0], z: [-6, -1.5], fl: P.wood,
+    win: [{ s: "w", a: -4.8, b: -3.2, y0: 0.9, y1: 2.2 }, { s: "n", a: -2.2, b: -1.2, y0: 0.9, y1: 2.2 }],
+    features: ["Upholstered queen bed", "Wall-mounted TV with floating shelves", "Split-type air conditioning", "Two windows with wooden blinds"] },
+  { id: "hall", name: "Hallway & Landing", floor: 1, x: [-3, 1.5], z: [-1, 5], fl: P.wood, skipFloor: true,
+    win: [{ s: "s", a: -1.8, b: 0.6, y0: 0.4, y1: 2.5 }],
+    features: ["Long gallery hallway with framed art", "Warm wood-look floors", "Window seat at the end of the hall", "Open stairwell with timber handrail"] },
+  { id: "master", name: "Master Bedroom", floor: 1, x: [1.5, 6.4], z: [-1, 5.4], fl: P.wood,
+    win: [{ s: "s", a: 1.9, b: 6.0, y0: 0.1, y1: 2.6 }],
+    features: ["Wood-slat feature wall with a floating TV console", "Built-in study desk and display shelving", "Floor-to-ceiling windows with sheer curtains", "Opens to a walk-in closet and ensuite"] },
+  { id: "closet", name: "Walk-in Closet", floor: 1, x: [1.5, 4], z: [-6, -1], fl: P.wood,
+    features: ["Lit glass-front cabinets", "Open hanging rails and shelving", "Connects the bedroom to the ensuite"] },
+  { id: "ensuite", name: "Master Ensuite", floor: 1, x: [4, 6.4], z: [-6, -1], fl: P.tile, wall: P.tile, accent: { n: P.mustard },
+    win: [{ s: "e", a: -5.2, b: -4.2, y0: 1.5, y1: 2.4 }],
+    features: ["Mustard accent wall with a vessel-sink vanity", "Walk-in glass shower", "Brass pendant lights"] },
+  { id: "bed2", name: "Bedroom 2", floor: 1, x: [-3, 1.5], z: [-6, -1], fl: P.wood,
+    win: [{ s: "w", a: -4.6, b: -2.4, y0: 0.8, y1: 2.3 }],
+    features: ["Queen bed with upholstered headboard", "Built-in wardrobe", "Large west-facing window"] },
+];
+const byId = Object.fromEntries(ROOMS.map((r) => [r.id, r]));
+
+function wallPlane(g, r, side, color) {
+  const [x0, x1] = r.x, [z0, z1] = r.z;
+  const len = side === "n" || side === "s" ? x1 - x0 : z1 - z0;
+  // single-sided planes face into the room, so outer walls vanish when seen from outside (dollhouse view)
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(len, H), mat(color, { side: THREE.FrontSide }));
+  const p = { n: [(x0 + x1) / 2, z0, 0], s: [(x0 + x1) / 2, z1, Math.PI], w: [x0, (z0 + z1) / 2, Math.PI / 2], e: [x1, (z0 + z1) / 2, -Math.PI / 2] }[side];
+  m.position.set(p[0], H / 2, p[1]); m.rotation.y = p[2]; m.receiveShadow = true;
+  g.add(m);
+}
+function windowPane(g, r, w) {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w.b - w.a, w.y1 - w.y0), w.door ? mat(P.black) : windowMat);
+  const cy = (w.y0 + w.y1) / 2, c = (w.a + w.b) / 2, off = 0.01;
+  if (w.s === "n") m.position.set(c, cy, r.z[0] + off);
+  if (w.s === "s") { m.position.set(c, cy, r.z[1] - off); m.rotation.y = Math.PI; }
+  if (w.s === "w") { m.position.set(r.x[0] + off, cy, c); m.rotation.y = Math.PI / 2; }
+  if (w.s === "e") { m.position.set(r.x[1] - off, cy, c); m.rotation.y = -Math.PI / 2; }
+  g.add(m);
+}
+
+const pickers = [];
+const roomLights = [];
+for (const r of ROOMS) {
+  const g = r.floor ? upper : ground;
+  if (!r.skipFloor) r.floorMesh = B(g, r.x[0], r.x[1], -0.14, 0, r.z[0], r.z[1], r.fl, { cast: false, material: new THREE.MeshStandardMaterial({ color: r.fl, roughness: 0.55 }) });
+  for (const s of ["n", "s", "w", "e"]) if (!r.open?.includes(s)) wallPlane(g, r, s, r.accent?.[s] || r.wall || P.wall);
+  for (const w of r.win || []) windowPane(g, r, w);
+  const pick = new THREE.Mesh(new THREE.BoxGeometry(r.x[1] - r.x[0], H, r.z[1] - r.z[0]), new THREE.MeshBasicMaterial({ visible: false }));
+  pick.position.set((r.x[0] + r.x[1]) / 2, H / 2, (r.z[0] + r.z[1]) / 2);
+  pick.userData.room = r; pick.userData.static = true;
+  g.add(pick); pickers.push(pick);
+  r.center = new THREE.Vector3((r.x[0] + r.x[1]) / 2, r.floor * 3, (r.z[0] + r.z[1]) / 2);
+  r.area = (r.x[1] - r.x[0]) * (r.z[1] - r.z[0]);
+  const lamp = new THREE.PointLight(0xffc98a, 0, 7, 1.6);
+  lamp.position.set(r.center.x, 2.3, r.center.z);
+  g.add(lamp); roomLights.push(lamp);
+}
+// hall floor leaves a void over the stairs
+byId.hall.floorMesh = B(upper, -1.8, 1.5, -0.14, 0, -1, 5, P.wood, { cast: false, material: new THREE.MeshStandardMaterial({ color: P.wood, roughness: 0.55 }) });
+const hallBack = B(upper, -3, -1.8, -0.14, 0, -1, 1.4, P.wood, { cast: false, material: byId.hall.floorMesh.material });
+
+// ---------- furniture ----------
+B(ground, 1.4, 5.0, 0, 0.02, 1.0, 4.2, "#bdb6aa", { cast: false });
+B(ground, 0.5, 1.4, 0, 0.45, 0.9, 4.3, P.sofa); B(ground, 0.3, 0.6, 0, 0.95, 0.9, 4.3, P.sofa);
+B(ground, 1.4, 2.6, 0, 0.45, 3.4, 4.3, P.sofa);
+B(ground, 0.6, 1.3, 0.45, 0.62, 1.1, 1.6, P.linen); B(ground, 0.6, 1.3, 0.45, 0.62, 2.9, 3.4, P.linen);
+cyl(ground, 3.0, 0, 0.42, 2.6, 0.55, "#2a2c30", { roughness: 0.15, metalness: 0.3 });
+cyl(ground, 3.0, 0, 0.36, 2.6, 0.22, "#b8913f", { metalness: 0.8, roughness: 0.3 });
+B(ground, 5.55, 6, 0.2, 0.62, 1.0, 4.0, P.oak);
+B(ground, 5.93, 5.98, 1.05, 1.95, 1.4, 3.6, P.black, { roughness: 0.3 });
+B(ground, 5.85, 6, 2.05, 2.1, 1.2, 3.8, P.oak);
+cyl(ground, 0.5, 0, 0.5, 4.6, 0.2, "#d8d2c8"); B(ground, 0.3, 0.7, 0.5, 1.3, 4.4, 4.8, P.leaf, { roughness: 1 });
+B(ground, 2.0, 4.2, 0.72, 0.78, -1.75, -0.75, "#e9e6e0", { roughness: 0.3 });
+for (const x of [2.15, 4.05]) for (const z of [-1.65, -0.85]) B(ground, x - 0.03, x + 0.03, 0, 0.72, z - 0.03, z + 0.03, P.black);
+for (const [x, z, dz] of [[2.6, -2.2, -1], [3.6, -2.2, -1], [2.6, -0.3, 1], [3.6, -0.3, 1]]) {
+  B(ground, x - 0.25, x + 0.25, 0.42, 0.48, z - 0.25, z + 0.25, P.sageDark);
+  B(ground, x - 0.25, x + 0.25, 0.48, 1.0, dz < 0 ? z - 0.25 : z + 0.19, dz < 0 ? z - 0.19 : z + 0.25, P.sageDark);
+}
+for (const x of [2.5, 3.1, 3.7]) {
+  const s = new THREE.Mesh(new THREE.SphereGeometry(0.13, 24, 16), pendantMat);
+  s.position.set(x, 1.95, -1.25); ground.add(s);
+  rod(ground, [x, 2.08, -1.25], [x, 2.7, -1.25], 0.008, P.black);
+}
+B(ground, 0.2, 4.9, 0, 0.88, -6, -5.4, P.sage);
+B(ground, 0.2, 4.9, 0.88, 0.93, -6, -5.35, "#2f3133", { roughness: 0.35 });
+B(ground, 2.6, 3.4, 0, 0.9, -5.98, -5.36, "#b9bcbf", { metalness: 0.7, roughness: 0.3 });
+B(ground, 2.6, 3.4, 1.6, 1.9, -6, -5.5, "#b9bcbf", { metalness: 0.7, roughness: 0.3 });
+B(ground, 0.2, 2.5, 1.5, 2.5, -6, -5.68, P.oak); B(ground, 3.5, 4.9, 1.5, 2.5, -6, -5.68, P.oak);
+B(ground, 4.95, 5.95, 0, 2.2, -6, -5.3, "#2b2e31", { roughness: 0.4 });
+B(ground, 5.4, 6, 0, 0.88, -5.2, -3.2, P.sage); B(ground, 5.35, 6, 0.88, 0.93, -5.2, -3.2, "#2f3133");
+for (let i = 0; i < 15; i++) {
+  const z = 4.8 - i * 0.22;
+  B(ground, -3, -1.85, i * 0.2 + 0.14, (i + 1) * 0.2, z - 0.22, z, P.wood);
+  B(ground, -3, -1.85, i * 0.2, i * 0.2 + 0.14, z - 0.22, z - 0.2, P.white, { cast: false });
+}
+B(ground, -1.88, -1.82, 0, 3, 1.4, 4.8, P.black, { cast: false, material: glass });
+for (let i = 0; i < 15; i += 2) { const z = 4.8 - i * 0.22 - 0.11; rod(ground, [-1.85, (i + 1) * 0.2, z], [-1.85, (i + 1) * 0.2 + 0.9, z], 0.012, P.black); }
+rod(ground, [-1.85, 1.1, 4.8], [-1.85, 4.1, 1.5], 0.035, P.wood);
+B(ground, -2.95, -2.2, 0, 1.4, 1.1, 1.5, "#2c3035", { roughness: 0.3 });
+B(ground, -1.6, -0.2, 0, 0.9, 4.6, 4.98, P.oak);
+B(ground, -3, -1.9, 0, 2.1, -1.5, -0.3, P.black, { material: glass, cast: false });
+B(ground, -0.55, 0, 0.6, 0.85, -0.9, 0.2, "#bdbab2");
+cyl(ground, -0.3, 0.85, 1.0, -0.35, 0.2, P.white, { roughness: 0.2 });
+B(ground, -1.5, -1.1, 0, 0.42, 0.25, 0.95, P.white, { roughness: 0.2 }); B(ground, -1.5, -1.1, 0.42, 0.85, 0.75, 0.95, P.white);
+B(ground, -3, -2.9, 0, 1.25, -4.7, -2.9, "#b9b1a6");
+B(ground, -2.9, -0.95, 0.15, 0.55, -4.6, -3.0, "#cfc8bd");
+B(ground, -2.5, -0.95, 0.55, 0.62, -4.62, -2.98, "#9a948d");
+B(ground, -2.9, -2.4, 0.55, 0.72, -4.4, -3.2, P.linen);
+B(ground, -0.06, 0, 1.0, 1.7, -4.4, -3.2, P.black); B(ground, -0.35, 0, 0.35, 0.45, -4.5, -3.1, "#e7e3dc");
+B(ground, -2.6, -1.4, 2.25, 2.55, -5.98, -5.75, P.white);
+B(ground, -2.7, -0.6, 0, 0.02, -5.2, -2.3, "#c9c2b5", { cast: false });
+for (let i = 0; i < 4; i++) B(upper, 1.46, 1.5, 1.1, 1.8, 0.2 + i * 1.0, 0.8 + i * 1.0, i % 2 ? "#c9b48c" : "#8c97a3", { cast: false });
+B(upper, -1.6, 0.4, 0, 0.45, 4.5, 4.98, P.oak);
+B(upper, -1.85, -1.79, 0, 1.0, 1.4, 4.8, P.black, { material: glass, cast: false });
+rod(upper, [-1.82, 1.0, 1.4], [-1.82, 1.0, 4.8], 0.03, P.wood);
+B(upper, 1.5, 1.6, 0, 1.3, 0.2, 2.6, "#9b8f83");
+B(upper, 1.6, 3.7, 0.2, 0.58, 0.3, 2.5, "#e8e4dd");
+B(upper, 2.6, 3.7, 0.58, 0.66, 0.28, 2.52, "#8d8a85");
+B(upper, 1.6, 2.1, 0.58, 0.78, 0.4, 2.4, P.linen);
+for (let i = 0; i < 18; i++) B(upper, 6.3, 6.38, 0, H, -0.9 + i * 0.28, -0.76 + i * 0.28, P.oak, { cast: false });
+B(upper, 5.85, 6.3, 0.25, 0.65, 0.2, 3.0, P.oak); B(upper, 6.24, 6.29, 1.0, 1.8, 0.6, 2.6, P.black, { roughness: 0.3 });
+B(upper, 4.6, 6.2, 0.74, 0.79, 4.4, 5.0, "#cfc9bf"); B(upper, 4.6, 6.2, 1.5, 2.4, 4.9, 5.3, P.oak);
+B(upper, 2.2, 5.2, 0, 0.02, 0.0, 3.6, "#cfc7ba", { cast: false });
+B(upper, 1.5, 2.1, 0, 2.5, -5.9, -1.2, P.oak);
+B(upper, 2.1, 2.14, 0.3, 2.3, -5.6, -1.6, "#2b3036", { roughness: 0.15, emissive: "#3a2f20", emissiveIntensity: 0.4 });
+B(upper, 1.7, 3.9, 0, 2.5, -6, -5.45, P.oak);
+B(upper, 3.0, 3.6, 0, 0.85, -3.8, -2.4, "#cdbfa9");
+B(upper, 5.85, 6.4, 0.6, 0.85, -3.6, -2.2, "#bdbab2");
+cyl(upper, 6.1, 0.85, 1.0, -2.9, 0.2, P.white, { roughness: 0.2 });
+for (const z of [-3.2, -2.6]) { cyl(upper, 6.0, 1.6, 1.9, z, 0.03, "#c9a24a", { metalness: 0.9, roughness: 0.3 }); rod(upper, [6.0, 1.9, z], [6.0, 2.7, z], 0.006, P.black); }
+B(upper, 4.0, 5.1, 0, 2.1, -6, -4.6, P.black, { material: glass, cast: false });
+B(upper, 4.3, 4.7, 0, 0.42, -2.1, -1.4, P.white, { roughness: 0.2 }); B(upper, 4.3, 4.7, 0.42, 0.85, -1.25, -1.05, P.white);
+B(upper, -3, -2.9, 0, 1.2, -4.9, -3.1, "#a9a39b");
+B(upper, -2.9, -0.9, 0.15, 0.55, -4.8, -3.2, "#e5e0d8");
+B(upper, -2.4, -0.9, 0.55, 0.62, -4.82, -3.18, "#7f8c86");
+B(upper, 0.8, 1.5, 0, 2.4, -5.9, -3.4, P.oak);
+B(upper, -2.4, -0.4, 0, 0.02, -5.4, -2.0, "#cfc8bd", { cast: false });
+
+// ---------- exterior envelope ----------
+B(shell, -3.03, 6.03, 0, 3, -6.03, 5.03, P.beige);
+B(shell, -3.05, 6.05, 2.96, 3.1, -6.05, 5.05, P.white);
+B(shell, 1, 5.2, 0.3, 2.5, 5.03, 5.06, P.black, { material: windowMat, cast: false });
+B(shell, -1.4, -0.4, 0, 2.3, 5.03, 5.06, P.black);
+B(shell, -3.03, 1.5, 2.8, 6.1, -6.03, 5.02, P.stone, { roughness: 0.9 });
+B(shell, -1.9, 0.6, 3.5, 5.6, 5.02, 5.05, P.black, { material: windowMat, cast: false });
+B(shell, -3, 1.5, 3.1, 3.2, 5, 5.9, P.white);
+B(shell, -3, 1.5, 3.2, 4.2, 5.86, 5.9, P.black, { material: glass, cast: false });
+B(shell, 1.48, 6.43, 2.8, 6.5, -6.03, 5.44, P.white);
+B(shell, 1.75, 6.15, 3.35, 6.25, 5.44, 5.47, P.black);
+for (let i = 0; i < 4; i++) B(shell, 1.9 + i * 1.07, 2.85 + i * 1.07, 3.5, 6.1, 5.47, 5.5, P.black, { material: windowMat, cast: false });
+B(shell, -3, 1.5, 6.1, 6.25, -6, 5, P.white);
+// side and back windows so the house glows from every angle at night
+B(shell, 6.03, 6.06, 1.5, 2.4, -5.2, -4.2, P.black, { material: windowMat, cast: false });
+B(shell, -3.06, -3.03, 0.9, 2.2, -4.8, -3.2, P.black, { material: windowMat, cast: false });
+B(shell, -3.06, -3.03, 3.8, 5.3, -4.6, -2.4, P.black, { material: windowMat, cast: false });
+B(shell, 6.43, 6.46, 3.6, 5.8, -0.6, 3.8, P.black, { material: windowMat, cast: false });
+
+// ---------- yard: carport & garden ----------
+B(site, -6.4, -3, -0.15, -0.05, -4.5, 8.6, "#c3c0b9", { cast: false });
+B(yard, -6.4, -3, 2.95, 3.12, -4.5, 5.6, P.white);
+B(yard, -6.5, -6.3, 0, 2.95, -4.5, 2.5, P.black);
+for (let i = 0; i < 22; i++) B(yard, -6.32, -6.22, 0, 2.95, -4.4 + i * 0.32, -4.3 + i * 0.32, "#35383c");
+for (let i = 0; i < 4; i++) B(yard, -1.6, -0.2, -0.12 + i * 0.03, -0.04 + i * 0.03, 5.3 + i * 0.85, 5.95 + i * 0.85, "#d4d1ca");
+const bush = (x, z, s) => { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(s, 1), mat(P.leaf, { flatShading: true, roughness: 1 })); m.position.set(x, s * 0.6, z); m.castShadow = true; yard.add(m); };
+[[0.5, 6.2, 0.6], [1.6, 6.6, 0.5], [3.4, 6.3, 0.7], [5.2, 6.8, 0.55], [-2.6, 6.4, 0.5], [-2.2, 7.4, 0.4]].forEach((b) => bush(...b));
+cyl(yard, -2.4, 0, 2.6, 6.0, 0.08, "#6b5a46");
+for (let i = 0; i < 6; i++) { const a = (i / 6) * Math.PI * 2; rod(yard, [-2.4, 2.6, 6.0], [-2.4 + Math.cos(a) * 0.9, 2.3, 6.0 + Math.sin(a) * 0.9], 0.07, "#5c8a45"); }
+// garden path lights (glow at dusk and night)
+const bollardMat = new THREE.MeshStandardMaterial({ color: 0x2a2c30, emissive: 0xffc27a, emissiveIntensity: 0 });
+for (const z of [5.6, 6.5, 7.4, 8.2]) for (const x of [-1.9, 0.1]) { const b = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.5, 12), bollardMat); b.position.set(x, 0.1, z); yard.add(b); }
+
+// ---------- site: lawn, road, forest, mountains, clouds ----------
+const lawn = new THREE.Mesh(new THREE.CircleGeometry(160, 64), mat(P.lawn, { roughness: 1 }));
+lawn.rotation.x = -Math.PI / 2; lawn.position.y = -0.15; lawn.receiveShadow = true; site.add(lawn);
+B(site, -80, 80, -0.15, -0.13, 9.5, 17, "#8f8e8a", { cast: false });
+B(site, -80, 80, -0.15, -0.05, 8.6, 9.5, "#c9c6bf", { cast: false });
+for (let i = -16; i < 16; i++) B(site, i * 5, i * 5 + 2.2, -0.13, -0.12, 13.15, 13.35, "#e9e4d6", { cast: false, receive: false });
+
+const trees = [];
+function plant(x, z) {
+  const pine = rnd() < 0.55;
+  trees.push({ x, z, pine, s: (pine ? 0.9 : 0.8) + rnd() * 0.9, ry: rnd() * 6.28, ph: rnd() * 6.28, d: Math.hypot(x, z) });
+}
+// both sides of the lot and the woods behind; the street side stays open
+for (let i = 0; i < 520 && trees.length < 300; i++) {
+  const x = (rnd() - 0.5) * 140, z = -90 + rnd() * 98;
+  if (z > 7) continue;
+  if (Math.abs(x) < 10.5 && z > -11) continue;
+  if (Math.abs(x) < 16 && z > -9 && rnd() < 0.5) continue;
+  plant(x, z);
+}
+// a softer row framing each side of the house
+for (let k = 0; k < 14; k++) { plant(-10.5 - rnd() * 4, 6 - k * 1.6 - rnd()); plant(10.5 + rnd() * 4, 6 - k * 1.6 - rnd()); }
+
+const pineTrunkG = new THREE.CylinderGeometry(0.12, 0.2, 1.4, 7).translate(0, 0.7, 0);
+const pineTopG = new THREE.ConeGeometry(1.25, 3.8, 8).translate(0, 3.0, 0);
+const broadTrunkG = new THREE.CylinderGeometry(0.13, 0.22, 2.0, 7).translate(0, 1.0, 0);
+const broadTopG = new THREE.IcosahedronGeometry(1.5, 1).translate(0, 3.1, 0);
+const pines = trees.filter((t) => t.pine), broads = trees.filter((t) => !t.pine);
+function forestMesh(geo, color, list, flat) {
+  const m = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.95, flatShading: flat }), list.length);
+  m.castShadow = true; m.receiveShadow = true;
+  const c = new THREE.Color();
+  list.forEach((t, i) => m.setColorAt(i, c.set(color).offsetHSL((rnd() - 0.5) * 0.04, (rnd() - 0.5) * 0.1, (rnd() - 0.5) * 0.08)));
+  site.add(m); return m;
+}
+const F = [
+  [forestMesh(pineTrunkG, "#5b4636", pines, false), pines, 0.35],
+  [forestMesh(pineTopG, "#2f5a3a", pines, true), pines, 1],
+  [forestMesh(broadTrunkG, "#6a5240", broads, false), broads, 0.35],
+  [forestMesh(broadTopG, "#557d3f", broads, true), broads, 1],
+];
+const dummy = new THREE.Object3D();
+function updateForest(t, intro) {
+  for (const [mesh, list, swayK] of F) {
+    list.forEach((tr, i) => {
+      const grow = intro === null ? 1 : easeOutBack(clamp((intro - 0.2 - tr.d / 70) / 1.1));
+      const sw = reduce ? 0 : Math.sin(t * 0.9 + tr.ph) * 0.03 * swayK;
+      dummy.position.set(tr.x, -0.15, tr.z);
+      dummy.rotation.set(sw, tr.ry, sw * 0.6);
+      dummy.scale.setScalar(Math.max(0.001, tr.s * grow));
+      dummy.updateMatrix();
+      mesh.setMatrixAt(i, dummy.matrix);
+    });
+    mesh.instanceMatrix.needsUpdate = true;
+  }
+}
+// distant ridgeline
+for (let i = 0; i < 9; i++) {
+  const m = new THREE.Mesh(new THREE.ConeGeometry(28 + rnd() * 24, 22 + rnd() * 20, 6), mat("#6f8197", { flatShading: true, roughness: 1 }));
+  m.position.set(-130 + i * 32 + rnd() * 10, 6, -150 - rnd() * 20); m.rotation.y = rnd(); site.add(m);
+}
+// drifting clouds
+const clouds = [];
+const cloudMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, transparent: true, opacity: 0.92 });
+for (let i = 0; i < 9; i++) {
+  const g = new THREE.Group();
+  for (let k = 0; k < 5; k++) { const s = new THREE.Mesh(new THREE.SphereGeometry(2.2 + rnd() * 2, 12, 10), cloudMat); s.position.set(k * 2.6 - 5, rnd() * 1.4, rnd() * 2); s.scale.y = 0.55; g.add(s); }
+  g.position.set(-120 + rnd() * 240, 32 + rnd() * 10, -110 + rnd() * 90);
+  site.add(g); clouds.push(g);
+}
+// fireflies (night only)
+const FF = 140, ffPos = new Float32Array(FF * 3), ffSeed = [];
+for (let i = 0; i < FF; i++) ffSeed.push([(rnd() - 0.5) * 60, 0.4 + rnd() * 3, -40 + rnd() * 46, rnd() * 6.28]);
+const ffGeo = new THREE.BufferGeometry(); ffGeo.setAttribute("position", new THREE.BufferAttribute(ffPos, 3));
+const ffMat = new THREE.PointsMaterial({ color: 0xffe08a, size: 0.16, transparent: true, opacity: 0, depthWrite: false });
+site.add(new THREE.Points(ffGeo, ffMat));
+
+// selected-room pulse ring
+const ring = new THREE.Mesh(new THREE.RingGeometry(0.92, 1, 64), new THREE.MeshBasicMaterial({ color: 0xd9b36c, transparent: true, opacity: 0, depthWrite: false }));
+ring.rotation.x = -Math.PI / 2; scene.add(ring);
+
+// ---------- lighting moods ----------
+const MOODS = {
+  day: { top: "#8fb3d6", low: "#e8eef2", fog: "#e1e8ee", sun: "#fff0dc", sunI: 2.3, sunPos: [14, 22, 16], hemi: 1.15, win: 0.15, room: 0, ff: 0, cloud: 0.92, exp: 1.05 },
+  golden: { top: "#40527c", low: "#f3b27a", fog: "#e9b98f", sun: "#ffb169", sunI: 2.0, sunPos: [26, 8, 10], hemi: 0.62, win: 0.9, room: 2.2, ff: 0.15, cloud: 0.85, exp: 1.1 },
+  night: { top: "#060a18", low: "#1b2648", fog: "#121a30", sun: "#8ea8ff", sunI: 0.35, sunPos: [-12, 24, -8], hemi: 0.16, win: 2.2, room: 5.5, ff: 0.95, cloud: 0.25, exp: 1.2 },
+};
+const cur = { ...MOODS.day, top: new THREE.Color(MOODS.day.top), low: new THREE.Color(MOODS.day.low), fog: new THREE.Color(MOODS.day.fog), sun: new THREE.Color(MOODS.day.sun), sunPos: new THREE.Vector3(...MOODS.day.sunPos) };
+let mood = "day";
+const stage = document.getElementById("stage");
+function applyMood(k) {
+  const m = MOODS[mood];
+  for (const key of ["sunI", "hemi", "win", "room", "ff", "cloud", "exp"]) cur[key] += (m[key] - cur[key]) * k;
+  cur.top.lerp(new THREE.Color(m.top), k); cur.low.lerp(new THREE.Color(m.low), k);
+  cur.fog.lerp(new THREE.Color(m.fog), k); cur.sun.lerp(new THREE.Color(m.sun), k);
+  cur.sunPos.lerp(new THREE.Vector3(...m.sunPos), k);
+  stage.style.setProperty("--sky-top", "#" + cur.top.getHexString());
+  stage.style.setProperty("--sky-low", "#" + cur.low.getHexString());
+  scene.fog.color.copy(cur.fog);
+  sun.color.copy(cur.sun); sun.intensity = cur.sunI; sun.position.copy(cur.sunPos);
+  hemi.intensity = cur.hemi;
+  windowMat.emissiveIntensity = cur.win; pendantMat.emissiveIntensity = 0.6 + cur.win * 0.6;
+  bollardMat.emissiveIntensity = cur.room * 0.5;
+  for (const l of roomLights) l.intensity = cur.room;
+  ffMat.opacity = cur.ff; cloudMat.opacity = cur.cloud;
+  renderer.toneMappingExposure = cur.exp;
+}
+for (const id of ["day", "golden", "night"]) {
+  document.getElementById("t-" + id).addEventListener("click", () => {
+    mood = id;
+    for (const o of ["day", "golden", "night"]) document.getElementById("t-" + o).setAttribute("aria-pressed", String(o === id));
+    if (reduce) applyMood(1);
+  });
+}
+
+// ---------- views, flights, lifts ----------
+const VIEWS = {
+  exterior: { pos: [16, 8.5, 22], tgt: [0, 2.6, 0] },
+  ground: { pos: [8, 15, 15], tgt: [1.2, 0, -0.6] },
+  upper: { pos: [8, 18, 15], tgt: [1.5, 3, -0.4] },
+};
+const clamp = (t) => Math.min(1, Math.max(0, t));
+const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+function easeOutBack(t) { const c1 = 1.5, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); }
+// on wide screens, slide the house left so the detail panel doesn't cover it
+function framed(pos, tgt) { const dx = innerWidth > 720 ? 2.2 : 0; return [[pos[0] + dx, pos[1], pos[2]], [tgt[0] + dx, tgt[1], tgt[2]]]; }
+let flight = null;
+function fly([pos, tgt], dur = 1.5) {
+  if (reduce) { camera.position.set(...pos); controls.target.set(...tgt); return; }
+  // arc the camera upward mid-flight for a sweeping move
+  flight = { p0: camera.position.clone(), t0: controls.target.clone(), p1: new THREE.Vector3(...pos), t1: new THREE.Vector3(...tgt), start: performance.now(), dur: dur * 1000 };
+}
+const lift = { shell: 0, upper: 0, shellT: 0, upperT: 0 };
+let view = "exterior";
+let selected = null;
+function setView(v, moveCamera = true) {
+  view = v;
+  lift.shellT = v === "exterior" ? 0 : 16;
+  lift.upperT = v === "ground" ? 16 : 0;
+  for (const id of ["exterior", "ground", "upper"]) document.getElementById("v-" + id).setAttribute("aria-pressed", String(id === v));
+  if (moveCamera) fly(framed(VIEWS[v].pos, VIEWS[v].tgt));
+}
+const activeRooms = () => (view === "exterior" ? [] : ROOMS.filter((r) => r.floor === (view === "upper" ? 1 : 0)));
+function focusRoom(r) {
+  if (view !== (r.floor ? "upper" : "ground")) setView(r.floor ? "upper" : "ground", false);
+  selected = r;
+  const c = r.center, span = Math.max(r.x[1] - r.x[0], r.z[1] - r.z[0]);
+  fly(framed([c.x + 2.2 + span * 0.35, c.y + 4.2 + span * 0.55, c.z + 3.6 + span * 0.6], [c.x, c.y + 0.6, c.z]));
+  ring.position.set(c.x, c.y + 0.03, c.z);
+  ring.userData.span = span; ring.userData.t0 = performance.now();
+  renderPanel();
+}
+
+// ---------- panel ----------
+const panel = document.getElementById("panel");
+const TOUR = ["entry", "living", "dining", "kitchen", "gbath", "bed1", "hall", "master", "closet", "ensuite", "bed2"];
+const letters = (s) => [...s].map((ch, i) => `<span aria-hidden="true" style="--i:${i}">${ch === " " ? "&nbsp;" : ch}</span>`).join("");
+function renderPanel() {
+  if (!selected) {
+    const grp = (f) => ROOMS.filter((r) => r.floor === f).map((r) => `<button class="chip" data-room="${r.id}">${r.name}</button>`).join("");
+    panel.innerHTML = `
+      <div class="eyebrow">Welcome inside</div>
+      <h2>Two storeys of <em>modern calm</em></h2>
+      <p class="intro">Sage-green accents, warm wood and marble-look floors, set in a quiet wooded lot. Open a floor, then choose a room to step inside.</p>
+      <div class="group"><h3>GF · Ground floor</h3><div class="chips">${grp(0)}</div></div>
+      <div class="group"><h3>UF · Upper floor</h3><div class="chips">${grp(1)}</div></div>
+      <div class="agent"><span class="name">Sarah Cruz</span><span class="role">Listing agent · tour by a Real Estate VA</span></div>`;
+  } else {
+    const r = selected, i = TOUR.indexOf(r.id);
+    const m2 = Math.round(r.area), ft2 = Math.round(r.area * 10.764);
+    panel.innerHTML = `
+      <div class="eyebrow">${r.floor ? "UF" : "GF"} · ${String(i + 1).padStart(2, "0")} / ${TOUR.length}</div>
+      <h2 class="reveal" aria-label="${r.name}">${letters(r.name)}</h2>
+      <div class="dims"><span>${(r.x[1] - r.x[0]).toFixed(1)} m</span><i></i><span>${(r.z[1] - r.z[0]).toFixed(1)} m</span></div>
+      <div class="area"><b data-count="${m2}">0</b><span>m² · ${ft2.toLocaleString()} sq ft</span></div>
+      <ul>${r.features.map((f) => `<li>${f}</li>`).join("")}</ul>
+      <div class="nav">
+        <button data-go="${TOUR[(i - 1 + TOUR.length) % TOUR.length]}">← Previous</button>
+        <button data-go="${TOUR[(i + 1) % TOUR.length]}">Next →</button>
+        <button data-back="1">All rooms</button>
+      </div>`;
+    const el = panel.querySelector("[data-count]"), target = +el.dataset.count, t0 = performance.now();
+    const tick = (now) => { const k = reduce ? 1 : ease(clamp((now - t0) / 900)); el.textContent = Math.round(target * k); if (k < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  }
+  panel.classList.remove("swap"); void panel.offsetWidth; panel.classList.add("swap");
+}
+panel.addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  stopTour(); idle = performance.now();
+  if (b.dataset.room) focusRoom(byId[b.dataset.room]);
+  else if (b.dataset.go) focusRoom(byId[b.dataset.go]);
+  else if (b.dataset.back) backToOverview();
+});
+function backToOverview() { selected = null; renderPanel(); fly(framed(VIEWS[view].pos, VIEWS[view].tgt)); }
+renderPanel();
+for (const v of ["exterior", "ground", "upper"]) {
+  document.getElementById("v-" + v).addEventListener("click", () => { stopTour(); idle = performance.now(); selected = null; renderPanel(); setView(v); });
+}
+
+// ---------- walkthrough ----------
+const tourBtn = document.getElementById("tour"), tourLabel = document.getElementById("tour-label");
+let tour = null;
+function stopTour() { if (!tour) return; tour = null; tourBtn.setAttribute("aria-pressed", "false"); tourLabel.textContent = "Walkthrough"; }
+tourBtn.addEventListener("click", () => {
+  if (tour) return stopTour();
+  tour = { i: 0, next: performance.now() + 5600 };
+  tourBtn.setAttribute("aria-pressed", "true"); tourLabel.textContent = "Pause tour";
+  focusRoom(byId[TOUR[0]]);
+});
+
+// ---------- pins & picking ----------
+const pinsEl = document.getElementById("pins");
+for (const r of ROOMS) {
+  const b = document.createElement("button");
+  b.className = "pin"; b.textContent = r.name; b.tabIndex = -1;
+  b.addEventListener("click", () => { stopTour(); focusRoom(r); });
+  pinsEl.appendChild(b); r.pin = b;
+}
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+let hovered = null, downAt = null, idle = performance.now();
+function pickAt(ev) {
+  const rect = canvas.getBoundingClientRect();
+  ndc.set(((ev.clientX - rect.left) / rect.width) * 2 - 1, -((ev.clientY - rect.top) / rect.height) * 2 + 1);
+  ray.setFromCamera(ndc, camera);
+  const act = new Set(activeRooms());
+  const hit = ray.intersectObjects(pickers.filter((p) => act.has(p.userData.room)), false)[0];
+  return hit ? hit.object.userData.room : null;
+}
+function tint(r, on) {
+  if (r?.floorMesh) r.floorMesh.material.emissive.set(on ? 0x6b5320 : 0x000000);
+  if (r === byId.hall) hallBack.material.emissive.set(on ? 0x6b5320 : 0);
+}
+canvas.addEventListener("pointermove", (ev) => { hovered = pickAt(ev); canvas.style.cursor = hovered ? "pointer" : "grab"; });
+canvas.addEventListener("pointerdown", (ev) => { downAt = [ev.clientX, ev.clientY]; stopTour(); flight = null; idle = performance.now(); controls.autoRotate = false; });
+canvas.addEventListener("wheel", () => { idle = performance.now(); controls.autoRotate = false; }, { passive: true });
+canvas.addEventListener("pointerup", (ev) => {
+  if (!downAt || Math.hypot(ev.clientX - downAt[0], ev.clientY - downAt[1]) > 6) return;
+  const r = pickAt(ev); if (r) focusRoom(r);
+});
+addEventListener("keydown", (e) => { if (e.key === "Escape" && selected) backToOverview(); });
+
+// ---------- intro: the house assembles while the camera swoops in ----------
+const builders = [];
+for (const [grp, base] of [[ground, 0], [upper, 3], [shell, 0], [yard, 0]]) {
+  grp.traverse((o) => {
+    if (!o.isMesh || o.userData.static) return;
+    o.userData.y0 = o.position.y;
+    o.userData.delay = 0.35 + (o.position.y + base) * 0.16 + ((o.position.x + 6) / 13) * 0.35 + rnd() * 0.25;
+    builders.push(o);
+  });
+}
+const introStart = performance.now();
+let introDone = reduce;
+if (!reduce) { camera.position.set(-34, 40, 52); controls.target.set(0, 1, 0); fly(framed(VIEWS.exterior.pos, VIEWS.exterior.tgt), 4.2); }
+else { const [p0, t0] = framed(VIEWS.exterior.pos, VIEWS.exterior.tgt); camera.position.set(...p0); controls.target.set(...t0); }
+
+// ---------- loop ----------
+const hint = document.getElementById("hint");
+setTimeout(() => (hint.style.opacity = "0"), 7000);
+function resize() {
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+}
+addEventListener("resize", resize);
+setView("exterior", false);
+resize();
+applyMood(1);
+updateForest(0, null);
+const v3 = new THREE.Vector3();
+let last = performance.now();
+renderer.setAnimationLoop((now) => {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  const t = now / 1000;
+
+  if (!introDone) {
+    const it = (now - introStart) / 1000;
+    for (const o of builders) {
+      const k = easeOutBack(clamp((it - o.userData.delay) / 0.85));
+      o.position.y = o.userData.y0 - (1 - k) * 9;
+    }
+    updateForest(t, it);
+    if (it > 4.4) { introDone = true; for (const o of builders) o.position.y = o.userData.y0; }
+  } else if (!reduce) updateForest(t, null);
+
+  if (flight) {
+    const k = clamp((now - flight.start) / flight.dur), e = ease(k);
+    camera.position.lerpVectors(flight.p0, flight.p1, e);
+    camera.position.y += Math.sin(Math.PI * e) * Math.min(4, flight.p0.distanceTo(flight.p1) * 0.12);
+    controls.target.lerpVectors(flight.t0, flight.t1, e);
+    if (k >= 1) flight = null;
+  }
+  // roof and upper floor lift away smoothly
+  const kl = reduce ? 1 : 1 - Math.exp(-dt * 3.2);
+  lift.shell += (lift.shellT - lift.shell) * kl;
+  lift.upper += (lift.upperT - lift.upper) * kl;
+  shell.position.y = lift.shell; shell.visible = lift.shell < 15;
+  upper.position.y = 3 + lift.upper; upper.visible = lift.upper < 15;
+
+  applyMood(reduce ? 1 : 1 - Math.exp(-dt * 2.2));
+
+  if (tour && now > tour.next) {
+    tour.i++;
+    if (tour.i >= TOUR.length) { stopTour(); selected = null; renderPanel(); setView("exterior"); }
+    else { focusRoom(byId[TOUR[tour.i]]); tour.next = now + 5600; }
+  }
+  // slow orbit after a while without input on the exterior
+  controls.autoRotate = !reduce && introDone && view === "exterior" && !flight && now - idle > 7000;
+
+  for (const c of clouds) { c.position.x += dt * 0.8; if (c.position.x > 140) c.position.x = -140; }
+  if (cur.ff > 0.01) {
+    ffSeed.forEach(([x, y, z, ph], i) => { ffPos[i * 3] = x + Math.sin(t * 0.4 + ph) * 1.2; ffPos[i * 3 + 1] = y + Math.sin(t * 0.9 + ph * 2) * 0.5; ffPos[i * 3 + 2] = z + Math.cos(t * 0.35 + ph) * 1.2; });
+    ffGeo.attributes.position.needsUpdate = true;
+  }
+  if (selected && view !== "exterior") {
+    const p = ((now - ring.userData.t0) / 1600) % 1;
+    ring.scale.setScalar((0.6 + p * 0.9) * ring.userData.span * 0.5);
+    ring.material.opacity = (1 - p) * 0.8;
+    ring.position.y = selected.center.y + (selected.floor ? lift.upper : 0) + 0.04;
+  } else ring.material.opacity = 0;
+  for (const r of ROOMS) tint(r, r === selected || r === hovered);
+
+  controls.update();
+  renderer.render(scene, camera);
+
+  const act = new Set(activeRooms());
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  const settled = Math.abs(lift.shell - lift.shellT) < 0.6 && Math.abs(lift.upper - lift.upperT) < 0.6;
+  for (const r of ROOMS) {
+    let on = settled && act.has(r);
+    if (on) {
+      v3.set(r.center.x, r.center.y + 1.5, r.center.z).project(camera);
+      on = v3.z < 1 && Math.abs(v3.x) < 1.05 && Math.abs(v3.y) < 1.05;
+      r.pin.style.left = ((v3.x + 1) / 2) * w + "px";
+      r.pin.style.top = ((1 - v3.y) / 2) * h + "px";
+    }
+    r.pin.classList.toggle("on", on);
+    r.pin.classList.toggle("active", r === selected);
+    r.pin.tabIndex = on ? 0 : -1;
+  }
+});
+</script>
+
+</body></html>
