@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tasa &amp; Tide Coffee Co. · 7-Day Content Calendar</title>
+<meta name="description" content="A 7-day social media content calendar for Tasa & Tide Coffee Co., a fictional seaside coffee shop. Portfolio sample by Niño Gabriel Sta. Ana.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=Manrope:wght@400..800&display=swap">
+<style>
+:root{
+  --espresso:#22160f; --roast:#3a2719; --mocha:#6b4a35; --caramel:#c07a3a; --latte:#e8d8c3;
+  --cream:#f6efe4; --paper:#fbf7f0; --tide:#2c6a63; --tide-l:#d6e8e3; --ink:#22160f; --muted:#6e5e52;
+  --line:rgba(34,22,15,.14);
+  --f-display:"Fraunces", Georgia, serif; --f-sans:"Manrope", system-ui, sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--f-sans);color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased;line-height:1.5}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+a{color:var(--tide)}
+:focus-visible{outline:2px solid var(--caramel);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+
+/* header */
+.hero{background:var(--espresso);color:var(--cream);position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background-size:cover;background-position:center 40%;opacity:.34;transform:scale(1.08);animation:drift 22s var(--ease) infinite alternate}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--espresso) 30%,rgba(34,22,15,.55) 70%,rgba(34,22,15,.2))}
+.hero .wrap{position:relative;z-index:1;padding-top:40px;padding-bottom:44px;display:grid;grid-template-columns:1fr auto;gap:32px;align-items:end}
+.brand{display:flex;align-items:center;gap:18px}
+.mark{width:64px;height:64px;flex:none}
+.mark .steam path{stroke-dasharray:28;stroke-dashoffset:28;animation:steam 3.2s ease-in-out infinite}
+.mark .steam path:nth-child(2){animation-delay:.6s}.mark .steam path:nth-child(3){animation-delay:1.2s}
+.brand h1{margin:0;font-family:var(--f-display);font-weight:600;font-size:clamp(40px,6vw,72px);line-height:.95;letter-spacing:-.02em}
+.brand h1 em{font-weight:400;color:var(--caramel)}
+.brand p{margin:8px 0 0;color:#d9c7b3;font-size:15px}
+.meta{display:grid;gap:6px;text-align:right;font-size:14px;color:#d9c7b3}
+.meta strong{display:block;font-family:var(--f-display);font-size:26px;font-weight:500;color:var(--cream);letter-spacing:-.01em}
+.fict{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--espresso);background:var(--latte);padding:4px 10px;border-radius:99px}
+
+.strategy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:-26px auto 0;position:relative;z-index:2}
+.strategy div{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:0 10px 30px rgba(34,22,15,.08)}
+.strategy h2{margin:0 0 4px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--tide)}
+.strategy p{margin:0;font-size:15px}
+
+/* week strip */
+.sec-title{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:44px 0 16px}
+.sec-title h2{margin:0;font-family:var(--f-display);font-weight:500;font-size:32px;letter-spacing:-.01em}
+.sec-title p{margin:0;color:var(--muted);font-size:14px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;list-style:none;padding:0;margin:0}
+.day{width:100%;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .2s}
+.day:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(34,22,15,.12)}
+.day[aria-pressed="true"]{border-color:var(--espresso);box-shadow:0 0 0 2px var(--espresso),0 16px 34px rgba(34,22,15,.16);transform:translateY(-4px)}
+.day .thumb{aspect-ratio:4/3;background:var(--latte) center/cover;position:relative}
+.day .thumb span{position:absolute;left:8px;top:8px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:var(--paper);padding:3px 8px;border-radius:99px}
+.day .body{padding:10px 12px 12px}
+.day .dname{font-family:var(--f-display);font-size:20px;font-weight:600;line-height:1.1}
+.day .dname small{font-family:var(--f-sans);font-size:12px;font-weight:600;color:var(--muted);margin-left:4px}
+.day .pill{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:12px;font-weight:700}
+.day .pill i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.day .fmt{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+
+/* detail */
+.detail{display:grid;grid-template-columns:400px minmax(0,1fr);gap:40px;margin-top:28px;align-items:start}
+.phone-col{position:sticky;top:20px}
+.phone{width:372px;margin:0 auto;background:#111;border-radius:52px;padding:12px;box-shadow:0 30px 60px rgba(34,22,15,.28),inset 0 0 0 2px #333}
+.screen{background:#fff;border-radius:42px;overflow:hidden;height:760px;position:relative;display:flex;flex-direction:column}
+.notch{position:absolute;top:10px;left:50%;width:110px;height:30px;margin-left:-55px;background:#111;border-radius:20px;z-index:5}
+.ig-top{display:flex;align-items:center;gap:10px;padding:50px 14px 10px}
+.av{width:34px;height:34px;border-radius:50%;padding:2px;background:conic-gradient(var(--caramel),var(--tide),var(--caramel))}
+.av b{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--espresso);color:var(--cream);font-family:var(--f-display);font-size:13px;border:2px solid #fff}
+.ig-top .h{font-size:14px;font-weight:800;line-height:1.1}.ig-top .h small{display:block;font-weight:500;font-size:12px;color:#666}
+.ig-top .dots{margin-left:auto;letter-spacing:2px;font-weight:800}
+.media{position:relative;overflow:hidden;background:var(--latte)}
+.media.feed{aspect-ratio:4/5}
+.media.tall{position:absolute;inset:0;border-radius:42px}
+.ph{position:absolute;inset:0;background:var(--latte) center/cover;animation:kb 9s ease-in-out infinite alternate}
+.ph.fallback::after{content:attr(data-alt);position:absolute;inset:auto 12px 12px;font-size:12px;color:var(--mocha)}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.6))}
+.ov{position:absolute;left:18px;right:18px;bottom:18px;color:#fff}
+.ov .k{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.9}
+.ov .t{font-family:var(--f-display);font-size:30px;line-height:1.02;font-weight:600;letter-spacing:-.01em}
+.ov .s{font-size:13px;opacity:.92;margin-top:4px}
+.track{position:absolute;inset:0;display:flex;transition:transform .7s var(--ease)}
+.slide{position:relative;flex:0 0 100%;height:100%;overflow:hidden}
+.cdots{position:absolute;left:0;right:0;bottom:-22px;display:flex;justify-content:center;gap:5px}
+.cdots i{width:6px;height:6px;border-radius:50%;background:#cfcfcf;transition:background .2s,transform .2s}.cdots i.on{background:var(--tide);transform:scale(1.2)}
+.count{position:absolute;right:12px;top:12px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px}
+.navb{position:absolute;top:50%;width:30px;height:30px;margin-top:-15px;border-radius:50%;background:rgba(255,255,255,.85);display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.navb.p{left:8px}.navb.n{right:8px}
+.edu-num{position:absolute;left:16px;top:16px;width:40px;height:40px;border-radius:50%;background:var(--cream);color:var(--espresso);display:grid;place-items:center;font-family:var(--f-display);font-weight:700;font-size:18px}
+.edu-card{position:absolute;left:14px;right:14px;bottom:14px;background:rgba(251,247,240,.94);border-radius:16px;padding:12px 14px;color:var(--espresso)}
+.edu-card b{font-family:var(--f-display);font-size:24px;font-weight:600;display:block;line-height:1.05}
+.edu-card span{font-size:13px}
+.ratio{display:flex;height:10px;border-radius:5px;overflow:hidden;margin-top:8px}
+.ratio i{display:block;height:100%;transform-origin:left;animation:grow .9s var(--ease) both}
+.legend{display:flex;gap:10px;margin-top:5px;font-size:11px;color:var(--muted)}.legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+
+.ig-act{display:flex;gap:14px;padding:30px 14px 4px;align-items:center}
+.ig-act svg{width:24px;height:24px}
+.ig-act .save{margin-left:auto}
+.ig-cap{padding:4px 14px 14px;font-size:13.5px;line-height:1.45;overflow:auto;flex:1}
+.ig-cap b{font-weight:800}
+.ig-cap .more{color:#888}
+.ig-cap .tg{color:#2b5f9e}
+.heart-pop{position:absolute;left:50%;top:50%;width:90px;height:90px;margin:-45px 0 0 -45px;opacity:0;pointer-events:none}
+.heart-pop.go{animation:hp .9s var(--ease)}
+
+/* reel / story chrome */
+.reel-ui{position:absolute;inset:0;color:#fff;pointer-events:none}
+.bars{position:absolute;left:12px;right:12px;top:48px;display:flex;gap:4px}
+.bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden}
+.bars i b{display:block;height:100%;width:0;background:#fff}
+.reel-txt{position:absolute;left:18px;right:70px;top:46%;font-family:var(--f-display);font-size:28px;font-weight:600;line-height:1.05;text-shadow:0 2px 14px rgba(0,0,0,.45)}
+.reel-txt span{display:inline-block;animation:rise .6s var(--ease) both}
+.reel-side{position:absolute;right:12px;bottom:120px;display:grid;gap:18px;justify-items:center;font-size:11px;font-weight:700}
+.reel-side svg{width:28px;height:28px}
+.reel-bot{position:absolute;left:14px;right:70px;bottom:34px;font-size:13px}
+.reel-bot .u{display:flex;align-items:center;gap:8px;font-weight:800;margin-bottom:6px}
+.reel-bot .u .av{width:28px;height:28px}
+.ticker{overflow:hidden;white-space:nowrap;margin-top:8px;font-size:12px;opacity:.9}
+.ticker span{display:inline-block;padding-left:100%;animation:tick 9s linear infinite}
+.tap{position:absolute;inset:0;pointer-events:auto;cursor:pointer}
+.reel-badge{position:absolute;left:14px;top:66px;font-size:12px;font-weight:800;background:rgba(0,0,0,.35);padding:4px 10px;border-radius:99px}
+
+.comments{position:absolute;left:12px;right:12px;bottom:12px;display:grid;gap:6px}
+.cm{display:flex;gap:8px;align-items:center;background:rgba(255,255,255,.94);border-radius:14px;padding:7px 10px;font-size:12.5px;color:#222;box-shadow:0 4px 14px rgba(0,0,0,.18);opacity:0;transform:translateY(16px);transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.cm.in{opacity:1;transform:none}
+.cm .a{width:24px;height:24px;border-radius:50%;flex:none}
+.ask{position:absolute;left:16px;right:16px;top:16px;color:#fff;font-family:var(--f-display);font-size:32px;font-weight:600;line-height:1;text-shadow:0 2px 16px rgba(0,0,0,.5)}
+.ask small{display:block;font-family:var(--f-sans);font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+
+.sticker{position:absolute;right:14px;top:16px;width:118px;height:118px;border-radius:50%;background:var(--caramel);color:#fff;display:grid;place-items:center;text-align:center;line-height:1;box-shadow:0 10px 24px rgba(0,0,0,.25);animation:stick .9s var(--ease) both .2s}
+.sticker b{font-family:var(--f-display);font-size:34px;display:block}
+.sticker span{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.ribbon{position:absolute;left:0;top:26px;background:var(--espresso);color:var(--cream);font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:7px 14px 7px 16px;border-radius:0 99px 99px 0;animation:slidein .7s var(--ease) both}
+
+.quote{position:absolute;inset:0;display:grid;place-items:center;padding:30px;text-align:center;color:#fff;background:radial-gradient(closest-side,rgba(0,0,0,.45),rgba(0,0,0,.2))}
+.quote p{margin:0;font-family:var(--f-display);font-style:italic;font-weight:400;font-size:34px;line-height:1.12;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.quote p span{display:inline-block;opacity:0;transform:translateY(10px);animation:rise .7s var(--ease) forwards}
+.quote small{display:block;margin-top:16px;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;opacity:0;animation:rise .7s var(--ease) forwards 2.4s}
+
+.qbox{position:absolute;left:30px;right:30px;top:40%;background:#fff;border-radius:18px;overflow:hidden;color:#222;box-shadow:0 12px 30px rgba(0,0,0,.25);text-align:center;animation:stick .8s var(--ease) both}
+.qbox div{background:linear-gradient(135deg,var(--caramel),var(--tide));color:#fff;padding:14px;font-weight:800}
+.qbox p{margin:0;padding:14px;color:#888;font-size:13px}
+.repost{position:absolute;left:14px;top:72px;font-size:12px;font-weight:700;background:rgba(255,255,255,.9);color:#222;padding:5px 10px;border-radius:99px}
+.story-txt{position:absolute;left:20px;right:20px;bottom:90px;color:#fff;font-family:var(--f-display);font-size:30px;font-weight:600;line-height:1.05;text-shadow:0 2px 14px rgba(0,0,0,.5)}
+
+.swap{animation:swap .55s var(--ease)}
+
+/* brief */
+.brief{min-width:0}
+.brief .head{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:5px 11px;border-radius:99px;background:var(--paper);border:1px solid var(--line)}
+.tag.pc{background:var(--c);border-color:transparent;color:#fff}
+.brief h3{margin:12px 0 4px;font-family:var(--f-display);font-weight:500;font-size:clamp(32px,4vw,46px);line-height:1;letter-spacing:-.02em}
+.brief .why{margin:0;color:var(--muted);font-size:16px;max-width:60ch}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:22px 0}
+.facts div{background:var(--paper);padding:12px 14px}
+.facts dt{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.facts dd{margin:2px 0 0;font-weight:700;font-size:15px}
+.block{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin-bottom:14px}
+.block h4{margin:0 0 8px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--tide);display:flex;justify-content:space-between;align-items:center}
+.cap{white-space:pre-line;font-size:15.5px;margin:0}
+.copy{font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:none;color:var(--espresso);background:var(--latte);padding:6px 12px;border-radius:99px;transition:background .2s}
+.copy:hover{background:var(--caramel);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.chips li{font-size:13px;font-weight:600;background:var(--tide-l);color:var(--tide);padding:4px 10px;border-radius:99px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.two .block{margin:0}
+.shot{margin:0;padding-left:18px}.shot li{margin:2px 0}
+.brief .anim>*{animation:rise .6s var(--ease) both}
+.brief .anim>*:nth-child(2){animation-delay:.05s}.brief .anim>*:nth-child(3){animation-delay:.1s}.brief .anim>*:nth-child(4){animation-delay:.15s}.brief .anim>*:nth-child(5){animation-delay:.2s}.brief .anim>*:nth-child(6){animation-delay:.25s}
+.navrow{display:flex;justify-content:space-between;margin-top:6px}
+.navrow button{font-weight:800;font-size:14px;padding:10px 16px;border-radius:99px;border:1px solid var(--line);background:var(--paper)}
+.navrow button:hover{background:var(--espresso);color:var(--cream)}
+
+/* overview */
+.tbl{width:100%;border-collapse:collapse;background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;font-size:14px}
+.tbl th,.tbl td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:var(--cream)}
+.tbl tr:last-child td{border-bottom:0}
+.tbl tbody tr{cursor:pointer;transition:background .2s}.tbl tbody tr:hover{background:var(--cream)}
+.tbl td:first-child{font-family:var(--f-display);font-weight:600;font-size:17px;white-space:nowrap}
+.scrollx{overflow-x:auto;border-radius:18px}
+
+.foot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:40px 0 0}
+.sw{display:flex;gap:8px;flex-wrap:wrap}.sw span{display:grid;place-items:end start;width:64px;height:64px;border-radius:14px;font-size:10px;font-weight:800;padding:6px;color:#fff}
+.credits{font-size:12.5px;color:var(--muted);columns:2;column-gap:20px}
+.credits a{color:var(--muted)}
+footer.end{margin:40px 0 0;padding:26px 0 40px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13px;color:var(--muted)}
+
+@keyframes drift{to{transform:scale(1.16) translate(-2%,-1%)}}
+@keyframes steam{0%{stroke-dashoffset:28;opacity:0}30%{opacity:1}100%{stroke-dashoffset:-28;opacity:0}}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.12) translate(-1.5%,-1%)}}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes swap{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:none}}
+@keyframes tick{to{transform:translateX(-100%)}}
+@keyframes stick{0%{opacity:0;transform:scale(.3) rotate(-30deg)}60%{opacity:1;transform:scale(1.08) rotate(8deg)}100%{transform:scale(1) rotate(-6deg)}}
+@keyframes slidein{from{transform:translateX(-100%)}to{transform:none}}
+@keyframes hp{0%{opacity:0;transform:scale(.3)}30%{opacity:1;transform:scale(1.15)}70%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.1)}}
+
+@media (max-width:1100px){.week{grid-template-columns:repeat(4,minmax(0,1fr))}.detail{grid-template-columns:1fr}.phone-col{position:static}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:720px){.hero .wrap{grid-template-columns:1fr}.meta{text-align:left}.strategy{grid-template-columns:1fr;margin-top:16px}.week{grid-template-columns:repeat(2,minmax(0,1fr))}.two,.foot{grid-template-columns:1fr}.credits{columns:1}.phone{width:100%;max-width:372px}.sec-title{flex-direction:column;align-items:flex-start}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-bg" id="heroBg" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+        <g class="steam" fill="none" stroke="#e8d8c3" stroke-width="2.4" stroke-linecap="round"><path d="M24 20c-3-4 3-6 0-11"/><path d="M32 20c-3-4 3-6 0-11"/><path d="M40 20c-3-4 3-6 0-11"/></g>
+        <path d="M14 26h36v10c0 10-8 18-18 18s-18-8-18-18V26z" fill="#c07a3a"/>
+        <path d="M50 30h3a6 6 0 0 1 0 12h-4" fill="none" stroke="#c07a3a" stroke-width="4"/>
+        <path d="M17 40c4-3 7 3 11 0s7 3 11 0 7 3 9 1" fill="none" stroke="#22160f" stroke-width="2.6" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <h1>Tasa <em>&amp;</em> Tide</h1>
+        <p>Coffee Co. · slow coffee by the sea · Isabela City</p>
+        <span class="fict">Fictional brand · portfolio sample</span>
+      </div>
+    </div>
+    <div class="meta">
+      <span><strong>7-day content calendar</strong></span>
+      <span>Mon, Nov 30 to Sun, Dec 6, 2026</span>
+      <span>Instagram · Facebook · TikTok</span>
+      <span>Prepared by Niño Gabriel Sta. Ana, Social Media VA</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="strategy" aria-label="Strategy">
+    <div><h2>Goal this week</h2><p>Bring in more weekday morning customers and get people talking in the comments.</p></div>
+    <div><h2>Audience</h2><p>Students, young professionals and remote workers in Isabela City, ages 18 to 34.</p></div>
+    <div><h2>Brand voice</h2><p>Warm, a little playful, never pushy. English with a touch of Filipino.</p></div>
+  </section>
+
+  <div class="sec-title"><h2>The week</h2><p>Pick a day to preview the post. Arrow keys work too.</p></div>
+  <ul class="week" id="week"></ul>
+
+  <section class="detail" aria-live="polite">
+    <div class="phone-col">
+      <div class="phone" aria-label="Phone preview of the selected post">
+        <div class="screen" id="screen"></div>
+      </div>
+    </div>
+    <div class="brief" id="brief"></div>
+  </section>
+
+  <div class="sec-title"><h2>The week at a glance</h2><p>Click a row to open that day.</p></div>
+  <div class="scrollx">
+    <table class="tbl">
+      <thead><tr><th>Day</th><th>Pillar</th><th>Format</th><th>Platforms</th><th>Time</th><th>Goal</th><th>What to watch</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+
+  <section class="foot">
+    <div class="block"><h4>Hashtag bank</h4>
+      <ul class="chips"><li>#TasaAndTide</li><li>#IsabelaCityCafe</li><li>#BasilanEats</li><li>#KapeTayo</li><li>#CoffeePH</li><li>#SupportLocalPH</li><li>#SeasideCafe</li><li>#LatteArt</li><li>#ColdBrew</li><li>#WeekendCoffee</li></ul>
+    </div>
+    <div class="block"><h4>Brand kit</h4>
+      <div class="sw">
+        <span style="background:#22160f">Espresso</span><span style="background:#c07a3a">Caramel</span><span style="background:#2c6a63">Tide</span><span style="background:#e8d8c3;color:#22160f">Latte</span>
+      </div>
+      <p style="margin:10px 0 0;font-size:13px;color:var(--muted)">Fraunces for headlines, Manrope for body copy.</p>
+    </div>
+    <div class="block"><h4>Photo credits</h4>
+      <div class="credits" id="credits"></div>
+    </div>
+  </section>
+
+  <footer class="end">
+    <span>Tasa &amp; Tide Coffee Co. is a fictional brand made for this portfolio sample. Prices and offers are examples.</span>
+    <span>Calendar by Niño Gabriel Sta. Ana · Photos from Unsplash</span>
+  </footer>
+</main>
+
+<script>
+const U=(id,w=900)=>`https://images.unsplash.com/${id}?w=${w}&q=80&auto=format&fit=crop`;
+const P={
+  pour:['photo-1592663527359-cf6642f54cff','tabithaturnervisuals','Cream poured into iced coffee'],
+  spanish:['photo-1517701550927-30cf4ba1dba5','nate_dumlao','Iced latte in a glass'],
+  caramel:['photo-1461023058943-07fcbe16d735','demidearest','Layered iced caramel coffee'],
+  trio:['photo-1529892485617-25f63cd7b1e9','nate_dumlao','Four lattes on a wooden tray'],
+  beans:['photo-1511920170033-f8396924c348','nate_dumlao','Latte, ground coffee and beans'],
+  espresso:['photo-1530174883092-c2a7aa3f1cfe','alisaanton','Espresso on a cafe table'],
+  americano:['photo-1549219182-3aaf1fad8a98','kartubi','Coffee pouring into a white cup'],
+  cappuccino:['photo-1559001724-fbad036dbc9e','storybyphil','Cappuccino with leaf latte art'],
+  latte:['photo-1497636577773-f1231844b336','nate_dumlao','Latte with rosetta art'],
+  lineup:['photo-1775203291807-c086b69cba1a','nekoburro','Several cups of coffee with latte art'],
+  shot:['photo-1776548736734-0654a4d8b7ec','sizzle_king','Espresso pouring from a portafilter'],
+  bar:['photo-1763343030530-d76455f7526f','joeyzzz','Barista preparing drinks at the bar'],
+  art:['photo-1541167760496-1628856ab772','fahmipaping','Latte art being poured'],
+  croissant:['photo-1515823662972-da6a2e4d3002','nate_dumlao','Latte surrounded by croissants'],
+  book:['photo-1543233604-3baca4d35513','yoshikoevanka','Latte on a book by a window'],
+  cafe:['photo-1521017432531-fbd92d768814','sevcovic23','People inside a cafe'],
+  hand:['photo-1670404161009-29548c027d06','caramel_works','A hand holding a cup of coffee'],
+};
+const img=(k,w)=>U(P[k][0],w);
+
+const DAYS=[
+ {d:'Mon',date:'Nov 30',pillar:'Promotion',c:'#c07a3a',title:'Our three best sellers',fmt:'Carousel · 4 slides',type:'carousel',plat:'Instagram, Facebook',time:'7:30 AM',thumb:'pour',
+  why:'Starts the week with the drinks people already love, plus a reason to visit before 10 AM.',
+  goal:'Weekday morning visits',kpi:'Saves, upgrade redemptions at the counter',
+  slides:[{k:'pour',kick:'Monday, sorted',t:'Our 3 best sellers',s:'Swipe to find your new usual'},{k:'spanish',kick:'No. 1',t:'Iced Spanish Latte',s:'Sweet, creamy, gone too fast · ₱165'},{k:'caramel',kick:'No. 2',t:'Sea Salt Caramel Cold Brew',s:'Steeped 18 hours, salted caramel cream · ₱175'},{k:'trio',kick:'No. 3',t:'Tide Flat White',s:'Double ristretto, silky milk · ₱150'}],
+  cap:`Monday needs a little help. Here are the three drinks our regulars order most:
+
+1. Iced Spanish Latte: sweet, creamy and gone way too fast
+2. Sea Salt Caramel Cold Brew: steeped for 18 hours, topped with salted caramel cream
+3. Tide Flat White: a double ristretto with silky steamed milk, no sugar needed
+
+Show this post at the counter before 10 AM this week and we'll upgrade your size for free. Which one are you getting? 👇`,
+  tags:['#TasaAndTide','#IsabelaCityCafe','#CoffeeMonday','#IcedSpanishLatte','#ColdBrew','#SupportLocalPH'],
+  cta:'Show this post before 10 AM for a free size upgrade',
+  visual:['Slide 1: milk pouring into iced coffee, headline on top','Slides 2 to 4: one drink per slide with name, short description and price','Warm, natural light; keep the caramel and cream tones']},
+ {d:'Tue',date:'Dec 1',pillar:'Education',c:'#2c6a63',title:'Espresso, americano, cappuccino or latte?',fmt:'Carousel · 5 slides',type:'edu',plat:'Instagram, Facebook',time:'12:00 PM',thumb:'beans',
+  why:'Answers the question new customers are too shy to ask at the counter. Guides like this get saved and shared.',
+  goal:'Trust and reach',kpi:'Saves, shares',
+  slides:[{k:'beans',cover:true,t:'Same beans, 4 different drinks',s:'The 10-second guide. Swipe →'},{k:'espresso',n:1,name:'Espresso',desc:'One small, strong shot. Done in two sips.',mix:[[100,'#22160f','Espresso']]},{k:'americano',n:2,name:'Americano',desc:'Espresso topped with hot water. Bold but lighter.',mix:[[35,'#22160f','Espresso'],[65,'#8fb3c9','Hot water']]},{k:'cappuccino',n:3,name:'Cappuccino',desc:'Espresso with equal parts steamed milk and foam. Light and airy.',mix:[[33,'#22160f','Espresso'],[33,'#e8d8c3','Milk'],[34,'#ffffff','Foam']]},{k:'latte',n:4,name:'Latte',desc:'Espresso with lots of steamed milk and a thin layer of foam. Smooth.',mix:[[20,'#22160f','Espresso'],[70,'#e8d8c3','Milk'],[10,'#ffffff','Foam']]}],
+  cap:`Same beans, four different drinks. Here's the quick guide ☕
+
+Espresso: one small, strong shot. Two sips and you're awake.
+Americano: espresso topped with hot water. Bold, but lighter than a straight shot.
+Cappuccino: espresso with equal parts steamed milk and foam. Light and airy.
+Latte: espresso with plenty of steamed milk and a thin layer of foam. Smooth and mellow.
+
+Save this for the next time you're staring at our menu board 😉`,
+  tags:['#TasaAndTide','#CoffeeGuide','#CoffeePH','#LatteArt','#KapeTayo'],
+  cta:'Save this post',
+  visual:['Cover: flat lay of beans and a latte with the headline','One drink per slide with a simple ratio bar (espresso, water, milk, foam)','Same layout on every slide so the swipe feels consistent']},
+ {d:'Wed',date:'Dec 2',pillar:'Engagement',c:'#8a5cb8',title:"What's your go-to order?",fmt:'Single image + Story poll',type:'engage',plat:'Instagram, Facebook',time:'7:00 PM',thumb:'lineup',
+  why:'An easy question anyone can answer in two words. Comments push the post to more people, and the free drink gives a reason to join in.',
+  goal:'Comments and follower interaction',kpi:'Comments, Story poll votes',
+  cap:`Settle this for us: what's your go-to order? 👇
+
+☕ Hot latte
+🧊 Iced Spanish latte
+🌊 Sea salt caramel cold brew
+🖤 Straight espresso
+
+Tell us in the comments. On Sunday we'll pick one comment and that person gets a free drink this weekend.`,
+  tags:['#TasaAndTide','#IsabelaCityCafe','#CoffeeLovers','#KapeTayo'],
+  cta:'Comment your order to join the free drink pick',
+  comments:[['coffee.kat','Iced Spanish latte, always 🧊','#c07a3a'],['jm.reyes','Flat white or nothing','#2c6a63'],['studywithbea','Cold brew gets me through finals','#8a5cb8'],['marco.basilan','Espresso, two shots 💪','#22160f']],
+  visual:['Overhead shot of several cups so every option feels included','Question in big type on the photo','Same question on Stories with a 4-option poll sticker','Reply to every comment within the first hour']},
+ {d:'Thu',date:'Dec 3',pillar:'Behind the scenes',c:'#3d7fb0',title:'Four minutes behind our bar',fmt:'Reel · 15 seconds',type:'reel',plat:'TikTok, Instagram Reels',time:'6:00 PM',thumb:'shot',
+  why:'People like seeing how their drink is made. Short, close-up clips with café sounds do well on Reels and TikTok.',
+  goal:'Reach new local followers',kpi:'Views, average watch time, shares',
+  clips:[{k:'shot',t:'Fresh grind. 28-second shot.'},{k:'bar',t:'Milk steamed just right'},{k:'art',t:'Then a little art ☕'}],
+  cap:`Every cup starts the same way: freshly ground beans, a 28-second shot and milk steamed to the right temperature. This is what happens before your drink reaches the table 🎧 Sound on.`,
+  tags:['#TasaAndTide','#BaristaLife','#CoffeeASMR','#LatteArt','#BehindTheScenes'],
+  cta:'Follow for more from behind the bar',
+  shots:['0 to 5s: espresso pouring from the portafilter, close-up, machine sounds','5 to 10s: barista at the bar steaming milk','10 to 15s: latte art pour, then the cup slides to the customer','On-screen text in the brand font, original café audio, no voiceover']},
+ {d:'Fri',date:'Dec 4',pillar:'Weekend promo',c:'#b8453a',title:'The Weekend Pairing',fmt:'Single image + Story',type:'promo',plat:'Instagram, Facebook',time:'11:00 AM',thumb:'croissant',
+  why:'Posted on Friday before lunch, when people start making weekend plans. One clear offer, one price and one action.',
+  goal:'Weekend sales',kpi:'Friend tags, pairing sales on Sat and Sun',
+  cap:`Your weekend plans, sorted 🥐☕
+
+Any latte plus a warm butter croissant for ₱199, this Saturday and Sunday only. Bring a friend, grab a window seat and stay as long as you like.
+
+📍 Tasa & Tide, by the seawall, Isabela City
+⏰ 7 AM to 9 PM
+
+Tag the person you're bringing 👇`,
+  tags:['#TasaAndTide','#WeekendCoffee','#IsabelaCityCafe','#SupportLocalPH','#CoffeeAndCroissant'],
+  cta:'Tag a friend and visit on Saturday or Sunday',
+  visual:['Overhead shot of lattes and croissants on a wooden table','Round price sticker in caramel with the deal amount','Banner saying "Sat & Sun only" so the deadline is clear','Story version with a link sticker to the map location']},
+ {d:'Sat',date:'Dec 5',pillar:'Inspiration',c:'#6b4a35',title:'A slow Saturday quote',fmt:'Single image',type:'quote',plat:'Instagram, Facebook',time:'9:00 AM',thumb:'book',
+  quote:'Good coffee is worth the wait. So are you.',
+  why:'A soft, shareable post for a slow morning. Quotes get shared to Stories, which brings new people to the page.',
+  goal:'Shares and brand warmth',kpi:'Shares to Stories, saves',
+  cap:`A little reminder for your Saturday ☕
+
+Share this with someone who deserves a slow morning.`,
+  tags:['#TasaAndTide','#SlowMorning','#CoffeeQuotes','#WeekendVibes'],
+  cta:'Share to your Story',
+  visual:['Moody photo of a cup on a book by the window','Darken the photo slightly so the white quote is easy to read','Serif italic for the quote, small brand name below']},
+ {d:'Sun',date:'Dec 6',pillar:'Community',c:'#2c6a63',title:'Slow Sunday Stories',fmt:'Stories · 4 frames',type:'story',plat:'Instagram, Facebook Stories',time:'4:00 PM',thumb:'cafe',
+  why:'A light day: thank customers, repost their photos and announce the free drink winner from Wednesday.',
+  goal:'Community and next week ideas',kpi:'Story replies, question box answers',
+  frames:[{k:'cafe',t:'Thank you for this week, Isabela 💛'},{k:'hand',repost:'Repost from a customer, with permission',t:'Your photos made our week'},{k:'trio',q:'What should we brew next?'},{k:'latte',t:'Free drink winner: announced here at 6 PM'}],
+  cap:`Stories only, no feed post.
+
+Frame 1: "Thank you for this week, Isabela 💛"
+Frame 2: repost a customer's photo (ask first, tag them)
+Frame 3: question sticker, "What should we brew next?"
+Frame 4: announce Wednesday's free drink winner`,
+  tags:['Tag customers in reposts','Use the location sticker'],
+  cta:'Reply with a drink idea',
+  visual:['Interior photo to open, warm and busy','Customer repost with their tag and a thank-you','Question box on a brand-color background','Save all four frames to a "This Week" highlight']},
+];
+
+const $=s=>document.querySelector(s);
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let cur=0, timers=[];
+const clearT=()=>{timers.forEach(t=>{clearInterval(t);clearTimeout(t)});timers=[]};
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+$('#heroBg').style.backgroundImage=`url(${img('bar',1600)})`;
+
+/* week strip + table */
+DAYS.forEach((D,i)=>{
+  const li=document.createElement('li');
+  li.innerHTML=`<button class="day" style="--c:${D.c}" aria-pressed="false" data-i="${i}">
+    <div class="thumb" style="background-image:url(${img(D.thumb,420)})"><span>${D.d}</span></div>
+    <div class="body"><div class="dname">${D.date}</div><span class="pill"><i></i>${D.pillar}</span><span class="fmt">${D.fmt} · ${D.time}</span></div></button>`;
+  $('#week').appendChild(li);
+  const tr=document.createElement('tr'); tr.dataset.i=i;
+  tr.innerHTML=`<td>${D.d}, ${D.date}</td><td><span class="tag pc" style="--c:${D.c}">${D.pillar}</span></td><td>${D.fmt}</td><td>${D.plat}</td><td>${D.time}</td><td>${D.goal}</td><td>${D.kpi}</td>`;
+  tr.addEventListener('click',()=>{show(i);document.querySelector('.detail').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})});
+  $('#rows').appendChild(tr);
+});
+$('#week').addEventListener('click',e=>{const b=e.target.closest('.day');if(b)show(+b.dataset.i)});
+document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='ArrowRight')show((cur+1)%7);if(e.key==='ArrowLeft')show((cur+6)%7)});
+
+const photo=(k,extra='')=>`<div class="ph" style="background-image:url(${img(k)})" data-alt="${esc(P[k][2])}" role="img" aria-label="${esc(P[k][2])}"></div>${extra}`;
+const ICON={
+  heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/></svg>',
+  comment:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12a8 8 0 1 1-3-6.2L21 4l-1 4.5A8 8 0 0 1 20 12z"/></svg>',
+  share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg>',
+  save:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-5-6 5z"/></svg>',
+  prev:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#222" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg>',
+  next:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#222" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg>',
+};
+const igTop=`<div class="notch"></div><div class="ig-top"><div class="av"><b>T</b></div><div class="h">tasaandtide<small>Isabela City</small></div><span class="dots">···</span></div>`;
+const bottom=D=>{const first=D.cap.split('\n')[0];return `<div class="ig-act">${ICON.heart}${ICON.comment}${ICON.share}<span class="save">${ICON.save}</span></div>
+  <div class="ig-cap"><b>tasaandtide</b> ${esc(first)} <span class="more">more</span><br><span class="tg">${D.tags.filter(t=>t.startsWith('#')).slice(0,4).join(' ')}</span></div>`};
+const heart=`<svg class="heart-pop" viewBox="0 0 24 24" fill="#fff"><path d="M12 21s-7.5-4.6-9.6-9.4A5.3 5.3 0 0 1 12 6.9a5.3 5.3 0 0 1 9.6 4.7C19.5 16.4 12 21 12 21z"/></svg>`;
+
+function carousel(D,box,render){
+  const n=D.slides.length;
+  box.innerHTML=`<div class="track">${D.slides.map(render).join('')}</div><span class="count">1/${n}</span>
+    <button class="navb p" aria-label="Previous slide">${ICON.prev}</button><button class="navb n" aria-label="Next slide">${ICON.next}</button>
+    <div class="cdots">${D.slides.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`;
+  let i=0; const go=j=>{i=(j+n)%n;box.querySelector('.track').style.transform=`translateX(${-i*100}%)`;box.querySelector('.count').textContent=`${i+1}/${n}`;box.querySelectorAll('.cdots i').forEach((d,k)=>d.classList.toggle('on',k===i));
+    box.querySelectorAll('.slide')[i].querySelectorAll('.ratio i').forEach(b=>{b.style.animation='none';b.offsetWidth;b.style.animation=''})};
+  box.querySelector('.p').onclick=()=>{go(i-1);restart()}; box.querySelector('.n').onclick=()=>{go(i+1);restart()};
+  let t; const restart=()=>{clearInterval(t);if(!RM){t=setInterval(()=>go(i+1),3200);timers.push(t)}};
+  box.addEventListener('mouseenter',()=>clearInterval(t)); box.addEventListener('mouseleave',restart); restart();
+}
+
+function renderPhone(D){
+  clearT(); const S=$('#screen'); S.classList.remove('swap'); void S.offsetWidth; S.classList.add('swap');
+  if(D.type==='reel'||D.type==='story') return renderTall(D,S);
+  S.innerHTML=igTop+`<div class="media feed" id="media"></div>`+bottom(D);
+  const M=$('#media');
+  if(D.type==='carousel') carousel(D,M,s=>`<div class="slide">${photo(s.k,'<div class="shade"></div>')}<div class="ov"><div class="k">${s.kick}</div><div class="t">${s.t}</div><div class="s">${s.s}</div></div></div>`);
+  if(D.type==='edu') carousel(D,M,s=>s.cover?`<div class="slide">${photo(s.k,'<div class="shade"></div>')}<div class="ov"><div class="k">Coffee 101</div><div class="t">${s.t}</div><div class="s">${s.s}</div></div></div>`
+     :`<div class="slide">${photo(s.k)}<span class="edu-num">${s.n}</span><div class="edu-card"><b>${s.name}</b><span>${s.desc}</span>
+       <div class="ratio">${s.mix.map(m=>`<i style="width:${m[0]}%;background:${m[1]};${m[1]==='#ffffff'?'box-shadow:inset 0 0 0 1px #ddd':''}"></i>`).join('')}</div>
+       <div class="legend">${s.mix.map(m=>`<span><i style="background:${m[1]};${m[1]==='#ffffff'?'box-shadow:inset 0 0 0 1px #ccc':''}"></i>${m[2]}</span>`).join('')}</div></div></div>`);
+  if(D.type==='engage'){
+    M.innerHTML=photo('lineup','<div class="shade" style="background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,0) 40%,rgba(0,0,0,.35))"></div>')+`<div class="ask"><small>Settle this for us</small>What's your go-to order?</div>
+      <div class="comments">${D.comments.map(c=>`<div class="cm"><span class="a" style="background:${c[2]}"></span><span><b>${c[0]}</b> ${esc(c[1])}</span></div>`).join('')}</div>`+heart;
+    const cms=[...M.querySelectorAll('.cm')]; let k=0;
+    const step=()=>{ if(k<cms.length){cms[k++].classList.add('in')} else {cms.forEach(c=>c.classList.remove('in'));k=0} };
+    if(RM) cms.forEach(c=>c.classList.add('in')); else {timers.push(setInterval(step,1100));step()}
+  }
+  if(D.type==='promo'){
+    M.innerHTML=photo('croissant','<div class="shade"></div>')+`<div class="ribbon">Sat &amp; Sun only</div><div class="sticker"><div><span>Latte + croissant</span><b>₱199</b></div></div>
+      <div class="ov"><div class="k">The weekend pairing</div><div class="t">Bring a friend, stay a while</div><div class="s">By the seawall · 7 AM to 9 PM</div></div>`+heart;
+  }
+  if(D.type==='quote'){
+    const words=D.quote.split(' ');
+    M.innerHTML=photo('book')+`<div class="quote"><div><p>${words.map((w,i)=>`<span style="animation-delay:${.25+i*.18}s">${esc(w)}</span>`).join(' ')}</p><small>Tasa &amp; Tide</small></div></div>`+heart;
+  }
+  // double-tap like
+  M.addEventListener('dblclick',()=>{const h=M.querySelector('.heart-pop');if(h){h.classList.remove('go');void h.offsetWidth;h.classList.add('go')}});
+}
+
+function renderTall(D,S){
+  const items=D.type==='reel'?D.clips:D.frames, dur=D.type==='reel'?5000:3600;
+  S.innerHTML=`<div class="notch"></div><div class="media tall" id="media"></div>`;
+  const M=$('#media');
+  M.innerHTML=items.map((c,i)=>`<div class="slide-l" data-i="${i}" style="position:absolute;inset:0;opacity:${i?0:1};transition:opacity .6s ease">${photo(c.k,'<div class="shade" style="background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,0) 30%,rgba(0,0,0,.55))"></div>')}
+     ${c.repost?`<span class="repost">${c.repost}</span>`:''}${c.q?`<div class="qbox"><div>${c.q}</div><p>Type something…</p></div>`:''}</div>`).join('')+
+    `<div class="reel-ui"><div class="bars">${items.map(()=>'<i><b></b></i>').join('')}</div>
+     ${D.type==='reel'?`<span class="reel-badge">Reels · 0:15</span><div class="reel-txt" id="rt"></div>
+       <div class="reel-side"><span>${ICON.heart}</span><span>${ICON.comment}</span><span>${ICON.share}</span></div>
+       <div class="reel-bot"><div class="u"><div class="av"><b>T</b></div>tasaandtide</div>Four minutes behind our bar ☕ Sound on<div class="ticker"><span>♪ Original audio · Tasa &amp; Tide · café sounds</span></div></div>`
+     :`<div class="ig-top" style="position:absolute;top:58px;left:0;right:0;padding:0 14px;color:#fff"><div class="av"><b>T</b></div><div class="h" style="color:#fff">tasaandtide<small style="color:#eee">Your story · 4h</small></div></div><div class="story-txt" id="rt"></div>`}
+     <div class="tap" aria-label="Tap to go to the next frame" role="button" tabindex="0"></div></div>`;
+  const bars=[...M.querySelectorAll('.bars b')], layers=[...M.querySelectorAll('.slide-l')], rt=M.querySelector('#rt');
+  let i=0,t0=performance.now(),raf;
+  const setText=()=>{const t=items[i].t;rt.innerHTML=t?t.split(' ').map((w,k)=>`<span style="animation-delay:${k*.07}s">${esc(w)}</span>`).join(' '):''};
+  const go=j=>{i=(j+items.length)%items.length;t0=performance.now();layers.forEach((l,k)=>l.style.opacity=k===i?1:0);bars.forEach((b,k)=>b.style.width=k<i?'100%':'0');setText()};
+  const loop=now=>{const p=Math.min(1,(now-t0)/dur);bars[i].style.width=(p*100)+'%';if(p>=1)go(i+1);raf=requestAnimationFrame(loop)};
+  M.querySelector('.tap').onclick=()=>go(i+1);
+  setText(); if(!RM){raf=requestAnimationFrame(loop);}
+  stopRaf=()=>cancelAnimationFrame(raf);
+}
+let stopRaf=()=>{};
+
+function renderBrief(D){
+  const list=a=>`<ul class="shot">${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+  $('#brief').innerHTML=`<div class="anim">
+    <div class="head"><span class="tag pc" style="--c:${D.c}">${D.pillar}</span><span class="tag">${D.d}, ${D.date}</span><span class="tag">${D.fmt}</span></div>
+    <div><h3>${esc(D.title)}</h3><p class="why">${esc(D.why)}</p></div>
+    <dl class="facts"><div><dt>Post time</dt><dd>${D.time}</dd></div><div><dt>Platforms</dt><dd>${D.plat}</dd></div><div><dt>Goal</dt><dd>${D.goal}</dd></div><div><dt>Watch</dt><dd>${D.kpi}</dd></div></dl>
+    <div class="block"><h4>${D.type==='story'?'Story plan':'Caption'} <button class="copy" type="button">Copy</button></h4><p class="cap" id="capText">${esc(D.cap)}</p></div>
+    <div class="two">
+      <div class="block"><h4>${D.type==='reel'?'Shot list':'Visual direction'}</h4>${list(D.shots||D.visual)}</div>
+      <div class="block"><h4>Call to action</h4><p style="margin:0 0 12px;font-weight:700">${esc(D.cta)}</p><h4>Hashtags</h4><ul class="chips">${D.tags.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>
+    </div>
+    <div class="navrow"><button type="button" data-go="-1">← ${DAYS[(cur+6)%7].d}</button><button type="button" data-go="1">${DAYS[(cur+1)%7].d} →</button></div>
+  </div>`;
+  $('#brief .copy').onclick=async e=>{const txt=D.cap+'\n\n'+D.tags.filter(t=>t.startsWith('#')).join(' ');
+    try{await navigator.clipboard.writeText(txt);e.target.textContent='Copied'}catch(_){const r=document.createRange();r.selectNodeContents($('#capText'));const s=getSelection();s.removeAllRanges();s.addRange(r);e.target.textContent='Selected, press Ctrl+C'}
+    setTimeout(()=>e.target.textContent='Copy',1800)};
+  $('#brief').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show((cur+(+b.dataset.go)+7)%7));
+}
+
+function show(i){
+  stopRaf(); cur=i; const D=DAYS[i];
+  document.querySelectorAll('.day').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+  renderPhone(D); renderBrief(D);
+}
+
+// credits
+const seen=new Set();
+$('#credits').innerHTML=Object.values(P).filter(p=>!seen.has(p[0])&&seen.add(p[0])).map(p=>`<div>${esc(p[2])}: <a href="https://unsplash.com/@${p[1]}" target="_blank" rel="noopener">@${p[1]}</a></div>`).join('');
+
+// image fallback: show a labelled tint if a photo fails to load
+show(0);
+</script>
+</body>
+</html>
