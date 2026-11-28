@@ -347,7 +347,7 @@ h1 .line{display:block;white-space:nowrap}
           <p class="eyebrow">Open for</p>
           <dl class="list"><dt>Virtual assistant for</dt><dd class="niche-line"><span id="niche">Social media management</span></dd><dd class="niche-sub">08 niches · fully remote</dd></dl>
           <p class="live"><i id="liveDot"></i>Taking new clients</p>
-          <a href="#" class="latest" data-open="work"><span>Latest work</span><b>Insure Estate content calendar →</b></a>
+          <a href="#" class="latest" data-tour="coffee"><span>Latest work</span><b>Tasa &amp; Tide coffee shop calendar →</b></a>
         </div>
         <div class="panel">
           <svg class="corner tr" viewBox="0 0 10.5 10.5"><path d="M0 .5H10V10.5"/></svg><svg class="corner tl" viewBox="0 0 10.5 10.5"><path d="M0 .5H10V10.5"/></svg><svg class="corner bl" viewBox="0 0 10.5 10.5"><path d="M0 .5H10V10.5"/></svg><svg class="corner br" viewBox="0 0 10.5 10.5"><path d="M0 .5H10V10.5"/></svg>
@@ -436,7 +436,7 @@ const SPOTS = [
   { id:"hands", label:"the hands", lead:"services — start here", title:"What I can do for you", px:[290,1140], zoom:4.1, side:"l", html:`
     <p class="lead">Eight ways I can take work off your plate. Pick one niche, or combine a few into one support role.</p>
     <dl class="rows niche">
-      <div><dt><s>01</s>Social media management</dt><dd>Content calendars, Canva graphics, scheduling posts and community management.<br><a href="#" class="see" data-open="work">See sample: Insure Estate content calendar →</a></dd></div>
+      <div><dt><s>01</s>Social media management</dt><dd>Content calendars, Canva graphics, scheduling posts and community management.<br><a href="#" class="see" data-open="work">See samples: Tasa &amp; Tide and Insure Estate content calendars →</a></dd></div>
       <div><dt><s>02</s>Real estate VA</dt><dd>Listing upkeep, lead follow-up, appointment setting and client coordination.<br><a href="#" class="see" data-open="work">See samples: Insure Estate website, Verde 3D tour →</a></dd></div>
       <div><dt><s>03</s>General VA</dt><dd>Inbox and calendar management, data entry and day-to-day admin.</dd></div>
       <div><dt><s>04</s>Digital marketing</dt><dd>Campaign support, content creation and growing brand presence online.<br><a href="#" class="see" data-open="work">See sample: Insure Estate website →</a></dd></div>
@@ -553,7 +553,15 @@ const EXTRA = {
     <dl class="rows wide">
       <div><dt><s>03</s>Real estate VA · interactive 3D listing tour · Verde Residence</dt><dd>A two-storey, 3-bed home presented as a tour buyers can explore themselves. Visitors orbit the house, lift the roof off each floor, and open any of the 11 rooms for its size and features.</dd></div>
     </dl>
-    <ul class="chips" aria-label="Tour features"><li>11 rooms</li><li>Floor-by-floor view</li><li>Day · golden hour · night</li><li>Guided walkthrough</li><li>Room sizes in m² &amp; sq ft</li></ul>`},
+    <ul class="chips" aria-label="Tour features"><li>11 rooms</li><li>Floor-by-floor view</li><li>Day · golden hour · night</li><li>Guided walkthrough</li><li>Room sizes in m² &amp; sq ft</li></ul>
+    <button type="button" class="work-thumb" data-tour="coffee" aria-label="Open the Tasa &amp; Tide 7-day content calendar">
+      <img src="https://images.unsplash.com/photo-1592663527359-cf6642f54cff?w=960&amp;h=600&amp;q=80&amp;auto=format&amp;fit=crop" alt="Cream being poured into two glasses of iced coffee" width="960" height="600" loading="lazy">
+      <span class="work-play"><i></i>Open calendar</span>
+    </button>
+    <dl class="rows wide">
+      <div><dt><s>04</s>Social media management · 7-day content calendar · Tasa &amp; Tide Coffee Co.</dt><dd>A week of posts for a fictional seaside coffee shop: best sellers, a coffee guide, an engagement question, a behind-the-scenes reel, a weekend promo, a quote and Sunday Stories. Each day has a phone preview, caption, hashtags, posting time and what to measure.</dd></div>
+    </dl>
+    <ul class="chips" aria-label="Calendar features"><li>7 days · 3 platforms</li><li>Carousel, reel &amp; Stories</li><li>Captions &amp; hashtags</li><li>Goals &amp; KPIs</li><li>Brand kit</li></ul>`},
 };
 SPOTS.forEach((s,i)=>{ s.n=String(i+1).padStart(2,"0"); s.u=s.px[0]/IMG_W; s.v=1-s.px[1]/IMG_H; });
 
@@ -945,7 +953,8 @@ const tourWrap=$("#tourWrap"), tourFrame=$("#tourFrame"); let tourOpen=false;
 const tourS=new Spring(0,SHEET,p=>{ const q=clamp(p); tourWrap.style.clipPath=q>=1?"":`inset(${((1-q)*50).toFixed(2)}% ${((1-q)*50).toFixed(2)}% round ${((1-q)*2).toFixed(2)}rem)`; tourWrap.style.opacity=clamp(p*2); if(p<.01&&!tourOpen) tourWrap.classList.remove("open"); },.002);
 const WORKS={ insure:{src:"works/insure-estate.html",n:"01",label:"Insure Estate · brand website",title:"Insure Estate website"},
   calendar:{src:"works/insure-content-calendar.html",n:"02",label:"Insure Estate · December content calendar",title:"Insure Estate December content calendar"},
-  verde:{src:"works/verde-residence.html",n:"03",label:"Verde Residence · interactive 3D listing tour",title:"Verde Residence interactive 3D tour"} };
+  verde:{src:"works/verde-residence.html",n:"03",label:"Verde Residence · interactive 3D listing tour",title:"Verde Residence interactive 3D tour"},
+  coffee:{src:"works/coffee-content-calendar.html",n:"04",label:"Tasa & Tide Coffee Co. · 7-day content calendar",title:"Tasa & Tide 7-day content calendar"} };
 let tourKey=null;
 function openTour(key="insure"){ const w=WORKS[key]||WORKS.insure;
   if(tourKey!==key){ tourKey=key; tourFrame.src=w.src; tourFrame.title=w.title; tourWrap.setAttribute("aria-label",w.title); $("#tourLabel").innerHTML=`<b>Work ${w.n}</b>${w.label}`; }
