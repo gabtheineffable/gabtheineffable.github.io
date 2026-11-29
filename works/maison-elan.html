@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maison Élan · A Scent That Tells Your Story · Content Writing Portfolio Project</title>
+<meta name="description" content="A speculative content writing case study for Maison Élan, a fictional fragrance brand: strategy, website copy, SEO blog, email campaign and Instagram content, by Niño Gabriel Sta. Ana.">
+<meta property="og:title" content="Maison Élan · Content Writing Portfolio Project">
+<meta property="og:description" content="Brand strategy, website copy, SEO, email and social content for a fictional fragrance house. Written and art-directed by Niño Gabriel Sta. Ana.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1733660227163-01bc46e0d7d7?w=1200&q=80&auto=format&fit=crop">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ivory:#F3EEE5; --mist:#EAE3D8; --stone:#DDD4C7; --taupe:#766656; --espresso:#2A211A; --ink:#2A211A;
+  --olive:#4F5435; --rose:#C9A39A; --rose-soft:#EBD9D2; --gold:#A9864F;
+  --line:rgba(42,33,26,.16); --line-strong:rgba(42,33,26,.38);
+  --serif:'Instrument Serif', 'Times New Roman', Georgia, serif;
+  --sans:'Instrument Sans', 'Helvetica Neue', Arial, sans-serif;
+  --pad:clamp(1.25rem,4vw,4.5rem);
+  --ease:cubic-bezier(.2,.7,.1,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ivory);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{display:block;max-width:100%}
+a{color:inherit}
+p{text-wrap:pretty}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:400;line-height:1.05;letter-spacing:-.01em;text-wrap:balance}
+em,i{font-style:italic}
+.serif{font-family:var(--serif)}
+.small{font-size:13.5px;line-height:1.5}
+.muted{color:var(--taupe)}
+.label{font:500 13px/1.3 var(--sans);letter-spacing:.02em;color:var(--taupe)}
+.dark .label{color:#BFAE98}
+.rule{height:1px;background:var(--line);border:0}
+
+/* running chrome */
+.topbar{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px var(--pad);font:500 13px/1 var(--sans);color:var(--ink);background:rgba(243,238,229,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar .wm{font:400 20px/1 var(--serif);letter-spacing:.01em}
+.topbar .count{font-variant-numeric:tabular-nums;color:var(--taupe)}
+.topbar button{all:unset;cursor:pointer;padding:8px 14px;border:1px solid var(--line-strong);border-radius:99px}
+.topbar button:focus-visible,.toc a:focus-visible{outline:2px solid var(--olive);outline-offset:3px}
+.toc{position:fixed;inset:0;z-index:60;background:var(--espresso);color:var(--ivory);display:none;padding:90px var(--pad) 40px;overflow:auto}
+.toc.open{display:block}
+.toc ol{list-style:none;columns:2;column-gap:4rem;max-width:1100px}
+.toc li{break-inside:avoid;border-top:1px solid rgba(243,238,229,.18)}
+.toc a{display:flex;gap:1.2rem;padding:14px 0;text-decoration:none;font:400 clamp(1.3rem,2.2vw,1.9rem)/1.2 var(--serif)}
+.toc a span{font:500 13px/2.2 var(--sans);color:#BFAE98;min-width:2.2rem;font-variant-numeric:tabular-nums}
+.toc .close{position:absolute;top:22px;right:var(--pad)}
+
+/* pages */
+.page{position:relative;min-height:100vh;padding:calc(84px + 2vw) var(--pad) 5rem;border-bottom:1px solid var(--line);overflow:hidden}
+.page.mist{background:var(--mist)} .page.stone{background:var(--stone)} .page.dark{background:var(--espresso);color:var(--ivory)} .page.rose{background:var(--rose-soft)}
+.folio{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:clamp(2rem,4vw,3.5rem)}
+.dark .folio{border-color:rgba(243,238,229,.2)}
+.folio .n{font:400 clamp(2.6rem,4vw,3.6rem)/1 var(--serif);font-variant-numeric:tabular-nums}
+.folio .t{font:500 13px/1.3 var(--sans);color:var(--taupe);text-align:right}
+.dark .folio .t{color:#BFAE98}
+.wrap{max-width:1360px;margin:0 auto}
+.h-xl{font-size:clamp(3.4rem,9vw,9.5rem);line-height:.95}
+.h-l{font-size:clamp(2.5rem,5vw,4.6rem)}
+.h-m{font-size:clamp(1.8rem,3vw,2.6rem);line-height:1.1}
+.h-s{font-size:1.5rem;line-height:1.2}
+.lede{font:400 clamp(1.15rem,1.6vw,1.35rem)/1.55 var(--sans);max-width:62ch}
+.cols{display:grid;gap:clamp(1.5rem,3vw,3rem)}
+.c2{grid-template-columns:repeat(2,1fr)} .c3{grid-template-columns:repeat(3,1fr)} .c4{grid-template-columns:repeat(4,1fr)} .c5{grid-template-columns:repeat(5,1fr)}
+.span2{grid-column:span 2}
+.card{border-top:1px solid var(--line-strong);padding-top:1rem}
+.card h3{font-size:1.45rem;margin-bottom:.5rem}
+.card p,.card li{font-size:15.5px;line-height:1.55}
+.card ul{padding-left:1.1rem}
+.photo{position:relative;overflow:hidden;background:var(--stone)}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo figcaption{position:absolute;left:10px;bottom:8px;font:500 11px/1 var(--sans);color:#fff;opacity:.85;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.chip{display:inline-block;font:500 12.5px/1 var(--sans);padding:7px 11px;border:1px solid var(--line-strong);border-radius:99px;margin:0 6px 6px 0}
+.dark .chip{border-color:rgba(243,238,229,.35)}
+.btn{display:inline-flex;align-items:center;gap:.6rem;font:600 14px/1 var(--sans);letter-spacing:.02em;padding:15px 22px;border-radius:2px;text-decoration:none;border:1px solid var(--espresso)}
+.btn.fill{background:var(--espresso);color:var(--ivory)} .btn.olive{background:var(--olive);border-color:var(--olive);color:var(--ivory)}
+.btn.ghost{background:transparent;color:var(--espresso)}
+.note{font:400 13px/1.5 var(--sans);color:var(--taupe);border-left:2px solid var(--gold);padding-left:12px}
+.dark .note{color:#CDBEA9}
+blockquote.pull{font:400 clamp(1.6rem,2.6vw,2.3rem)/1.2 var(--serif);max-width:28ch}
+
+/* device mockups */
+.browser{background:#fff;border-radius:12px;box-shadow:0 1px 2px rgba(42,33,26,.06),0 30px 80px -30px rgba(42,33,26,.35);overflow:hidden;border:1px solid rgba(42,33,26,.12)}
+.browser .bar{display:flex;align-items:center;gap:8px;padding:11px 14px;background:#F6F2EC;border-bottom:1px solid rgba(42,33,26,.1)}
+.browser .bar i{width:11px;height:11px;border-radius:50%;background:#D9CFC2}
+.browser .bar .url{flex:1;margin:0 40px 0 18px;background:#fff;border-radius:6px;padding:6px 12px;font:500 12px/1 var(--sans);color:#7a6c5e;text-align:center}
+.browser .viewport{height:min(78vh,760px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.scrollhint{font:500 12px/1 var(--sans);color:var(--taupe);margin-top:10px}
+
+/* mini site (inside browser) */
+.site{--s:1;font-family:var(--sans);color:var(--espresso);background:var(--ivory)}
+.site nav{display:flex;justify-content:space-between;align-items:center;padding:18px 36px;font-size:13px;border-bottom:1px solid var(--line)}
+.site nav .logo{font:400 24px/1 var(--serif)}
+.site nav .links{display:flex;gap:22px}
+.site .sec{padding:56px 36px}
+.site .eyebrow{font:500 12.5px/1 var(--sans);color:var(--taupe);margin-bottom:14px}
+.site h2{font-size:42px;margin-bottom:14px}
+.site h3{font-size:24px}
+.site p{font-size:15.5px;line-height:1.6}
+.site .prod{background:#fff;padding:0 0 16px}
+.site .prod .photo{aspect-ratio:4/5}
+.site .prod h3{margin:14px 14px 4px}
+.site .prod p{margin:0 14px;font-size:14px}
+.site .prod .meta{margin:10px 14px 0;font:600 13px/1 var(--sans)}
+
+/* email */
+.inbox{background:#fff;border:1px solid rgba(42,33,26,.12);border-radius:10px;overflow:hidden;font-size:14px}
+.inbox .row{display:grid;grid-template-columns:150px 1fr 70px;gap:14px;padding:13px 16px;border-bottom:1px solid rgba(42,33,26,.08);align-items:baseline}
+.inbox .row:last-child{border-bottom:0}
+.inbox .row b{font-weight:600}
+.inbox .row .pv{color:#8a7d70}
+.inbox .tag{font:600 10.5px/1 var(--sans);letter-spacing:.04em;color:var(--olive);background:#E6E8DA;padding:4px 6px;border-radius:3px;margin-right:6px}
+.email{max-width:600px;margin:0 auto;background:#FBF8F3;box-shadow:0 30px 80px -40px rgba(42,33,26,.45);border:1px solid rgba(42,33,26,.1)}
+.email .ehead{text-align:center;padding:26px 0 18px;font:400 30px/1 var(--serif);border-bottom:1px solid var(--line)}
+.email .ebody{padding:36px 44px 40px}
+.email h3{font-size:36px;margin-bottom:18px;line-height:1.08}
+.email p{font-size:15.5px;line-height:1.65;margin-bottom:14px}
+.email .efoot{padding:22px 44px 30px;font-size:12px;color:var(--taupe);border-top:1px solid var(--line);text-align:center;line-height:1.6}
+.email .cta{display:block;width:max-content;margin:24px auto 6px;background:var(--espresso);color:var(--ivory);padding:15px 28px;font:600 13.5px/1 var(--sans);letter-spacing:.03em;text-decoration:none}
+.email .notes3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}
+.email .notes3 .photo{aspect-ratio:1}
+.email .notes3 h4{font-size:20px;margin:10px 0 4px}
+.email .notes3 p{font-size:13.5px;line-height:1.5}
+
+/* instagram */
+.ig-tile{aspect-ratio:1;position:relative;overflow:hidden;background:var(--stone);color:var(--ivory)}
+.ig-tile img{width:100%;height:100%;object-fit:cover}
+.ig-tile .ov{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:7%;background:linear-gradient(to top,rgba(30,22,16,.62),rgba(30,22,16,0) 55%)}
+.ig-tile .ov h4{font:400 clamp(1.1rem,1.9vw,1.7rem)/1.1 var(--serif)}
+.slide{aspect-ratio:4/5;position:relative;overflow:hidden;padding:9%;display:flex;flex-direction:column;justify-content:space-between;border:1px solid rgba(42,33,26,.12)}
+.slide .sn{font:500 11px/1 var(--sans);opacity:.7;font-variant-numeric:tabular-nums}
+.slide h4{font:400 clamp(1.15rem,1.7vw,1.6rem)/1.12 var(--serif)}
+.slide p{font-size:12.5px;line-height:1.45}
+.slide .big{font:400 clamp(1.7rem,2.8vw,2.6rem)/1 var(--serif)}
+.slide.img{color:#fff;padding:0} .slide.img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slide.img .in{position:relative;z-index:1;height:100%;padding:9%;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(to top,rgba(30,22,16,.66),rgba(30,22,16,.05) 60%)}
+.strip{display:grid;grid-template-columns:repeat(7,minmax(170px,1fr));gap:10px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
+.strip>*{scroll-snap-align:start}
+.phone{aspect-ratio:9/16;border-radius:22px;overflow:hidden;position:relative;background:#111;color:#fff;box-shadow:0 20px 50px -25px rgba(0,0,0,.6)}
+.phone img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.phone .bars{position:absolute;top:10px;left:10px;right:10px;display:flex;gap:4px;z-index:2}
+.phone .bars i{flex:1;height:2px;background:rgba(255,255,255,.45);border-radius:2px} .phone .bars i.on{background:#fff}
+.phone .in{position:absolute;inset:0;z-index:1;padding:34px 16px 18px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(to bottom,rgba(0,0,0,.25),rgba(0,0,0,0) 30%,rgba(0,0,0,0) 55%,rgba(0,0,0,.5))}
+.phone .who{display:flex;align-items:center;gap:8px;font:600 12px/1 var(--sans)}
+.phone .who i{width:24px;height:24px;border-radius:50%;background:var(--ivory);color:var(--espresso);display:grid;place-items:center;font:400 14px/1 var(--serif);font-style:normal}
+.phone h5{font:400 clamp(1.05rem,1.4vw,1.35rem)/1.15 var(--serif);text-shadow:0 1px 10px rgba(0,0,0,.35)}
+.sticker{background:#fff;color:#1d1814;border-radius:12px;padding:10px 12px;font:600 12px/1.3 var(--sans);box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.sticker .opts{display:flex;gap:6px;margin-top:8px} .sticker .opts span{flex:1;text-align:center;border:1px solid #e2dbd2;border-radius:8px;padding:7px 4px;font-weight:600}
+.sticker .slider{height:6px;border-radius:3px;background:linear-gradient(90deg,#E8D9D3,#C9A39A);margin-top:10px;position:relative} .sticker .slider b{position:absolute;left:62%;top:-9px;font-size:18px}
+
+/* table */
+table.cal{width:100%;border-collapse:collapse;font-size:14.5px}
+table.cal th{font:500 12.5px/1.3 var(--sans);color:var(--taupe);text-align:left;padding:10px 12px;border-bottom:1.5px solid var(--espresso)}
+table.cal td{padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+table.cal td:first-child{font:400 1.5rem/1 var(--serif)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(14px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media (max-width:980px){
+  .c3,.c4,.c5{grid-template-columns:repeat(2,1fr)}
+  .toc ol{columns:1}
+  .inbox .row{grid-template-columns:1fr;gap:2px}
+}
+@media (max-width:680px){
+  body{font-size:16px}
+  .c2,.c3,.c4,.c5{grid-template-columns:1fr} .span2{grid-column:auto}
+  .email .ebody{padding:26px 22px} .email .notes3{grid-template-columns:1fr}
+  .site .sec{padding:40px 20px} .site nav{padding:14px 20px} .site nav .links{display:none}
+  .topbar .count{display:none}
+}
+@media print{
+  .topbar,.toc{display:none}
+  .page{min-height:auto;break-after:page;padding-top:2rem}
+  .browser .viewport{height:auto;overflow:visible}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<header class="topbar" aria-label="Case study navigation">
+  <span class="wm">Maison Élan</span>
+  <span class="count" id="count" aria-live="polite">01 / 20 · Cover</span>
+  <button id="tocBtn" aria-expanded="false" aria-controls="toc">Contents</button>
+</header>
+<nav class="toc" id="toc" aria-label="Contents">
+  <button class="close btn ghost" id="tocClose" style="color:var(--ivory);border-color:rgba(243,238,229,.4)">Close</button>
+  <p class="label" style="margin-bottom:1.5rem">Maison Élan · A Scent That Tells Your Story · 20 pages</p>
+  <ol id="tocList"></ol>
+</nav>
+<main>
+
+<!-- 01 COVER -->
+<section class="page dark" id="p01" data-title="Cover" style="padding:0;min-height:100vh">
+  <div class="photo" style="position:absolute;inset:0"><img src="https://images.unsplash.com/photo-1733660227163-01bc46e0d7d7?w=2000&q=80&auto=format&fit=crop" alt="A round amber perfume bottle resting on folds of cream satin" fetchpriority="high"></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(28,21,16,.88) 0%,rgba(28,21,16,.55) 42%,rgba(28,21,16,.05) 75%)"></div>
+  <div style="position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;padding:calc(90px + 2vw) var(--pad) 3rem;max-width:1360px;margin:0 auto">
+    <p class="label" style="color:#D9C9B2">Content Writing Portfolio Project · Speculative work for a fictional brand</p>
+    <div>
+      <h1 class="h-xl rv" style="max-width:9ch">Maison Élan</h1>
+      <p class="rv" style="font:400 clamp(1.6rem,3vw,2.6rem)/1.15 var(--serif);margin-top:1.4rem;max-width:22ch;font-style:italic;color:#F1E6D6">A Scent That Tells Your Story</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:1.5rem;align-items:flex-end;border-top:1px solid rgba(243,238,229,.25);padding-top:1.2rem">
+      <p class="small" style="max-width:52ch;color:#E6DACA">Brand strategy, website copy, an SEO article, a three-part email campaign and a week of Instagram content for a boutique fragrance house. Written and art-directed by Niño Gabriel Sta. Ana, Content Writing Virtual Assistant.</p>
+      <p class="small" style="color:#BFAE98">Maison Élan, its products and its customers are fictional.<br>Photography: Unsplash, credited on page 20.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 02 OVERVIEW -->
+<section class="page" id="p02" data-title="Project overview">
+<div class="wrap">
+  <div class="folio"><span class="n">02</span><span class="t">Project overview</span></div>
+  <div class="cols c2" style="align-items:end">
+    <h2 class="h-l rv">One campaign, written to work in every place a customer meets the brand.</h2>
+    <p class="lede rv">Maison Élan needed a launch campaign that explains what its fragrances are about, helps people choose one without visiting a store, and gives the brand a voice that sounds the same on a product page, in an inbox and on Instagram.</p>
+  </div>
+  <div class="cols c4" style="margin-top:4rem">
+    <div class="card rv"><p class="label">Objective</p><p style="margin-top:.6rem">Introduce the collection, teach the basics of fragrance in plain words, and move readers from curiosity to the discovery set or a full bottle.</p></div>
+    <div class="card rv"><p class="label">Industry</p><p style="margin-top:.6rem">Luxury-inspired fragrance, sold online. Signature, floral, fresh and woody scents, discovery sets and gift collections.</p></div>
+    <div class="card rv"><p class="label">Campaign concept</p><p style="margin-top:.6rem"><em class="serif" style="font-size:1.25rem">A Scent That Tells Your Story.</em> Every fragrance begins as a remembered moment. The campaign asks customers which moment they want to carry.</p></div>
+    <div class="card rv"><p class="label">My role</p><p style="margin-top:.6rem">Content strategy, copywriting, SEO, email and social content, plus the art direction and layout of this case study.</p></div>
+  </div>
+  <div class="cols" style="grid-template-columns:1.1fr 1fr;margin-top:4.5rem;align-items:start">
+    <div class="photo rv" style="aspect-ratio:5/4"><img src="https://images.unsplash.com/photo-1634665810235-011d663754e7?w=1200&q=80&auto=format&fit=crop" alt="Soft folds of white linen" loading="lazy"></div>
+    <div>
+      <p class="label" style="margin-bottom:1rem">Deliverables in this case study</p>
+      <table class="cal" style="font-size:15px">
+        <tr><td style="font-size:1.25rem;width:3rem">1</td><td>Brand strategy: story, persona, audience needs, voice guide, five content pillars and messaging</td><td class="muted">pp. 3–6</td></tr>
+        <tr><td style="font-size:1.25rem">2</td><td>Website copy: homepage, three product pages, About and FAQ</td><td class="muted">pp. 7–10</td></tr>
+        <tr><td style="font-size:1.25rem">3</td><td>SEO article (about 890 words) with keyword plan and metadata</td><td class="muted">pp. 11–12</td></tr>
+        <tr><td style="font-size:1.25rem">4</td><td>Three-email campaign: launch, education, spotlight</td><td class="muted">pp. 13–15</td></tr>
+        <tr><td style="font-size:1.25rem">5</td><td>Six captions, three carousels, three Story sequences and a Reel</td><td class="muted">pp. 16–18</td></tr>
+        <tr><td style="font-size:1.25rem">6</td><td>Seven-day calendar and a content writing workflow</td><td class="muted">p. 19</td></tr>
+      </table>
+      <p class="note" style="margin-top:1.6rem">This is a speculative portfolio project. Maison Élan is not a real company and none of this work was commissioned by a client. No results, reviews or sales figures are claimed.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- 03 BRAND -->
+<section class="page mist" id="p03" data-title="Brand introduction">
+<div class="wrap">
+  <div class="folio"><span class="n">03</span><span class="t">Brand introduction</span></div>
+  <div class="cols" style="grid-template-columns:1fr 1.15fr;align-items:start">
+    <div class="photo rv" style="aspect-ratio:4/5;position:sticky;top:110px"><img src="https://images.unsplash.com/photo-1705899844877-81bb0a0665c1?w=1100&q=80&auto=format&fit=crop" alt="A perfume bottle with a blank label lying among smooth stones" loading="lazy"></div>
+    <div>
+      <p class="label">The brand story</p>
+      <h2 class="h-l rv" style="margin:.6rem 0 1.6rem">People rarely describe a perfume by its notes. They describe where it takes them.</h2>
+      <div class="rv" style="max-width:60ch;display:grid;gap:1rem">
+        <p>A grandmother's dresser drawer. The first cold morning of a trip. A sweater someone left on the back of a chair. Maison Élan was built around that observation. Each fragrance starts as a written memory, a few lines about a real kind of moment, before a single note is chosen. The scent is then composed to hold that feeling.</p>
+        <p>The brand exists for people who want a fragrance that feels personal without needing to know the vocabulary of perfumery. It explains notes in everyday language, sells small discovery vials so customers can live with a scent before committing, and gives every bottle a short story that customers can make their own.</p>
+        <p>That storytelling is what sets Maison Élan apart. Many fragrance brands sell mystery. Maison Élan sells recognition: the moment a customer reads a description and thinks, <em>I know that feeling.</em></p>
+      </div>
+      <div class="cols c2" style="margin-top:2.6rem">
+        <div class="card"><p class="label">Positioning</p><p style="margin-top:.5rem">For people who care how things are made and why, Maison Élan is the fragrance house that starts with a story, so choosing a scent feels like choosing a memory rather than decoding a formula.</p></div>
+        <div class="card"><p class="label">Values</p><p style="margin-top:.5rem">Personal expression · Thoughtful design · Memorable experiences · Quality storytelling · Simplicity · Creativity · Emotional connection</p></div>
+      </div>
+      <div class="card" style="margin-top:2rem"><p class="label">Messaging</p>
+        <p class="serif" style="font-size:1.9rem;line-height:1.1;margin:.6rem 0 .8rem">Every fragrance tells a story.</p>
+        <p><b>Short description.</b> Maison Élan is a boutique fragrance house making floral, fresh and woody scents, each one inspired by a remembered moment and explained in plain language.</p>
+        <p style="margin-top:.6rem"><b>Elevator pitch.</b> We write the story first and compose the fragrance second, so you can choose a scent the way you'd choose a book: by how it makes you feel.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- identity system -->
+  <div style="margin-top:6rem;border-top:1px solid var(--line-strong);padding-top:2rem">
+    <div class="cols" style="grid-template-columns:1fr 2.2fr;align-items:start">
+      <div><p class="label">Identity system</p><h3 class="h-m" style="margin-top:.6rem">Quiet colour, one typeface family pair, and photography lit like late afternoon.</h3></div>
+      <div>
+        <div class="cols c5" style="gap:10px">
+          <div><div style="aspect-ratio:1;background:var(--ivory);border:1px solid var(--line)"></div><p class="small" style="margin-top:8px"><b>Ivory</b> #F3EEE5<br><span class="muted">Main background</span></p></div>
+          <div><div style="aspect-ratio:1;background:var(--stone)"></div><p class="small" style="margin-top:8px"><b>Warm Stone</b> #DDD4C7<br><span class="muted">Alternate background</span></p></div>
+          <div><div style="aspect-ratio:1;background:var(--espresso)"></div><p class="small" style="margin-top:8px"><b>Espresso</b> #2A211A<br><span class="muted">Primary colour, text, dark pages</span></p></div>
+          <div><div style="aspect-ratio:1;background:var(--olive)"></div><p class="small" style="margin-top:8px"><b>Olive</b> #4F5435<br><span class="muted">Accent, links, one CTA per view</span></p></div>
+          <div><div style="aspect-ratio:1;background:var(--rose)"></div><p class="small" style="margin-top:8px"><b>Dusty Rose</b> #C9A39A<br><span class="muted">Velvet Bloom only</span></p></div>
+        </div>
+        <p class="small muted" style="margin-top:.8rem">Secondary colours: Taupe #766656 for secondary text (4.8:1 on Ivory) and Muted Gold #A9864F for thin rules only. Espresso on Ivory measures 13.6:1.</p>
+        <div class="cols c2" style="margin-top:2rem;gap:2rem">
+          <div class="card"><p class="label">Typography</p>
+            <p class="serif" style="font-size:3rem;line-height:1;margin:.5rem 0">Instrument Serif</p>
+            <p class="small">Headlines and brand moments. Display 72–150 px at 0.95 line height, H2 40–74 px at 1.05, tracking −0.01 em. Italic for one phrase at most.</p>
+            <p style="font:500 1.6rem/1.2 var(--sans);margin:1rem 0 .4rem">Instrument Sans</p>
+            <p class="small">Body 17 px at 1.6, captions 13 px, labels 13 px medium in sentence case. Two families, no third.</p></div>
+          <div class="card"><p class="label">Photography direction</p>
+            <p class="small" style="margin-top:.5rem">Glass, stone, linen and petals in warm side light with long shadows. Plenty of empty space around the bottle. No visible brand names, no harsh flash, no saturated colour. Close crops of materials stand in for notes: a pear for the top, a peony for the heart, a sandalwood ring for the base.</p>
+            <div class="cols c3" style="gap:6px;margin-top:1rem">
+              <div class="photo" style="aspect-ratio:1"><img src="https://images.unsplash.com/photo-1543363136-314062964bef?w=400&q=80&auto=format&fit=crop" alt="Pears on linen" loading="lazy"></div>
+              <div class="photo" style="aspect-ratio:1"><img src="https://images.unsplash.com/photo-1674072401658-1489d4fabbfb?w=400&q=80&auto=format&fit=crop" alt="White peony" loading="lazy"></div>
+              <div class="photo" style="aspect-ratio:1"><img src="https://images.unsplash.com/photo-1702001145743-094b0b7ead51?w=400&q=80&auto=format&fit=crop" alt="Sandalwood disc" loading="lazy"></div>
+            </div></div>
+        </div>
+        <p class="small muted" style="margin-top:1.4rem"><b>Layout rules.</b> 12-column grid, max width 1360 px, 8 px spacing scale (8, 16, 24, 40, 64, 96, 160). Hairline dividers instead of boxes. Square corners on buttons, one filled button per view. Pages alternate light and dark so the case study never becomes a wall of beige.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- 04 AUDIENCE -->
+<section class="page" id="p04" data-title="Target audience">
+<div class="wrap">
+  <div class="folio"><span class="n">04</span><span class="t">Target audience</span></div>
+  <div class="cols" style="grid-template-columns:.9fr 1.3fr;align-items:start">
+    <div>
+      <div class="photo rv" style="aspect-ratio:3/4"><img src="https://images.unsplash.com/photo-1728931710024-c015ea8f4414?w=1000&q=80&auto=format&fit=crop" alt="A woman reading by a window in soft daylight" loading="lazy"></div>
+      <p class="small muted" style="margin-top:.6rem">Persona image is a stock photograph used for illustration. Isabel is a fictional composite.</p>
+    </div>
+    <div>
+      <p class="label">Customer persona</p>
+      <h2 class="h-l rv" style="margin:.5rem 0 .4rem">Isabel Navarro</h2>
+      <p class="serif" style="font-size:1.5rem;color:var(--taupe);margin-bottom:2rem">32–38 · UX writer · lives in a city apartment with too many books</p>
+      <div class="cols c2" style="gap:1.6rem 2.4rem">
+        <div class="card"><h3>Lifestyle</h3><p>Works hybrid. Morning coffee before email, a walk at lunch, dinner with friends twice a month. Keeps one good thing of each kind rather than many.</p></div>
+        <div class="card"><h3>Interests</h3><p>Design, slow travel, ceramics, independent bookshops, recipe newsletters, small brands with a clear point of view.</p></div>
+        <div class="card"><h3>Shopping behaviour</h3><p>Researches before buying. Reads the whole product page, checks the ingredients and the returns policy, saves items for a week, buys on a payday weekend.</p></div>
+        <div class="card"><h3>Preferred platforms</h3><p>Instagram for discovery, saved posts and Stories. Email for brands she trusts. Pinterest for gift ideas. Google when she has a specific question.</p></div>
+        <div class="card"><h3>Needs</h3><p>A scent she can wear every day that still feels like hers. A way to test before paying full price. Gifts that look considered.</p></div>
+        <div class="card"><h3>Frustrations</h3><p>Descriptions full of words she can't picture. Department-store counters where everything smells the same after the third strip. Paying for a full bottle that ends up on a shelf.</p></div>
+        <div class="card"><h3>Buying motivations</h3><p>A story she recognises, a fair way to try, and packaging she would keep.</p></div>
+        <div class="card"><h3>Content she saves</h3><p>Short explainers, honest comparisons, quiet visuals, captions that read like a person wrote them.</p></div>
+      </div>
+    </div>
+  </div>
+  <div style="margin-top:5rem">
+    <p class="label" style="margin-bottom:1rem">What the audience needs from fragrance content</p>
+    <div class="cols c5">
+      <div class="card rv"><p class="serif" style="font-size:2.4rem;line-height:1">1</p><h3>Words they can picture</h3><p>"Pear" and "warm wood" help more than "gourmand accord".</p></div>
+      <div class="card rv"><p class="serif" style="font-size:2.4rem;line-height:1">2</p><h3>A low-risk way to try</h3><p>Blind-buying a 50 ml bottle feels like a gamble. Vials remove the risk.</p></div>
+      <div class="card rv"><p class="serif" style="font-size:2.4rem;line-height:1">3</p><h3>Help choosing</h3><p>They want to match a scent to their routine and style, not to a celebrity.</p></div>
+      <div class="card rv"><p class="serif" style="font-size:2.4rem;line-height:1">4</p><h3>Confident gifting</h3><p>Gift buyers worry about choosing for someone else's skin and taste.</p></div>
+      <div class="card rv"><p class="serif" style="font-size:2.4rem;line-height:1">5</p><h3>A reason to care</h3><p>They return to brands whose stories feel true and whose emails are worth opening.</p></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- 05 VOICE + PILLARS -->
+<section class="page stone" id="p05" data-title="Brand voice and content pillars">
+<div class="wrap">
+  <div class="folio"><span class="n">05</span><span class="t">Brand voice and content pillars</span></div>
+  <div class="cols" style="grid-template-columns:1fr 1.6fr;align-items:start">
+    <div>
+      <p class="label">Voice in one line</p>
+      <h2 class="h-l" style="margin:.5rem 0 1.2rem">Write like a friend who knows perfume and doesn't need you to know it too.</h2>
+      <p>Elegant but approachable. Sensory but understandable. Persuasive, never pushy.</p>
+    </div>
+    <div class="cols c2">
+      <div class="card"><h3>Tone</h3><p>Warm, calm, quietly confident. Speaks to one reader. Never breathless, never superior.</p></div>
+      <div class="card"><h3>Writing style</h3><p>Short sentences that carry one image each. Concrete nouns over adjectives. One poetic line per piece, then plain explanation.</p></div>
+      <div class="card"><h3>Vocabulary</h3><p>Everyday sensory words: skin, linen, rain, warm wood, the first hour, the dry-down. Perfume terms are explained the first time they appear.</p></div>
+      <div class="card"><h3>Use</h3><p><span class="chip">you'll notice</span><span class="chip">wear it when</span><span class="chip">try it first</span><span class="chip">close to the skin</span><span class="chip">the story behind it</span></p></div>
+      <div class="card"><h3>Avoid</h3><p><span class="chip" style="text-decoration:line-through">intoxicating</span><span class="chip" style="text-decoration:line-through">irresistible</span><span class="chip" style="text-decoration:line-through">long-lasting (unverified)</span><span class="chip" style="text-decoration:line-through">limited time only</span><span class="chip" style="text-decoration:line-through">elevate</span><span class="chip" style="text-decoration:line-through">must-have</span></p></div>
+      <div class="card"><h3>Examples</h3><p><b>Brand.</b> "Velvet Bloom smells like a room after flowers have been there all day."</p><p style="margin-top:.5rem"><b>Promotional.</b> "Not sure yet? Start with three 10 ml vials and decide at home."</p></div>
+    </div>
+  </div>
+
+  <p class="label" style="margin:5rem 0 1rem">Five content pillars</p>
+  <div class="cols c5" style="gap:1.4rem">
+    <div class="card rv"><h3>The story behind the scent</h3><p class="small"><b>Purpose:</b> show where each fragrance comes from.<br><b>Value:</b> gives customers a feeling to buy into.</p><ul class="small" style="margin:.6rem 0"><li>The memory that became Velvet Bloom</li><li>A page from the scent notebook</li><li>Why Late Library smells like paper</li></ul><p class="small muted">Instagram, About page, email</p></div>
+    <div class="card rv"><h3>Fragrance, explained</h3><p class="small"><b>Purpose:</b> teach notes and wearing basics.<br><b>Value:</b> confidence to choose alone.</p><ul class="small" style="margin:.6rem 0"><li>Top, heart and base in 60 seconds</li><li>Why perfume changes on your skin</li><li>How to store a bottle</li></ul><p class="small muted">Carousels, blog, email</p></div>
+    <div class="card rv"><h3>Wear it when</h3><p class="small"><b>Purpose:</b> place scents in real routines.<br><b>Value:</b> makes the choice practical.</p><ul class="small" style="margin:.6rem 0"><li>A Sunday morning with Linen Hour</li><li>Scents for the office vs. dinner</li><li>Packing fragrance for a trip</li></ul><p class="small muted">Reels, Stories, Pinterest</p></div>
+    <div class="card rv"><h3>The considered gift</h3><p class="small"><b>Purpose:</b> make gifting easy.<br><b>Value:</b> removes the fear of choosing wrong.</p><ul class="small" style="margin:.6rem 0"><li>Gifting a scent you can't smell together</li><li>Inside the Keepsake Box</li><li>Notes to write on the card</li></ul><p class="small muted">Email, Pinterest, homepage</p></div>
+    <div class="card rv"><h3>Your scent story</h3><p class="small"><b>Purpose:</b> invite the audience in.<br><b>Value:</b> they feel heard.</p><ul class="small" style="margin:.6rem 0"><li>Which smell takes you home?</li><li>This or that: rain or linen</li><li>Your first perfume memory</li></ul><p class="small muted">Stories, captions, polls</p></div>
+  </div>
+</div>
+</section>
+
+<!-- 06 STRATEGY -->
+<section class="page dark" id="p06" data-title="Campaign strategy">
+<div class="wrap">
+  <div class="folio"><span class="n">06</span><span class="t">Campaign strategy</span></div>
+  <div class="cols c2" style="align-items:end">
+    <h2 class="h-l">Each channel has one job. Together they move a stranger to a first bottle.</h2>
+    <p class="lede" style="color:#E2D6C6">Instagram and search bring people in. The website answers their questions. Email keeps the conversation going until they are ready. The discovery set is the bridge between interest and a full-size purchase.</p>
+  </div>
+  <div style="margin-top:3.5rem;display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid rgba(243,238,229,.25)">
+    <div style="padding:1.6rem 1.4rem 1.6rem 0;border-right:1px solid rgba(243,238,229,.18)">
+      <p class="label">Stage 1 · Discover</p><h3 class="h-s" style="margin:.5rem 0">Instagram and Google</h3>
+      <p class="small" style="color:#E2D6C6">Reel, carousels and captions build recognition. The SEO article answers "how to choose a perfume" for people who are not following yet.</p>
+      <p class="small" style="margin-top:.8rem;color:#BFAE98">Measure: saves, shares, profile visits, organic sessions</p></div>
+    <div style="padding:1.6rem 1.4rem;border-right:1px solid rgba(243,238,229,.18)">
+      <p class="label">Stage 2 · Explore</p><h3 class="h-s" style="margin:.5rem 0">Homepage and product pages</h3>
+      <p class="small" style="color:#E2D6C6">Plain-language notes, wear-it-when guidance and the discovery set answer "which one is for me?"</p>
+      <p class="small" style="margin-top:.8rem;color:#BFAE98">Measure: time on page, discovery set views</p></div>
+    <div style="padding:1.6rem 1.4rem;border-right:1px solid rgba(243,238,229,.18)">
+      <p class="label">Stage 3 · Connect</p><h3 class="h-s" style="margin:.5rem 0">Three-email series</h3>
+      <p class="small" style="color:#E2D6C6">Launch, then teach, then spotlight one scent. Each email links to one page only.</p>
+      <p class="small" style="margin-top:.8rem;color:#BFAE98">Measure: opens, clicks to product</p></div>
+    <div style="padding:1.6rem 0 1.6rem 1.4rem">
+      <p class="label">Stage 4 · Choose</p><h3 class="h-s" style="margin:.5rem 0">Discovery set, then a full bottle</h3>
+      <p class="small" style="color:#E2D6C6">Three vials at home turn a guess into a decision. Gift collections serve buyers shopping for someone else.</p>
+      <p class="small" style="margin-top:.8rem;color:#BFAE98">Measure: discovery-to-bottle rate</p></div>
+  </div>
+  <svg viewBox="0 0 1200 40" style="width:100%;height:40px;display:block" aria-hidden="true"><line x1="0" y1="20" x2="1186" y2="20" stroke="#A9864F" stroke-width="1"/><path d="M1180 14 L1192 20 L1180 26" fill="none" stroke="#A9864F"/></svg>
+  <div class="cols c2" style="margin-top:3rem;align-items:start">
+    <div>
+      <p class="label" style="margin-bottom:1rem">Three messaging statements</p>
+      <blockquote class="pull" style="margin-bottom:1.2rem">"We write the story first. The fragrance follows."</blockquote>
+      <blockquote class="pull" style="margin-bottom:1.2rem">"Choose a scent the way you choose a memory: by how it makes you feel."</blockquote>
+      <blockquote class="pull">"Try it at home, in your own life, before you decide."</blockquote>
+    </div>
+    <div>
+      <p class="label" style="margin-bottom:1rem">Five calls to action, by stage</p>
+      <table class="cal" style="color:var(--ivory)">
+        <tr><td style="font-size:1.2rem;border-color:rgba(243,238,229,.18)">Find the scent that sounds like you</td><td class="small" style="color:#BFAE98;border-color:rgba(243,238,229,.18)">Discover</td></tr>
+        <tr><td style="font-size:1.2rem;border-color:rgba(243,238,229,.18)">Read the story behind Velvet Bloom</td><td class="small" style="color:#BFAE98;border-color:rgba(243,238,229,.18)">Explore</td></tr>
+        <tr><td style="font-size:1.2rem;border-color:rgba(243,238,229,.18)">Try all three with the Story Set</td><td class="small" style="color:#BFAE98;border-color:rgba(243,238,229,.18)">Choose</td></tr>
+        <tr><td style="font-size:1.2rem;border-color:rgba(243,238,229,.18)">Send a scent with a note</td><td class="small" style="color:#BFAE98;border-color:rgba(243,238,229,.18)">Gift</td></tr>
+        <tr><td style="font-size:1.2rem;border-color:rgba(243,238,229,.18)">Join the letters from Maison Élan</td><td class="small" style="color:#BFAE98;border-color:rgba(243,238,229,.18)">Connect</td></tr>
+      </table>
+      <p class="note" style="margin-top:1.4rem">The metrics listed are what I would track if this were live. No results are reported because the campaign is fictional.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- 07 HOMEPAGE -->
+<section class="page mist" id="p07" data-title="Homepage copy">
+<div class="wrap">
+  <div class="folio"><span class="n">07</span><span class="t">Website · Homepage copy in a desktop mockup</span></div>
+  <div class="cols" style="grid-template-columns:1fr 2.4fr;align-items:start">
+    <div>
+      <h2 class="h-m">A homepage that answers "what is this, and which one is for me?" before anyone scrolls twice.</h2>
+      <p class="small" style="margin-top:1.2rem">Eleven sections, written to be lifted straight into a site builder. Scroll inside the window to read the full page.</p>
+      <ol class="small" style="margin-top:1.4rem;padding-left:1.1rem;color:var(--taupe);line-height:1.9">
+        <li>Hero headline</li><li>Subheadline</li><li>Primary CTA</li><li>Secondary CTA</li><li>Brand introduction</li><li>Featured collection</li><li>Product highlights</li><li>Brand philosophy</li><li>Gift collection</li><li>Newsletter signup</li><li>Footer tagline</li></ol>
+    </div>
+    <div>
+      <div class="browser rv">
+        <div class="bar"><i></i><i></i><i></i><span class="url">maisonelan.com</span></div>
+        <div class="viewport">
+          <div class="site">
+            <nav><span class="logo">Maison Élan</span><span class="links"><span>Fragrances</span><span>Story Set</span><span>Gifts</span><span>Journal</span><span>About</span></span><span>Bag (0)</span></nav>
+            <div style="display:grid;grid-template-columns:1.05fr 1fr;min-height:520px">
+              <div style="padding:64px 40px 48px;display:flex;flex-direction:column;justify-content:center">
+                <p class="eyebrow">The first chapter · Three new fragrances</p>
+                <h1 style="font-size:58px;line-height:1;margin-bottom:20px">Every fragrance tells a story. Which one is yours?</h1>
+                <p style="font-size:17px;max-width:40ch;margin-bottom:28px">Floral, fresh and woody scents, each composed around a remembered moment and described in words you already use.</p>
+                <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn fill" href="#p08">Find your scent</a><a class="btn ghost" href="#p09">Try the Story Set</a></div>
+              </div>
+              <div class="photo"><img src="https://images.unsplash.com/photo-1705899853374-d91c048b81d2?w=1100&q=80&auto=format&fit=crop" alt="An unlabelled perfume bottle resting on a stone in soft daylight" loading="lazy"></div>
+            </div>
+            <div class="sec" style="display:grid;grid-template-columns:1fr 1.3fr;gap:40px;border-top:1px solid var(--line)">
+              <h2 style="font-size:36px">We write the story first. The fragrance follows.</h2>
+              <p>Before we choose a single note, we write a page: a kitchen on a Sunday, a hallway lined with books, a window left open after laundry day. Then we compose a scent to hold that moment. You'll find each story inside the box, and in plain words on every page of this site, so you can choose a perfume by how it makes you feel rather than by a list of ingredients.</p>
+            </div>
+            <div class="sec" style="background:var(--mist)">
+              <p class="eyebrow">Featured collection</p>
+              <h2>The first chapter</h2>
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px">
+                <div class="prod"><div class="photo"><img src="https://images.unsplash.com/photo-1733660227163-01bc46e0d7d7?w=600&q=80&auto=format&fit=crop" alt="Velvet Bloom bottle on satin" loading="lazy"></div><h3>Velvet Bloom</h3><p>Rose and jasmine over warm sandalwood. A room after flowers have been there all day.</p><p class="meta">Floral · $118</p></div>
+                <div class="prod"><div class="photo"><img src="https://images.unsplash.com/photo-1720423514789-15a33e59fc81?w=600&q=80&auto=format&fit=crop" alt="Linen Hour clear glass bottle" loading="lazy"></div><h3>Linen Hour</h3><p>Yuzu, fig leaf and white cedar. Open windows, clean sheets, nowhere to be.</p><p class="meta">Fresh · $108</p></div>
+                <div class="prod"><div class="photo"><img src="https://images.unsplash.com/photo-1749191745108-c636380b2898?w=600&q=80&auto=format&fit=crop" alt="Late Library wooden bottle" loading="lazy"></div><h3>Late Library</h3><p>Cardamom, iris and vetiver. Paper, wood and the last light of the day.</p><p class="meta">Woody · $124</p></div>
+              </div>
+            </div>
+            <div class="sec" style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px">
+              <div><h3>Written first</h3><p>Every scent begins as a short story about a real kind of moment.</p></div>
+              <div><h3>Notes in plain words</h3><p>"Ripe pear" and "warm wood", explained, so you know what to expect.</p></div>
+              <div><h3>Try before the bottle</h3><p>Three 10 ml vials in the Story Set, made for wearing at home.</p></div>
+              <div><h3>A bottle to keep</h3><p>Heavy glass, a soft-touch box and the story printed inside the lid.</p></div>
+            </div>
+            <div class="sec" style="background:var(--espresso);color:var(--ivory);text-align:center;padding:80px 40px">
+              <p class="eyebrow" style="color:#BFAE98">Our philosophy</p>
+              <p style="font:400 38px/1.15 var(--serif);max-width:24ch;margin:0 auto">A fragrance should feel like something you remember, not something you have to understand.</p>
+              <p style="max-width:52ch;margin:18px auto 0;color:#E2D6C6">That's why we keep our collection small, explain every note, and let you live with a scent for a few days before you decide.</p>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr">
+              <div class="photo" style="min-height:380px"><img src="https://images.unsplash.com/photo-1668127039852-0e7c8b3a1601?w=900&q=80&auto=format&fit=crop" alt="A white box tied with olive ribbon" loading="lazy"></div>
+              <div class="sec" style="display:flex;flex-direction:column;justify-content:center">
+                <p class="eyebrow">Gifts</p>
+                <h2>The Keepsake Box</h2>
+                <p>Choose any full-size fragrance and we'll wrap it in our linen-textured box with an olive ribbon and a card written in your words. Not sure what they'd like? Gift the Story Set and let them choose.</p>
+                <p style="margin-top:18px"><a class="btn fill" href="#p10">Send a scent with a note</a></p>
+              </div>
+            </div>
+            <div class="sec" style="text-align:center;border-top:1px solid var(--line)">
+              <h2 style="font-size:34px">Letters from Maison Élan</h2>
+              <p style="max-width:46ch;margin:0 auto 20px">One email every two weeks: the story behind a scent, a short guide to wearing fragrance, and first word on new chapters. Nothing more.</p>
+              <div style="display:flex;max-width:440px;margin:0 auto;border:1px solid var(--espresso)"><span style="flex:1;padding:14px;text-align:left;color:#8a7d70;font-size:14px">Your email address</span><span class="btn fill" style="border:0;border-radius:0">Subscribe</span></div>
+            </div>
+            <div style="background:var(--espresso);color:#E2D6C6;padding:40px 36px;display:flex;justify-content:space-between;align-items:end;font-size:13px">
+              <div><p style="font:400 30px/1 var(--serif);color:var(--ivory)">Maison Élan</p><p style="margin-top:10px;font:400 18px/1.3 var(--serif);font-style:italic">Every fragrance tells a story. Keep writing yours.</p></div>
+              <p>Shipping · Returns · Contact · Instagram</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="scrollhint">Scroll inside the browser window to read every homepage section.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- 08 PRODUCT PAGE -->
+<section class="page" id="p08" data-title="Product page · Velvet Bloom">
+<div class="wrap">
+  <div class="folio"><span class="n">08</span><span class="t">Website · Product page for Velvet Bloom</span></div>
+  <div class="browser rv">
+    <div class="bar"><i></i><i></i><i></i><span class="url">maisonelan.com/fragrances/velvet-bloom</span></div>
+    <div class="viewport" style="height:auto;max-height:none">
+      <div class="site">
+        <nav><span class="logo">Maison Élan</span><span class="links"><span>Fragrances</span><span>Story Set</span><span>Gifts</span><span>Journal</span></span><span>Bag (0)</span></nav>
+        <div style="display:grid;grid-template-columns:1.1fr 1fr">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px">
+            <div class="photo" style="grid-column:span 2;aspect-ratio:4/3"><img src="https://images.unsplash.com/photo-1733660227163-01bc46e0d7d7?w=1200&q=80&auto=format&fit=crop" alt="Velvet Bloom, a round amber bottle on cream satin" loading="lazy"></div>
+            <div class="photo" style="aspect-ratio:1"><img src="https://images.unsplash.com/photo-1778434505630-2ddcd46d33d5?w=600&q=80&auto=format&fit=crop" alt="A pale pink peony" loading="lazy"></div>
+            <div class="photo" style="aspect-ratio:1"><img src="https://images.unsplash.com/photo-1760789369196-7ab460403974?w=600&q=80&auto=format&fit=crop" alt="Rose petals, close up" loading="lazy"></div>
+          </div>
+          <div style="padding:44px 44px 36px">
+            <p class="eyebrow">Floral · Eau de parfum · 50 ml</p>
+            <h1 style="font-size:60px;line-height:1">Velvet Bloom</h1>
+            <p style="font:400 22px/1.3 var(--serif);font-style:italic;margin:10px 0 18px;color:#6b5a4c">A room after the flowers have been there all day.</p>
+            <p>A soft floral of rose and jasmine over warm sandalwood, opened with bergamot and ripe pear. Tender in the morning, a little deeper by evening.</p>
+            <p style="font:600 20px/1 var(--sans);margin:22px 0 16px">$118</p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap"><span class="btn fill" style="flex:1;justify-content:center">Add Velvet Bloom to bag</span><span class="btn ghost">Try it in the Story Set</span></div>
+            <p class="small muted" style="margin-top:12px">Free gift wrap with a handwritten card · Ships in 2–3 business days</p>
+            <div style="margin-top:26px;border-top:1px solid var(--line)">
+              <div style="display:grid;grid-template-columns:80px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)"><b class="serif" style="font-size:20px;font-weight:400">Top</b><p><b>Bergamot and pear.</b> A bright, juicy opening, like cutting into a ripe pear beside a cup of Earl Grey.</p></div>
+              <div style="display:grid;grid-template-columns:80px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)"><b class="serif" style="font-size:20px;font-weight:400">Heart</b><p><b>Rose and jasmine.</b> Petals more than perfume: rose with the dew still on it, jasmine as the evening cools.</p></div>
+              <div style="display:grid;grid-template-columns:80px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)"><b class="serif" style="font-size:20px;font-weight:400">Base</b><p><b>Sandalwood and soft musk.</b> Creamy wood and clean skin. The part that stays closest to you.</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="sec" style="display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:44px;border-top:1px solid var(--line)">
+          <div>
+            <p class="eyebrow">The story</p>
+            <h2 style="font-size:34px">Written before it was composed</h2>
+            <p>Velvet Bloom began as a few lines about a friend's flat on the evening of a dinner party. Peonies had been in a jug by the window since morning. By the time the guests arrived, the whole room smelled of them, softened by warm bread, candle wax and someone's cashmere scarf on the back of a chair.</p>
+            <p style="margin-top:12px">We wanted a floral that feels like that room: generous and welcoming, never loud. Bergamot and pear make the first impression bright. Rose and jasmine bring the flowers. Sandalwood and a soft musk settle everything into something that smells like you on a good day.</p>
+          </div>
+          <div>
+            <p class="eyebrow">How it unfolds</p>
+            <p><b>The first minutes.</b> Citrus and pear, fresh and a little sweet.</p>
+            <p style="margin-top:10px"><b>As it settles.</b> Rose and jasmine come forward, round and petal-soft rather than powdery.</p>
+            <p style="margin-top:10px"><b>Later on.</b> Warm sandalwood and musk, close to the skin, the part people notice when they lean in.</p>
+            <p class="small muted" style="margin-top:12px">Every skin wears fragrance differently, which is why we suggest trying a vial first.</p>
+          </div>
+          <div>
+            <p class="eyebrow">Wear it when</p>
+            <p>A slow Sunday morning · Dinner at a friend's · A wedding in spring · A workday that needs a little softness</p>
+            <p class="eyebrow" style="margin-top:22px">It feels</p>
+            <p>Tender, assured, unhurried</p>
+            <p class="eyebrow" style="margin-top:22px">Highlights</p>
+            <ul style="padding-left:1rem;font-size:15px;line-height:1.7"><li>50 ml eau de parfum in heavy glass</li><li>The Velvet Bloom story printed inside the lid</li><li>Also in the Story Set as a 10 ml vial</li><li>Gift wrap and a handwritten card, free</li></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="cols c2" style="margin-top:2.4rem;align-items:start">
+    <div>
+      <p class="label" style="margin-bottom:.8rem">Search result preview</p>
+      <div style="background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;font-family:Arial,sans-serif;max-width:620px">
+        <p style="font-size:12px;color:#4d5156">maisonelan.com › fragrances › velvet-bloom</p>
+        <p style="font-size:19px;color:#1a0dab;margin:4px 0;line-height:1.3">Velvet Bloom Eau de Parfum · Rose, Jasmine &amp; Sandalwood | Maison Élan</p>
+        <p style="font-size:13.5px;color:#4d5156;line-height:1.5">A soft floral perfume with bergamot, pear, rose, jasmine and sandalwood. Read the story behind Velvet Bloom and try it at home in the Story Set.</p>
+      </div>
+    </div>
+    <div class="card"><p class="label">Copy notes</p><p class="small" style="margin-top:.5rem">SEO title 64 characters, meta description 147. No claims about how long the scent lasts or what it does for skin; "how it unfolds" describes character, not performance. The secondary CTA sends hesitant buyers to the discovery set instead of losing them.</p></div>
+  </div>
+</div>
+</section>
+
+<!-- 09 MORE PRODUCTS -->
+<section class="page dark" id="p09" data-title="Additional products">
+<div class="wrap">
+  <div class="folio"><span class="n">09</span><span class="t">Website · Two more fragrances</span></div>
+  <div class="cols c2" style="gap:clamp(2rem,4vw,4rem)">
+    <article class="rv">
+      <div class="photo" style="aspect-ratio:4/5"><img src="https://images.unsplash.com/photo-1720423514789-15a33e59fc81?w=1000&q=80&auto=format&fit=crop" alt="Linen Hour, a clear rectangular glass bottle" loading="lazy"></div>
+      <p class="label" style="margin-top:1.4rem">Fresh · Eau de parfum · 50 ml · $108</p>
+      <h2 class="h-l" style="margin:.4rem 0">Linen Hour</h2>
+      <p class="serif" style="font-size:1.5rem;font-style:italic;color:#E9DCCB">Open windows, clean sheets, nowhere to be.</p>
+      <p style="margin-top:1rem;color:#E2D6C6"><b style="color:var(--ivory)">The concept.</b> The quiet hour after laundry day, when the bed is made, the windows are open and the afternoon is yours.</p>
+      <p style="margin-top:.8rem;color:#E2D6C6">Yuzu and green tea open bright and clean. Fig leaf and neroli add something green and sunlit. White cedar and a clean musk finish it like cotton dried outdoors. A fragrance for people who like their scent to stay close and calm.</p>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(243,238,229,.2);margin:1.4rem 0">
+        <div style="background:var(--espresso);padding:12px 12px 12px 0"><p class="label">Top</p><p>Yuzu, green tea</p></div>
+        <div style="background:var(--espresso);padding:12px"><p class="label">Heart</p><p>Fig leaf, neroli</p></div>
+        <div style="background:var(--espresso);padding:12px"><p class="label">Base</p><p>White cedar, clean musk</p></div>
+      </div>
+      <a class="btn" style="border-color:var(--ivory);color:var(--ivory)" href="#p09">Discover Linen Hour</a>
+    </article>
+    <article class="rv" style="margin-top:clamp(0rem,8vw,7rem)">
+      <div class="photo" style="aspect-ratio:4/5"><img src="https://images.unsplash.com/photo-1749191745108-c636380b2898?w=1000&q=80&auto=format&fit=crop" alt="Late Library, a hand-crafted wooden bottle" loading="lazy"></div>
+      <p class="label" style="margin-top:1.4rem">Woody · Eau de parfum · 50 ml · $124</p>
+      <h2 class="h-l" style="margin:.4rem 0">Late Library</h2>
+      <p class="serif" style="font-size:1.5rem;font-style:italic;color:#E9DCCB">Paper, wood and the last light of the day.</p>
+      <p style="margin-top:1rem;color:#E2D6C6"><b style="color:var(--ivory)">The concept.</b> The last hour in an old reading room: lamps on, chairs empty, a book you were meant to return weeks ago.</p>
+      <p style="margin-top:.8rem;color:#E2D6C6">Cardamom and pink pepper give it a warm, spiced start. Cedarwood and iris bring the dry, papery heart. Vetiver and amber settle into something smoky and quiet. A fragrance for cooler evenings and long conversations.</p>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(243,238,229,.2);margin:1.4rem 0">
+        <div style="background:var(--espresso);padding:12px 12px 12px 0"><p class="label">Top</p><p>Cardamom, pink pepper</p></div>
+        <div style="background:var(--espresso);padding:12px"><p class="label">Heart</p><p>Cedarwood, iris</p></div>
+        <div style="background:var(--espresso);padding:12px"><p class="label">Base</p><p>Vetiver, amber</p></div>
+      </div>
+      <a class="btn" style="border-color:var(--ivory);color:var(--ivory)" href="#p09">Discover Late Library</a>
+    </article>
+  </div>
+  <p class="note" style="margin-top:3rem">All three products, prices and notes are fictional. Product photographs are unbranded stock images used as stand-ins for the Maison Élan bottles.</p>
+</div>
+</section>
+
+<!-- 10 ABOUT + FAQ -->
+<section class="page" id="p10" data-title="About us and FAQ">
+<div class="wrap">
+  <div class="folio"><span class="n">10</span><span class="t">Website · About us and FAQ</span></div>
+  <div class="cols" style="grid-template-columns:1.25fr 1fr;align-items:start">
+    <div>
+      <p class="label">About us</p>
+      <h2 class="h-l" style="margin:.5rem 0 1.6rem">We started with a notebook, not a formula.</h2>
+      <div style="columns:2;column-gap:2.4rem;font-size:16px">
+        <h3 class="h-s" style="margin-bottom:.4rem">Our story</h3>
+        <p style="margin-bottom:1rem">Maison Élan began as a notebook of small moments: the smell of a market at closing time, a borrowed coat, a hallway after rain. We kept noticing that the scents people loved most were the ones that reminded them of somewhere. So we decided to make fragrance the other way round, starting with the memory and composing toward it.</p>
+        <h3 class="h-s" style="margin-bottom:.4rem">What inspires us</h3>
+        <p style="margin-bottom:1rem">Ordinary rooms at particular hours. Fabric, paper, fruit, wood and flowers, the materials of daily life. Each fragrance in our collection has a page of writing behind it, and you'll find that page printed inside the box.</p>
+        <h3 class="h-s" style="margin-bottom:.4rem">What we believe</h3>
+        <p style="margin-bottom:1rem">That you shouldn't need a glossary to choose a perfume. That a small collection, made carefully, is better than a large one. And that the best way to choose is to wear a scent in your own life for a few days, which is why every fragrance comes as a 10 ml vial in the Story Set.</p>
+        <h3 class="h-s" style="margin-bottom:.4rem">Why it matters to you</h3>
+        <p style="margin-bottom:1rem">A fragrance stays with you through ordinary days and important ones. Years from now, it might be the thing that brings this year back. We'd like it to be a good story.</p>
+      </div>
+      <a class="btn olive" href="#p08" style="margin-top:.6rem">Find the scent that sounds like you</a>
+      <div class="photo" style="aspect-ratio:16/7;margin-top:2.6rem"><img src="https://images.unsplash.com/photo-1501618669935-18b6ecb13d6d?w=1400&q=80&auto=format&fit=crop" alt="A pen resting on an open, blank notebook" loading="lazy"></div>
+    </div>
+    <div style="background:var(--mist);padding:clamp(1.4rem,3vw,2.4rem)">
+      <p class="label">Frequently asked questions</p>
+      <h3 class="h-m" style="margin:.5rem 0 1.2rem">Before you choose</h3>
+      <details open style="border-top:1px solid var(--line-strong);padding:14px 0"><summary style="font:400 1.3rem/1.25 var(--serif);cursor:pointer">How do I choose a fragrance online?</summary><p class="small" style="margin-top:.6rem">Start with the story that sounds most like you, then read the notes in plain words on each page. If you're between two, the Story Set lets you wear all three at home before buying a full bottle.</p></details>
+      <details style="border-top:1px solid var(--line-strong);padding:14px 0"><summary style="font:400 1.3rem/1.25 var(--serif);cursor:pointer">What are top, heart and base notes?</summary><p class="small" style="margin-top:.6rem">They're the three stages of a fragrance. Top notes are what you smell first and fade quickest. Heart notes are the main character. Base notes come through last and stay closest to your skin.</p></details>
+      <details style="border-top:1px solid var(--line-strong);padding:14px 0"><summary style="font:400 1.3rem/1.25 var(--serif);cursor:pointer">What's in the Story Set?</summary><p class="small" style="margin-top:.6rem">Three 10 ml eaux de parfum, Velvet Bloom, Linen Hour and Late Library, with each fragrance's story on a card. It's enough to wear each one for several days.</p></details>
+      <details style="border-top:1px solid var(--line-strong);padding:14px 0"><summary style="font:400 1.3rem/1.25 var(--serif);cursor:pointer">Do you offer gift sets and wrapping?</summary><p class="small" style="margin-top:.6rem">Yes. Any full-size bottle can be sent in the Keepsake Box with an olive ribbon and a card in your words. If you're unsure of their taste, the Story Set makes a thoughtful gift.</p></details>
+      <details style="border-top:1px solid var(--line-strong);border-bottom:1px solid var(--line-strong);padding:14px 0"><summary style="font:400 1.3rem/1.25 var(--serif);cursor:pointer">How should I store my perfume?</summary><p class="small" style="margin-top:.6rem">Somewhere cool and dark, with the cap on. Heat, sunlight and bathroom humidity change a fragrance over time, so a drawer or bedroom shelf is better than a sunny windowsill.</p></details>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- 11 BLOG -->
+<section class="page mist" id="p11" data-title="Blog article">
+<div class="wrap">
+  <div class="folio"><span class="n">11</span><span class="t">SEO blog article · about 890 words</span></div>
+  <div class="cols" style="grid-template-columns:1fr 2.4fr;align-items:start">
+    <div>
+      <h2 class="h-m">Helpful first. The brand appears once, at the end, where it actually solves the reader's problem.</h2>
+      <p class="small" style="margin-top:1.2rem">Structure: one H1, six H2 sections, ten H3s, a numbered checklist and a short conclusion. Scroll inside the window to read the whole article.</p>
+    </div>
+    <div>
+    <div class="browser rv">
+      <div class="bar"><i></i><i></i><i></i><span class="url">maisonelan.com/journal/how-to-choose-a-perfume</span></div>
+      <div class="viewport">
+        <div class="site" style="background:#FBF8F3">
+          <nav><span class="logo">Maison Élan</span><span class="links"><span>Fragrances</span><span>Journal</span></span><span>Bag (0)</span></nav>
+          <article style="max-width:720px;margin:0 auto;padding:56px 32px 70px" class="blog">
+            <p class="eyebrow">Fragrance, Explained · 6 minute read</p>
+            <h1 style="font-size:50px;line-height:1.02;margin-bottom:18px">How to Choose a Perfume That Matches Your Personal Style</h1>
+            <div class="photo" style="aspect-ratio:16/9;margin:26px 0 30px"><img src="https://images.unsplash.com/photo-1794076324891-060cdc7264c0?w=1400&q=80&auto=format&fit=crop" alt="The shadow of a perfume bottle on a textured wall in late light" loading="lazy"></div>
+            <p>Most of us have bought a perfume because it smelled lovely on a paper strip, then found it on a shelf six months later, barely used. The strip wasn't the problem. We chose a smell, when what we needed was something we would actually wear.</p>
+            <p>Choosing a perfume that matches your personal style has less to do with knowing rare ingredients and more to do with noticing what you already like. The way you dress, the rooms where you feel calm and the food you crave all point toward scents that will feel like yours. This guide walks through a simple process you can use at a counter, online or with samples at home.</p>
+            <h2>Start with how you already live</h2>
+            <p>Your style leaves clues. Before you smell anything, spend two minutes with these questions.</p>
+            <h3>Look at your wardrobe</h3>
+            <p>If your closet is mostly crisp white shirts, denim and clean lines, you may enjoy fresh fragrances built on citrus, green leaves or tea. If you reach for soft knits, earth tones and texture, warm woods and spices tend to feel natural. People who love silk, prints and a little movement in their clothes often settle happily into rose, jasmine or peony.</p>
+            <h3>Think about your favourite places</h3>
+            <p>A bakery at opening time, a garden after rain, an old bookshop, the beach at seven in the morning. The places where you feel most like yourself are a better guide than any perfume chart. Write down two or three and keep the list on your phone.</p>
+            <h3>Notice what you already reach for</h3>
+            <p>Your soap, your candle, the tea you drink in the afternoon. If you love the bergamot in Earl Grey, there's a good chance you'll like it in a fragrance too.</p>
+            <h2>Learn the three parts of a fragrance</h2>
+            <p>Every perfume unfolds in stages, usually described as notes. Knowing them keeps you from judging a scent too quickly.</p>
+            <p><b>Top notes</b> are what you smell first. They're light and bright, often citrus, fruit or herbs, and they fade within the first fifteen minutes or so.</p>
+            <p><b>Heart notes</b> appear as the top notes settle. This is the character of the fragrance, often floral or spicy, and it's what people around you notice most.</p>
+            <p><b>Base notes</b> are the foundation: woods, musk, vanilla and amber. They come through last and stay closest to the skin.</p>
+            <p>If you decide in the first minute, you're only judging the top notes. Give a fragrance time to show you the rest.</p>
+            <h2>Match the fragrance family to your style</h2>
+            <p>Most perfumes belong to a few broad families. You don't have to stay in one, but knowing where you lean makes shopping far easier.</p>
+            <h3>Fresh</h3>
+            <p>Clean, airy and easy to wear, with notes like bergamot, green tea, fig leaf and cedar. A natural fit for minimalists, early risers and anyone who prefers a scent that stays close.</p>
+            <h3>Floral</h3>
+            <p>Rose, jasmine and peony, ranging from soft and petal-like to bright and full. Good for people who like a little romance in everyday things.</p>
+            <h3>Woody</h3>
+            <p>Sandalwood, cedar and vetiver feel warm, grounded and slightly mysterious. Often loved by people drawn to texture, old books and autumn evenings.</p>
+            <h3>Warm and spicy</h3>
+            <p>Vanilla, amber and cardamom feel cosy and rich. They tend to suit evenings and cooler months.</p>
+            <h2>Test it the right way</h2>
+            <h3>Use your skin, not only paper</h3>
+            <p>Fragrance reacts with the warmth and natural oils of your skin, so the same perfume can smell different on you than on a friend. Spray once on the inner wrist or inner elbow, and don't rub it in.</p>
+            <h3>Wait before deciding</h3>
+            <p>Smell it straight away, again after twenty minutes and once more a few hours later. The heart and base will tell you more than the opening.</p>
+            <h3>Try three at a time, at most</h3>
+            <p>After three or four scents, your nose tires and everything begins to smell alike. Take a break, step outside and come back later.</p>
+            <h2>Think about when you'll wear it</h2>
+            <p>For daytime and the office, lighter fragrances that sit close to the skin are easiest to live with. For evenings, a richer base of wood or amber feels more at home. Some people keep one signature scent for everything; others prefer two, one for day and one for night. Neither is wrong. Choose based on how you spend most of your hours.</p>
+            <h2>A simple shortlist exercise</h2>
+            <ol>
+              <li>Write down three places and three textures you love.</li>
+              <li>Match them to one or two of the families above.</li>
+              <li>Choose three fragrances in those families.</li>
+              <li>Wear each one for a full day, noting how it smells at the start, after an hour and in the evening.</li>
+              <li>Choose the one you missed on the day you weren't wearing it.</li>
+            </ol>
+            <h2>The right one shows up later</h2>
+            <p>The perfume that suits you rarely announces itself in the first second. It shows up hours later, when you catch it on your scarf and feel like yourself. Start with what you already love, learn how fragrance changes over time, and give every candidate a real day of your life before you decide.</p>
+            <p>If you'd like to try this at home, we made the Maison Élan Story Set for exactly this reason: three 10 ml bottles, one floral, one fresh and one woody, so you can wear each in your own routine before choosing a full bottle.</p>
+            <p style="margin-top:26px"><span class="btn fill">Explore the Story Set</span></p>
+          </article>
+        </div>
+      </div>
+    </div>
+    <p class="scrollhint">Scroll inside the window to read the full article.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- 12 SEO -->
+<section class="page" id="p12" data-title="SEO strategy">
+<div class="wrap">
+  <div class="folio"><span class="n">12</span><span class="t">SEO strategy for the article</span></div>
+  <div class="cols" style="grid-template-columns:1fr 1.5fr;align-items:start">
+    <div>
+      <h2 class="h-l">Written for a question people actually ask, in the words they use to ask it.</h2>
+      <p class="lede" style="margin-top:1.2rem">The reader is still deciding what kind of fragrance to buy. The article earns trust by answering that fully, then offers the Story Set as the easiest next step.</p>
+      <div class="photo" style="aspect-ratio:4/3;margin-top:2rem"><img src="https://images.unsplash.com/photo-1794076324891-060cdc7264c0?w=900&q=80&auto=format&fit=crop" alt="Featured image: a perfume bottle's shadow on a textured wall" loading="lazy"></div>
+      <p class="small muted" style="margin-top:.6rem"><b>Featured image concept.</b> A single bottle's shadow on a textured wall in late light: about the feeling of a scent, not the product. Alt text: "The shadow of a perfume bottle on a textured wall in late light."</p>
+    </div>
+    <div>
+      <table class="cal">
+        <tr><th style="width:30%">Element</th><th>Plan</th></tr>
+        <tr><td style="font-size:1.25rem">Primary keyword</td><td>how to choose a perfume <span class="muted small">· in H1, intro, slug and meta</span></td></tr>
+        <tr><td style="font-size:1.25rem">Secondary keywords</td><td>perfume for personal style · fragrance families · how to test perfume <span class="muted small">· in H2s and body, once or twice each</span></td></tr>
+        <tr><td style="font-size:1.25rem">Search intent</td><td>Informational, with light commercial investigation. The reader wants a method, not a product list.</td></tr>
+        <tr><td style="font-size:1.25rem">SEO title</td><td>How to Choose a Perfume That Matches Your Style | Maison Élan <span class="muted small">· 60 characters</span></td></tr>
+        <tr><td style="font-size:1.25rem">Meta description</td><td>Not sure which perfume suits you? Learn the fragrance families, how notes change on skin, and a simple way to test scents at home before you buy. <span class="muted small">· 150 characters</span></td></tr>
+        <tr><td style="font-size:1.25rem">URL slug</td><td>/journal/how-to-choose-a-perfume</td></tr>
+        <tr><td style="font-size:1.25rem">Category</td><td>Fragrance, Explained</td></tr>
+        <tr><td style="font-size:1.25rem">Internal links</td><td>Story Set (conclusion) · Velvet Bloom (floral family) · "Understanding fragrance notes" (related post)</td></tr>
+        <tr><td style="font-size:1.25rem">Related articles</td><td>1. Top, Heart and Base Notes: A Beginner's Guide<br>2. How to Store Perfume So It Keeps Its Character<br>3. Choosing a Fragrance as a Gift When You Can't Smell It Together</td></tr>
+      </table>
+      <div class="cols c2" style="margin-top:2rem">
+        <div class="card"><p class="label">Heading outline</p><p class="small" style="margin-top:.5rem">H1 How to Choose a Perfume That Matches Your Personal Style<br>H2 Start with how you already live<br>H2 Learn the three parts of a fragrance<br>H2 Match the fragrance family to your style<br>H2 Test it the right way<br>H2 Think about when you'll wear it<br>H2 A simple shortlist exercise<br>H2 The right one shows up later</p></div>
+        <div class="card"><p class="label">What I deliberately avoided</p><p class="small" style="margin-top:.5rem">Keyword stuffing, invented statistics, claims about longevity or "pheromones", and ranking promises. Search performance depends on the site's authority and competition, so the plan aims for usefulness and clean structure rather than a guaranteed position.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<style>
+.blog h2{font-size:32px;margin:38px 0 12px;line-height:1.1}
+.blog h3{font-size:22px;margin:24px 0 8px}
+.blog p,.blog li{font-size:17px;line-height:1.7;margin-bottom:14px;color:#3a2f26}
+.blog ol{padding-left:1.3rem}
+.emailgrid{display:grid;grid-template-columns:1fr 1.6fr;gap:clamp(1.5rem,4vw,4rem);align-items:start}
+@media (max-width:980px){.emailgrid{grid-template-columns:1fr}}
+.capcard{display:grid;grid-template-rows:auto 1fr;background:#FBF8F3;border:1px solid var(--line)}
+.capcard .body{padding:18px 18px 20px;font-size:14.5px;line-height:1.55}
+.capcard .body p{margin-bottom:8px}
+.capcard .k{font:600 11.5px/1 var(--sans);letter-spacing:.03em;color:var(--olive);display:block;margin-bottom:3px}
+.tags{color:#7a6550;font-size:13px}
+.cmeta{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem;margin-bottom:1rem}
+@media (max-width:980px){.cmeta{grid-template-columns:1fr 1fr}}
+.frame-note{font-size:12.5px;line-height:1.45;margin-top:10px}
+.frame-note b{font-weight:600}
+</style>
+
+<!-- 13 EMAIL 1 -->
+<section class="page stone" id="p13" data-title="Email 1 · Collection launch">
+<div class="wrap">
+  <div class="folio"><span class="n">13</span><span class="t">Email campaign · 1 of 3 · Collection launch</span></div>
+  <div class="emailgrid">
+    <div>
+      <h2 class="h-l">Launch: introduce three stories, link to one page.</h2>
+      <p style="margin-top:1rem">Sent to subscribers on launch morning. The job is recognition, not a hard sell: help each reader find the one story that sounds like them.</p>
+      <p class="label" style="margin:2rem 0 .7rem">Subject line test</p>
+      <div class="inbox">
+        <div class="row"><b>Maison Élan</b><span><span class="tag">A</span><b>Three new stories, ready to wear</b> <span class="pv">· Velvet Bloom, Linen Hour and Late Library, each written before it was made.</span></span><span class="pv">9:00</span></div>
+        <div class="row"><b>Maison Élan</b><span><span class="tag">B</span><b>The first chapter of Maison Élan is here</b> <span class="pv">· Velvet Bloom, Linen Hour and Late Library, each written before it was made.</span></span><span class="pv">9:00</span></div>
+      </div>
+      <p class="small muted" style="margin-top:1rem">A leads with the benefit, B with the event. Preview text finishes the thought instead of repeating it.</p>
+    </div>
+    <div class="email rv">
+      <div class="ehead">Maison Élan</div>
+      <div class="photo" style="aspect-ratio:16/10"><img src="https://images.unsplash.com/photo-1705899853374-d91c048b81d2?w=1200&q=80&auto=format&fit=crop" alt="An unlabelled bottle resting on a stone" loading="lazy"></div>
+      <div class="ebody">
+        <h3>Three moments, now in a bottle</h3>
+        <p>Hello,</p>
+        <p>For the past year we've been writing small stories about the kinds of moments people remember by smell: a room full of flowers, a window open after laundry day, the last hour in a reading room. Today, those stories became our first three fragrances.</p>
+        <p>We call this collection the first chapter. Each scent was composed to hold one moment, and each comes with its story printed inside the box. Read the three below and see which one sounds like you.</p>
+        <div class="notes3">
+          <div><div class="photo"><img src="https://images.unsplash.com/photo-1733660227163-01bc46e0d7d7?w=400&q=80&auto=format&fit=crop" alt="Velvet Bloom" loading="lazy"></div><h4>Velvet Bloom</h4><p>Rose and jasmine over warm sandalwood. For slow mornings and dinners with friends.</p></div>
+          <div><div class="photo"><img src="https://images.unsplash.com/photo-1720423514789-15a33e59fc81?w=400&q=80&auto=format&fit=crop" alt="Linen Hour" loading="lazy"></div><h4>Linen Hour</h4><p>Yuzu, fig leaf and white cedar. Clean, close and calm.</p></div>
+          <div><div class="photo"><img src="https://images.unsplash.com/photo-1749191745108-c636380b2898?w=400&q=80&auto=format&fit=crop" alt="Late Library" loading="lazy"></div><h4>Late Library</h4><p>Cardamom, iris and vetiver. Warm, papery and quiet.</p></div>
+        </div>
+        <p>Torn between two? The Story Set holds all three as 10 ml bottles, so you can wear each one for a few days before choosing.</p>
+        <a class="cta">Meet the collection</a>
+        <p style="margin-top:22px">Thank you for reading our letters while we got here. We hope one of these becomes part of your story.</p>
+        <p>With warmth,<br><span class="serif" style="font-size:1.3rem">The Maison Élan studio</span></p>
+      </div>
+      <div class="efoot">You're receiving this because you joined Letters from Maison Élan.<br>Unsubscribe · View in browser · Maison Élan is a fictional brand created for a portfolio project.</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- 14 EMAIL 2 -->
+<section class="page" id="p14" data-title="Email 2 · Educational">
+<div class="wrap">
+  <div class="folio"><span class="n">14</span><span class="t">Email campaign · 2 of 3 · Understanding fragrance notes</span></div>
+  <div class="emailgrid">
+    <div>
+      <h2 class="h-l">Education: give the reader a skill they keep, whether or not they buy.</h2>
+      <p style="margin-top:1rem">Sent four days after launch. Three images do the explaining: a pear, a peony and a ring of sandalwood stand for top, heart and base.</p>
+      <p class="label" style="margin:2rem 0 .7rem">Subject line test</p>
+      <div class="inbox">
+        <div class="row"><b>Maison Élan</b><span><span class="tag">A</span><b>What does "heart note" actually mean?</b> <span class="pv">· Top, heart and base, explained with a pear, a peony and a piece of sandalwood.</span></span><span class="pv">Tue</span></div>
+        <div class="row"><b>Maison Élan</b><span><span class="tag">B</span><b>A two-minute guide to reading a perfume</b> <span class="pv">· Top, heart and base, explained with a pear, a peony and a piece of sandalwood.</span></span><span class="pv">Tue</span></div>
+      </div>
+    </div>
+    <div class="email rv">
+      <div class="ehead">Maison Élan</div>
+      <div class="ebody">
+        <p class="label" style="text-align:center;margin-bottom:10px">Fragrance, Explained</p>
+        <h3 style="text-align:center">Understanding fragrance notes: a beginner's guide</h3>
+        <p>Hello again,</p>
+        <p>Ever loved a perfume at the counter and felt differently about it on the way home? Nothing was wrong with your nose. You met a fragrance in three stages, and each one has its own personality.</p>
+        <p>Perfumers call these stages notes. Here's how to read them.</p>
+        <div class="notes3">
+          <div><div class="photo"><img src="https://images.unsplash.com/photo-1612100616857-c056b93628b4?w=400&q=80&auto=format&fit=crop" alt="A single pear" loading="lazy"></div><h4>Top notes</h4><p>The first impression. Light and bright, often citrus or fruit, and the quickest to fade, usually within the first quarter hour.</p></div>
+          <div><div class="photo"><img src="https://images.unsplash.com/photo-1674072401658-1489d4fabbfb?w=400&q=80&auto=format&fit=crop" alt="A white peony" loading="lazy"></div><h4>Heart notes</h4><p>The main character. They arrive as the top settles, often floral or spiced, and they're what people notice around you.</p></div>
+          <div><div class="photo"><img src="https://images.unsplash.com/photo-1702001145743-094b0b7ead51?w=400&q=80&auto=format&fit=crop" alt="A disc of sandalwood" loading="lazy"></div><h4>Base notes</h4><p>The foundation. Woods, musk, amber and vanilla come through last and stay closest to your skin.</p></div>
+        </div>
+        <p><b>Why it matters.</b> If you judge a perfume in the first minute, you're only judging its top notes. Spray it on your skin, then smell it again after twenty minutes and once more later in the day.</p>
+        <p><b>Try it with Velvet Bloom.</b> Its pear and bergamot open bright, rose and jasmine take over as it settles, and sandalwood stays with you into the evening. It's an easy way to notice all three stages in one fragrance.</p>
+        <a class="cta">See the notes in Velvet Bloom</a>
+        <p style="margin-top:22px">Next time you test a perfume anywhere, give it twenty minutes. You'll be surprised how often your favourite changes.</p>
+        <p>Until the next letter,<br><span class="serif" style="font-size:1.3rem">The Maison Élan studio</span></p>
+      </div>
+      <div class="efoot">Unsubscribe · View in browser · Maison Élan is a fictional brand created for a portfolio project.</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- 15 EMAIL 3 -->
+<section class="page rose" id="p15" data-title="Email 3 · Collection spotlight">
+<div class="wrap">
+  <div class="folio"><span class="n">15</span><span class="t">Email campaign · 3 of 3 · Collection spotlight</span></div>
+  <div class="emailgrid">
+    <div>
+      <h2 class="h-l">Spotlight: one fragrance, told slowly, with a gentle way in.</h2>
+      <p style="margin-top:1rem">Sent a week after launch to people who opened at least one earlier email. No discount and no countdown. The persuasion comes from the story and from the low-risk Story Set.</p>
+      <p class="label" style="margin:2rem 0 .7rem">Subject line test</p>
+      <div class="inbox">
+        <div class="row"><b>Maison Élan</b><span><span class="tag">A</span><b>The room after the flowers</b> <span class="pv">· The story behind Velvet Bloom, its notes, and when we reach for it.</span></span><span class="pv">Thu</span></div>
+        <div class="row"><b>Maison Élan</b><span><span class="tag">B</span><b>Velvet Bloom, up close</b> <span class="pv">· The story behind Velvet Bloom, its notes, and when we reach for it.</span></span><span class="pv">Thu</span></div>
+      </div>
+    </div>
+    <div class="email rv">
+      <div class="ehead">Maison Élan</div>
+      <div class="photo" style="aspect-ratio:16/11"><img src="https://images.unsplash.com/photo-1733660227163-01bc46e0d7d7?w=1200&q=80&auto=format&fit=crop" alt="Velvet Bloom on cream satin" loading="lazy"></div>
+      <div class="ebody">
+        <h3>A closer look at Velvet Bloom</h3>
+        <p>Hello,</p>
+        <p>Velvet Bloom began with a few lines in our notebook about a friend's flat on the night of a dinner party. Peonies had been in a jug by the window since morning, and by evening the whole room smelled of them, softened by warm bread, candle wax and a cashmere scarf left on a chair.</p>
+        <p>That's the feeling we composed: a floral that welcomes you in without raising its voice.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+          <div class="photo" style="aspect-ratio:1"><img src="https://images.unsplash.com/photo-1778434505630-2ddcd46d33d5?w=500&q=80&auto=format&fit=crop" alt="A pale pink peony" loading="lazy"></div>
+          <div style="font-size:14.5px;line-height:1.6">
+            <p style="margin-bottom:8px"><b>Top</b> · bergamot, pear</p><p style="margin-bottom:8px"><b>Heart</b> · rose, jasmine</p><p style="margin-bottom:14px"><b>Base</b> · sandalwood, soft musk</p>
+            <p style="margin-bottom:6px"><b>Wear it when</b></p><p>Slow Sunday mornings, dinner at a friend's, a spring wedding, or any workday that needs a little softness.</p>
+          </div>
+        </div>
+        <p><b>Inside the box:</b> a 50 ml bottle in heavy glass, the Velvet Bloom story printed inside the lid, and gift wrap with a handwritten card if you'd like it.</p>
+        <a class="cta">Discover Velvet Bloom</a>
+        <p style="text-align:center;font-size:14px;margin-top:6px">or <u>start with the Story Set</u> and wear it at home first</p>
+        <p style="margin-top:22px">Thank you for spending the week with us. Whichever scent you choose, we hope it keeps good company.</p>
+        <p>With warmth,<br><span class="serif" style="font-size:1.3rem">The Maison Élan studio</span></p>
+      </div>
+      <div class="efoot">Unsubscribe · View in browser · Maison Élan is a fictional brand created for a portfolio project.</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- 16 CAPTIONS -->
+<section class="page" id="p16" data-title="Instagram captions">
+<div class="wrap">
+  <div class="folio"><span class="n">16</span><span class="t">Instagram · Six captions</span></div>
+  <div class="cols c2" style="align-items:end;margin-bottom:2.6rem">
+    <h2 class="h-l">Six posts, six jobs. Each one opens with a line worth stopping for.</h2>
+    <p class="lede">Hooks are written to work in the first 125 characters, before Instagram cuts the caption. Hashtags stay under six and specific.</p>
+  </div>
+  <div class="cols c3" style="gap:18px">
+    <div class="capcard rv"><div class="ig-tile"><img src="https://images.unsplash.com/photo-1705899853374-d91c048b81d2?w=700&q=80&auto=format&fit=crop" alt="" loading="lazy"><div class="ov"><h4>Before we made a perfume, we wrote a page.</h4></div></div>
+      <div class="body"><p><span class="k">1 · Brand introduction</span><b>Hook:</b> Before we made a single perfume, we wrote a page.</p><p>A kitchen on a Sunday. A hallway lined with books. A window left open after laundry day. Maison Élan makes fragrance the other way round: the story comes first, and the scent is composed to hold it. Our first chapter is three fragrances, each with its story printed inside the box.</p><p><b>CTA:</b> Read all three stories at the link in our bio.</p><p class="tags">#MaisonElan #EveryFragranceTellsAStory #NicheFragrance #ScentStory #PerfumeLover</p><p class="small muted"><b>Visual:</b> unlabelled bottle on stone, morning light, wide negative space for the overlay line.</p></div></div>
+    <div class="capcard rv"><div class="ig-tile"><img src="https://images.unsplash.com/photo-1733660227163-01bc46e0d7d7?w=700&q=80&auto=format&fit=crop" alt="" loading="lazy"><div class="ov"><h4>Velvet Bloom</h4></div></div>
+      <div class="body"><p><span class="k">2 · Product spotlight</span><b>Hook:</b> This is what a room smells like after flowers have been there all day.</p><p>Velvet Bloom opens with bergamot and ripe pear, softens into rose and jasmine, and settles on warm sandalwood. It's the floral for people who want something tender rather than loud, the kind of scent someone notices when they lean in.</p><p><b>CTA:</b> Tap the bottle to read the full story.</p><p class="tags">#VelvetBloom #FloralPerfume #RoseAndJasmine #MaisonElan #SignatureScent</p><p class="small muted"><b>Visual:</b> amber bottle on cream satin, warm side light, product tag on the bottle.</p></div></div>
+    <div class="capcard rv"><div class="ig-tile"><img src="https://images.unsplash.com/photo-1543363136-314062964bef?w=700&q=80&auto=format&fit=crop" alt="" loading="lazy"><div class="ov"><h4>Why does perfume change an hour later?</h4></div></div>
+      <div class="body"><p><span class="k">3 · Fragrance education</span><b>Hook:</b> Why does perfume smell different an hour later?</p><p>Because you're meeting it in stages. Top notes, like pear or citrus, arrive first and fade fastest. Heart notes, often florals, take over as it settles. Base notes, like woods and musk, stay closest to your skin. Next time you test a scent, wait twenty minutes before you decide.</p><p><b>CTA:</b> Save this for your next counter visit.</p><p class="tags">#FragranceNotes #PerfumeTips #FragranceEducation #MaisonElan</p><p class="small muted"><b>Visual:</b> halved pears on linen as a stand-in for "top notes".</p></div></div>
+    <div class="capcard rv"><div class="ig-tile"><img src="https://images.unsplash.com/photo-1529047033375-f402d3da24ca?w=700&q=80&auto=format&fit=crop" alt="" loading="lazy"><div class="ov"><h4>Sunday, 8:40 a.m.</h4></div></div>
+      <div class="body"><p><span class="k">4 · Lifestyle storytelling</span><b>Hook:</b> Sunday, 8:40 a.m. The kettle's on and nobody needs anything from you yet.</p><p>Sheets drying by the window. A book you might finish today. This is the hour Linen Hour was written for: yuzu and green tea, a little fig leaf, white cedar like cotton dried outdoors. A scent for the days you keep for yourself.</p><p><b>CTA:</b> Meet Linen Hour through the link in bio.</p><p class="tags">#LinenHour #SlowMorning #FreshFragrance #SundayRitual #MaisonElan</p><p class="small muted"><b>Visual:</b> warm window light on a wall, no product, mood first.</p></div></div>
+    <div class="capcard rv"><div class="ig-tile"><img src="https://images.unsplash.com/photo-1570019177956-e959fed60484?w=700&q=80&auto=format&fit=crop" alt="" loading="lazy"><div class="ov"><h4>Which smell takes you straight back home?</h4></div></div>
+      <div class="body"><p><span class="k">5 · Audience engagement</span><b>Hook:</b> Which smell takes you straight back home?</p><p>For one of us it's rice cooking and rain on a tin roof. For another, a grandmother's face powder. Every fragrance we make starts with a memory like that, so we'd love to read yours. One line is enough.</p><p><b>CTA:</b> Tell us in the comments. We read every one.</p><p class="tags">#ScentMemory #EveryFragranceTellsAStory #MaisonElan #FragranceCommunity</p><p class="small muted"><b>Visual:</b> leaf shadow on a beige wall, quiet enough for the question to carry it.</p></div></div>
+    <div class="capcard rv"><div class="ig-tile"><img src="https://images.unsplash.com/photo-1571206508927-2ef3026ada5d?w=700&q=80&auto=format&fit=crop" alt="" loading="lazy"><div class="ov"><h4>Three fragrances. No guessing.</h4></div></div>
+      <div class="body"><p><span class="k">6 · Promotional</span><b>Hook:</b> Three fragrances. A few days each. No guessing.</p><p>The Story Set holds Velvet Bloom, Linen Hour and Late Library as 10 ml bottles, with each story on a card. Wear one to work, one to dinner and one on a lazy Sunday, then choose the full bottle you missed most.</p><p><b>CTA:</b> Find the Story Set at the link in our bio.</p><p class="tags">#DiscoverySet #PerfumeSamples #MaisonElan #GiftIdeas #NicheFragrance</p><p class="small muted"><b>Visual:</b> two small bottles on white satin, soft and bright.</p></div></div>
+  </div>
+</div>
+</section>
+
+<!-- 17 CAROUSELS -->
+<section class="page mist" id="p17" data-title="Instagram carousels">
+<div class="wrap">
+  <div class="folio"><span class="n">17</span><span class="t">Instagram · Three carousels, cover plus six slides each</span></div>
+
+  <div class="cmeta"><div><p class="label">Carousel 1</p><h3 class="h-m">3 Fragrance Notes You Should Know</h3></div><p class="small"><b>Objective:</b> saves and shares from people new to fragrance.</p><p class="small"><b>Audience:</b> curious beginners, gift buyers.</p><p class="small"><b>Caption:</b> Bergamot, jasmine and sandalwood show up in more perfumes than you'd think. Learn these three and every product page gets easier to read. Save this one. #FragranceNotes #MaisonElan</p></div>
+  <div class="strip">
+    <div class="slide img"><img src="https://images.unsplash.com/photo-1781707533179-9c296c975a04?w=500&q=80&auto=format&fit=crop" alt="" loading="lazy"><div class="in"><span class="sn">Cover</span><p class="big">3 fragrance notes you should know</p></div></div>
+    <div class="slide" style="background:var(--ivory)"><span class="sn">1 / 6</span><h4>Notes are the ingredients you can smell. These three appear everywhere.</h4><p>Swipe for what they smell like, and where you'll meet them.</p></div>
+    <div class="slide" style="background:#E9E6D2"><span class="sn">2 / 6</span><p class="big">Bergamot</p><p>A citrus with a soft, tea-like edge. You know it from Earl Grey. Usually a top note: bright, first, gone soonest.</p></div>
+    <div class="slide img"><img src="https://images.unsplash.com/photo-1781707533179-9c296c975a04?w=500&q=80&auto=format&fit=crop" alt="" loading="lazy"><div class="in"><span class="sn">3 / 6</span><div><p class="big">Jasmine</p><p>Creamy, sweet and a little warm, especially at dusk. A heart note in many florals.</p></div></div></div>
+    <div class="slide img"><img src="https://images.unsplash.com/photo-1702001145743-094b0b7ead51?w=500&q=80&auto=format&fit=crop" alt="" loading="lazy"><div class="in"><span class="sn">4 / 6</span><div><p class="big">Sandalwood</p><p>Soft, creamy wood. A base note that stays closest to the skin.</p></div></div></div>
+    <div class="slide" style="background:var(--espresso);color:var(--ivory)"><span class="sn">5 / 6</span><h4>Top → bergamot<br>Heart → jasmine<br>Base → sandalwood</h4><p>First minutes, the next hour, the rest of the day.</p></div>
+    <div class="slide" style="background:var(--olive);color:var(--ivory)"><span class="sn">6 / 6</span><h4>Smell all three in Velvet Bloom.</h4><p>Save this for your next counter visit, or find Velvet Bloom at the link in bio.</p></div>
+  </div>
+  <p class="small muted" style="margin:.6rem 0 3rem"><b>Visual direction:</b> alternating type slides and full-bleed macro photographs, one note per slide, large serif word as the anchor.</p>
+
+  <div class="cmeta"><div><p class="label">Carousel 2</p><h3 class="h-m">Finding a Fragrance That Feels Like You</h3></div><p class="small"><b>Objective:</b> position Maison Élan as a helpful guide; drive Story Set visits.</p><p class="small"><b>Audience:</b> people who own perfumes they never wear.</p><p class="small"><b>Caption:</b> The perfume that suits you is rarely the one you liked on paper. Five steps we use ourselves. Which one do you usually skip? #PerfumeTips #MaisonElan</p></div>
+  <div class="strip">
+    <div class="slide img"><img src="https://images.unsplash.com/photo-1599817878414-43ef36677cf0?w=500&q=80&auto=format&fit=crop" alt="" loading="lazy"><div class="in"><span class="sn">Cover</span><p class="big">Finding a fragrance that feels like you</p></div></div>
+    <div class="slide" style="background:var(--ivory)"><span class="sn">1 / 6</span><h4>Start with places, not perfumes.</h4><p>Write down three places where you feel most like yourself. A bakery? A garden after rain? That's your brief.</p></div>
+    <div class="slide" style="background:var(--stone)"><span class="sn">2 / 6</span><h4>Your wardrobe is a clue.</h4><p>Crisp whites → fresh<br>Soft knits → woody<br>Silk and prints → floral</p></div>
+    <div class="slide" style="background:var(--ivory)"><span class="sn">3 / 6</span><h4>Test on skin, not only paper.</h4><p>One spray on the inner wrist. Don't rub it in.</p></div>
+    <div class="slide img"><img src="https://images.unsplash.com/photo-1521811628991-7a3ea581f7d1?w=500&q=80&auto=format&fit=crop" alt="" loading="lazy"><div class="in"><span class="sn">4 / 6</span><div><h4>Wait twenty minutes.</h4><p>The first minute is only the top notes. The heart is where the character lives.</p></div></div></div>
+    <div class="slide" style="background:var(--espresso);color:var(--ivory)"><span class="sn">5 / 6</span><h4>Live with it for a full day.</h4><p>Work, dinner, the walk home. The one you miss tomorrow is the one.</p></div>
+    <div class="slide" style="background:var(--olive);color:var(--ivory)"><span class="sn">6 / 6</span><h4>Try three at home with the Story Set.</h4><p>Floral, fresh and woody, 10 ml each. Link in bio.</p></div>
+  </div>
+  <p class="small muted" style="margin:.6rem 0 3rem"><b>Visual direction:</b> mostly calm type slides in the brand neutrals so the advice reads quickly; two photographs for pacing.</p>
+
+  <div class="cmeta"><div><p class="label">Carousel 3</p><h3 class="h-m">Meet Velvet Bloom</h3></div><p class="small"><b>Objective:</b> consideration for the hero product.</p><p class="small"><b>Audience:</b> followers who engaged with floral content.</p><p class="small"><b>Caption:</b> A room after the flowers have been there all day. Meet Velvet Bloom, slide by slide, note by note. #VelvetBloom #FloralPerfume #MaisonElan</p></div>
+  <div class="strip">
+    <div class="slide img"><img src="https://images.unsplash.com/photo-1733660227163-01bc46e0d7d7?w=500&q=80&auto=format&fit=crop" alt="" loading="lazy"><div class="in"><span class="sn">Cover</span><p class="big">Meet Velvet Bloom</p></div></div>
+    <div class="slide" style="background:var(--rose-soft)"><span class="sn">1 / 6</span><h4>It started with peonies in a jug by a window.</h4><p>By evening the whole room smelled of them. We wanted a perfume that felt like that room.</p></div>
+    <div class="slide img"><img src="https://images.unsplash.com/photo-1612100616857-c056b93628b4?w=500&q=80&auto=format&fit=crop" alt="" loading="lazy"><div class="in"><span class="sn">2 / 6</span><div><h4>Top · bergamot and pear</h4><p>Bright and juicy, like pear beside a cup of Earl Grey.</p></div></div></div>
+    <div class="slide img"><img src="https://images.unsplash.com/photo-1760789369196-7ab460403974?w=500&q=80&auto=format&fit=crop" alt="" loading="lazy"><div class="in"><span class="sn">3 / 6</span><div><h4>Heart · rose and jasmine</h4><p>Petals more than perfume.</p></div></div></div>
+    <div class="slide img"><img src="https://images.unsplash.com/photo-1702001145743-094b0b7ead51?w=500&q=80&auto=format&fit=crop" alt="" loading="lazy"><div class="in"><span class="sn">4 / 6</span><div><h4>Base · sandalwood and soft musk</h4><p>Creamy wood and clean skin.</p></div></div></div>
+    <div class="slide" style="background:var(--ivory)"><span class="sn">5 / 6</span><h4>Wear it when</h4><p>Slow Sundays · dinner with friends · a spring wedding · a workday that needs softness</p></div>
+    <div class="slide" style="background:var(--espresso);color:var(--ivory)"><span class="sn">6 / 6</span><h4>Read the full story and find Velvet Bloom at the link in bio.</h4><p>Or try it first in the Story Set.</p></div>
+  </div>
+  <p class="small muted" style="margin-top:.6rem"><b>Visual direction:</b> Dusty Rose carries this carousel only, so Velvet Bloom gets its own colour within the brand.</p>
+</div>
+</section>
+
+<!-- 18 STORIES + REEL -->
+<section class="page dark" id="p18" data-title="Instagram Stories and Reel">
+<div class="wrap">
+  <div class="folio"><span class="n">18</span><span class="t">Instagram · Story sequences and Reel storyboard</span></div>
+
+  <p class="label">Story sequence 1 · Discovering fragrance preferences</p>
+  <div class="cols c4" style="margin:1rem 0 3rem;gap:14px">
+    <div><div class="phone"><img src="https://images.unsplash.com/photo-1521811628991-7a3ea581f7d1?w=500&q=80&auto=format&fit=crop" alt="" loading="lazy"><div class="in"><div><div class="bars"><i class="on"></i><i></i><i></i><i></i></div><div class="who"><i>É</i>maisonelan</div></div><h5>Quick one: which morning sounds like you?</h5><div class="sticker">Poll<div class="opts"><span>Rain on the window</span><span>Sun through linen</span></div></div></div></div><p class="frame-note"><b>Frame 1.</b> Visual: window light on a wall. Sticker: poll. CTA: vote.</p></div>
+    <div><div class="phone"><img src="https://images.unsplash.com/photo-1634665810235-011d663754e7?w=500&q=80&auto=format&fit=crop" alt="" loading="lazy"><div class="in"><div><div class="bars"><i class="on"></i><i class="on"></i><i></i><i></i></div><div class="who"><i>É</i>maisonelan</div></div><h5>And your wardrobe is mostly…</h5><div class="sticker">Quiz<div class="opts"><span>Crisp whites</span><span>Soft knits</span><span>Silk &amp; prints</span></div></div></div></div><p class="frame-note"><b>Frame 2.</b> Visual: white linen folds. Sticker: quiz with three answers. CTA: tap one.</p></div>
+    <div><div class="phone"><img src="https://images.unsplash.com/photo-1619422305621-cd7f0763d5d0?w=500&q=80&auto=format&fit=crop" alt="" loading="lazy"><div class="in"><div><div class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div><div class="who"><i>É</i>maisonelan</div></div><h5>How noticeable do you like your scent?</h5><div class="sticker">Close to the skin ··· fills the room<div class="slider"><b>🌸</b></div></div></div></div><p class="frame-note"><b>Frame 3.</b> Visual: dried flowers on white. Sticker: emoji slider. CTA: slide.</p></div>
+    <div><div class="phone"><img src="https://images.unsplash.com/photo-1571206508927-2ef3026ada5d?w=500&q=80&auto=format&fit=crop" alt="" loading="lazy"><div class="in"><div><div class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div><div class="who"><i>É</i>maisonelan</div></div><h5>Crisp whites → Linen Hour. Soft knits → Late Library. Silk → Velvet Bloom.</h5><div class="sticker" style="text-align:center">🔗 Find your scent</div></div></div><p class="frame-note"><b>Frame 4.</b> Visual: the Story Set. Sticker: link. CTA: find your scent.</p></div>
+  </div>
+
+  <div class="cols c2" style="gap:2.4rem">
+    <div>
+      <p class="label">Story sequence 2 · Behind the brand</p>
+      <div class="cols c4" style="margin-top:1rem;gap:10px">
+        <div><div class="phone"><img src="https://images.unsplash.com/photo-1501618669935-18b6ecb13d6d?w=400&q=80&auto=format&fit=crop" alt="" loading="lazy"><div class="in"><div><div class="bars"><i class="on"></i><i></i><i></i><i></i></div></div><h5 style="font-size:1rem">Every scent starts here.</h5><div class="sticker" style="font-size:10.5px">Question<br><span style="font-weight:400">What moment would you bottle?</span></div></div></div><p class="frame-note"><b>1.</b> Notebook. Question sticker.</p></div>
+        <div><div class="phone"><img src="https://images.unsplash.com/photo-1652164055648-102e8719ae05?w=400&q=80&auto=format&fit=crop" alt="" loading="lazy"><div class="in"><div><div class="bars"><i class="on"></i><i class="on"></i><i></i><i></i></div></div><h5 style="font-size:1rem">Velvet Bloom began with peonies by a window.</h5><span></span></div></div><p class="frame-note"><b>2.</b> Peonies in a vase. No sticker, let it breathe.</p></div>
+        <div><div class="phone"><img src="https://images.unsplash.com/photo-1612100616857-c056b93628b4?w=400&q=80&auto=format&fit=crop" alt="" loading="lazy"><div class="in"><div><div class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div><h5 style="font-size:1rem">Then we chose notes to match.</h5><div class="sticker" style="font-size:10.5px">Quiz · which do you smell first?<div class="opts"><span>Pear</span><span>Rose</span></div></div></div></div><p class="frame-note"><b>3.</b> Pear. Quiz sticker.</p></div>
+        <div><div class="phone"><img src="https://images.unsplash.com/photo-1668127039852-0e7c8b3a1601?w=400&q=80&auto=format&fit=crop" alt="" loading="lazy"><div class="in"><div><div class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div><h5 style="font-size:1rem">The story is printed inside every box.</h5><div class="sticker" style="text-align:center;font-size:10.5px">🔗 Read the stories</div></div></div><p class="frame-note"><b>4.</b> Gift box. Link sticker.</p></div>
+      </div>
+    </div>
+    <div>
+      <p class="label">Story sequence 3 · Introducing Velvet Bloom</p>
+      <div class="cols c4" style="margin-top:1rem;gap:10px">
+        <div><div class="phone"><img src="https://images.unsplash.com/photo-1733660227163-01bc46e0d7d7?w=400&q=80&auto=format&fit=crop" alt="" loading="lazy"><div class="in"><div><div class="bars"><i class="on"></i><i></i><i></i><i></i></div></div><h5 style="font-size:1rem">Meet Velvet Bloom.</h5><div class="sticker" style="font-size:10.5px">How much do you love florals?<div class="slider"><b>🌹</b></div></div></div></div><p class="frame-note"><b>1.</b> Hero bottle. Emoji slider.</p></div>
+        <div><div class="phone"><img src="https://images.unsplash.com/photo-1760789369196-7ab460403974?w=400&q=80&auto=format&fit=crop" alt="" loading="lazy"><div class="in"><div><div class="bars"><i class="on"></i><i class="on"></i><i></i><i></i></div></div><h5 style="font-size:1rem">Pear → rose &amp; jasmine → sandalwood.</h5><span></span></div></div><p class="frame-note"><b>2.</b> Rose macro. Notes as text.</p></div>
+        <div><div class="phone"><img src="https://images.unsplash.com/photo-1778434505630-2ddcd46d33d5?w=400&q=80&auto=format&fit=crop" alt="" loading="lazy"><div class="in"><div><div class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div><h5 style="font-size:1rem">Where would you wear it first?</h5><div class="sticker" style="font-size:10.5px">Poll<div class="opts"><span>Brunch</span><span>A wedding</span></div></div></div></div><p class="frame-note"><b>3.</b> Peony. Poll sticker.</p></div>
+        <div><div class="phone"><img src="https://images.unsplash.com/photo-1571206508927-2ef3026ada5d?w=400&q=80&auto=format&fit=crop" alt="" loading="lazy"><div class="in"><div><div class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div><h5 style="font-size:1rem">Try it at home first.</h5><div class="sticker" style="text-align:center;font-size:10.5px">🔗 Discover Velvet Bloom</div></div></div><p class="frame-note"><b>4.</b> Story Set. Link sticker.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:4rem;border-top:1px solid rgba(243,238,229,.25);padding-top:2rem">
+    <div class="cols" style="grid-template-columns:1fr 2.2fr;align-items:start">
+      <div>
+        <p class="label">Reel · 28 seconds</p>
+        <h3 class="h-l" style="margin:.4rem 0 1rem">From a page to a bottle</h3>
+        <p class="small" style="color:#E2D6C6"><b>Concept.</b> Show the brand's whole idea in one take: a handwritten sentence becomes Velvet Bloom. Shot on a phone by a window, no studio needed.</p>
+        <p class="small" style="color:#E2D6C6;margin-top:.8rem"><b>Hook (0–2 s).</b> On-screen: "This perfume started as a sentence."</p>
+        <p class="small" style="color:#E2D6C6;margin-top:.8rem"><b>Audio mood.</b> Soft solo piano with real room sound: pencil on paper, a page turning, the cap clicking on.</p>
+        <p class="small" style="color:#E2D6C6;margin-top:.8rem"><b>Caption.</b> Every Maison Élan fragrance begins as a few lines in a notebook. This one was about peonies, a dinner party and a scarf left on a chair. It became Velvet Bloom. What would your sentence be? #VelvetBloom #MaisonElan #ScentStory</p>
+        <p class="small" style="color:#E2D6C6;margin-top:.8rem"><b>CTA.</b> "Read the full story at the link in bio."</p>
+      </div>
+      <div class="cols c3" style="gap:12px">
+        <div><div class="photo" style="aspect-ratio:9/12"><img src="https://images.unsplash.com/photo-1501618669935-18b6ecb13d6d?w=400&q=80&auto=format&fit=crop" alt="" loading="lazy"></div><p class="frame-note"><b>0–2 s.</b> Close-up, pencil writing in a notebook. Text: "This perfume started as a sentence."</p></div>
+        <div><div class="photo" style="aspect-ratio:9/12"><img src="https://images.unsplash.com/photo-1652164055648-102e8719ae05?w=400&q=80&auto=format&fit=crop" alt="" loading="lazy"></div><p class="frame-note"><b>2–7 s.</b> Peonies in a jug by a window, slow push-in. Text: "Peonies by a window, all day."</p></div>
+        <div><div class="photo" style="aspect-ratio:9/12"><img src="https://images.unsplash.com/photo-1543363136-314062964bef?w=400&q=80&auto=format&fit=crop" alt="" loading="lazy"></div><p class="frame-note"><b>7–12 s.</b> Hands halve a pear on linen. Text: "Top: pear and bergamot."</p></div>
+        <div><div class="photo" style="aspect-ratio:9/12"><img src="https://images.unsplash.com/photo-1760789369196-7ab460403974?w=400&q=80&auto=format&fit=crop" alt="" loading="lazy"></div><p class="frame-note"><b>12–17 s.</b> Rose petals fall onto the page. Text: "Heart: rose and jasmine."</p></div>
+        <div><div class="photo" style="aspect-ratio:9/12"><img src="https://images.unsplash.com/photo-1702001145743-094b0b7ead51?w=400&q=80&auto=format&fit=crop" alt="" loading="lazy"></div><p class="frame-note"><b>17–22 s.</b> A sandalwood disc turned in the light. Text: "Base: sandalwood and musk."</p></div>
+        <div><div class="photo" style="aspect-ratio:9/12"><img src="https://images.unsplash.com/photo-1733660227163-01bc46e0d7d7?w=400&q=80&auto=format&fit=crop" alt="" loading="lazy"></div><p class="frame-note"><b>22–28 s.</b> Bottle set down on satin, cap clicks. Text: "Velvet Bloom. Every fragrance tells a story."</p></div>
+      </div>
+    </div>
+    <p class="note" style="margin-top:1.6rem">Footage suggestions: natural window light at about 4 p.m., phone locked at 1× zoom, a tripod or a stack of books for the overhead shots, the same linen in every scene for continuity. Storyboard frames use stock photography as stand-ins.</p>
+  </div>
+</div>
+</section>
+
+<!-- 19 CALENDAR + WORKFLOW -->
+<section class="page" id="p19" data-title="Content calendar and workflow">
+<div class="wrap">
+  <div class="folio"><span class="n">19</span><span class="t">Seven-day calendar and content writing workflow</span></div>
+  <div class="cols c2" style="align-items:end;margin-bottom:2rem">
+    <h2 class="h-l">Launch week, in order.</h2>
+    <p class="lede"><b>Why this sequence works.</b> It opens with the brand idea, teaches before it sells, asks the audience about themselves mid-week, and only then makes the clearest offer. Every post points to one place: the story, a product, or the Story Set.</p>
+  </div>
+  <table class="cal">
+    <tr><th>Day</th><th>Format</th><th>Topic</th><th>Pillar</th><th>Goal</th><th>CTA</th></tr>
+    <tr><td>Mon</td><td>Reel</td><td>From a page to a bottle</td><td>The story behind the scent</td><td>Awareness</td><td>Read the full story at the link in bio</td></tr>
+    <tr><td>Tue</td><td>Carousel</td><td>3 fragrance notes you should know</td><td>Fragrance, explained</td><td>Education, saves</td><td>Save this for your next counter visit</td></tr>
+    <tr><td>Wed</td><td>Stories + carousel</td><td>Discovering your preferences · Finding a fragrance that feels like you</td><td>Your scent story</td><td>Engagement</td><td>Vote, then find your scent</td></tr>
+    <tr><td>Thu</td><td>Single image</td><td>Sunday, 8:40 a.m. (Linen Hour)</td><td>Wear it when</td><td>Desire</td><td>Meet Linen Hour through the link in bio</td></tr>
+    <tr><td>Fri</td><td>Carousel + Stories</td><td>Meet Velvet Bloom</td><td>The story behind the scent</td><td>Consideration</td><td>Discover Velvet Bloom</td></tr>
+    <tr><td>Sat</td><td>Single image</td><td>Which smell takes you straight back home?</td><td>Your scent story</td><td>Community</td><td>Tell us in the comments</td></tr>
+    <tr><td>Sun</td><td>Single image + Stories</td><td>The Story Set · Behind the brand</td><td>The considered gift</td><td>Conversion</td><td>Find the Story Set at the link in bio</td></tr>
+  </table>
+  <p class="small muted" style="margin-top:.6rem">Platform for all seven days: Instagram. Emails 1–3 go out on Monday, Thursday (+4 days after launch) and the following Monday, alongside this calendar.</p>
+
+  <div style="margin-top:4.5rem">
+    <p class="label" style="margin-bottom:1rem">Content writing workflow · a sample of how I would run this for a client</p>
+    <div class="cols" style="grid-template-columns:repeat(7,1fr);gap:0;border-top:1.5px solid var(--espresso)">
+      <div style="padding:1rem 1rem 0 0"><p class="serif" style="font-size:2rem">1</p><h3 class="h-s">Client briefing</h3><p class="small">Goals, audience, offers, tone, deadlines and approvals, captured in one shared brief.</p></div>
+      <div style="padding:1rem 1rem 0"><p class="serif" style="font-size:2rem">2</p><h3 class="h-s">Research</h3><p class="small">Competitor pages, customer reviews, search terms and the questions people actually ask.</p></div>
+      <div style="padding:1rem 1rem 0"><p class="serif" style="font-size:2rem">3</p><h3 class="h-s">Strategy</h3><p class="small">Pillars, messaging, channel roles and a calendar agreed before any drafting.</p></div>
+      <div style="padding:1rem 1rem 0"><p class="serif" style="font-size:2rem">4</p><h3 class="h-s">Drafting</h3><p class="small">Long-form first, then short-form cut from it, so every channel shares one story.</p></div>
+      <div style="padding:1rem 1rem 0"><p class="serif" style="font-size:2rem">5</p><h3 class="h-s">Editing</h3><p class="small">A read-aloud pass, a fact and claims check, then proofreading in a separate sitting.</p></div>
+      <div style="padding:1rem 1rem 0"><p class="serif" style="font-size:2rem">6</p><h3 class="h-s">SEO</h3><p class="small">Keywords placed naturally, titles and metas within length, internal links and alt text.</p></div>
+      <div style="padding:1rem 0 0 1rem"><p class="serif" style="font-size:2rem">7</p><h3 class="h-s">Delivery</h3><p class="small">Organised folders, a tracker with status and links, and a short handover note.</p></div>
+    </div>
+    <p class="note" style="margin-top:1.6rem">Framed as a sample workflow demonstrating my approach. It does not describe past client work.</p>
+  </div>
+</div>
+</section>
+
+<!-- 20 CLOSING -->
+<section class="page dark" id="p20" data-title="Closing" style="padding-bottom:3rem">
+<div class="wrap">
+  <div class="folio"><span class="n">20</span><span class="t">Closing</span></div>
+  <div class="cols" style="grid-template-columns:1.1fr 1fr;align-items:start">
+    <div>
+      <h2 class="h-xl" style="font-size:clamp(3rem,7vw,7rem)">Every fragrance tells a story.</h2>
+      <p class="lede" style="color:#E2D6C6;margin-top:1.6rem">So does every brand that writes with care. This project shows how one idea, a scent that starts as a story, can carry a business across a website, a search result, an inbox and a week of Instagram without losing its voice.</p>
+      <p style="margin-top:1.4rem;color:#E2D6C6">If your brand needs content that sounds like you everywhere it appears, I'd be glad to help write it.</p>
+      <p class="serif" style="font-size:2rem;margin-top:1.6rem">Niño Gabriel Sta. Ana</p>
+      <p class="small" style="color:#BFAE98">Content Writing Virtual Assistant · <a href="https://gabtheineffable.github.io/">gabtheineffable.github.io</a></p>
+    </div>
+    <div>
+      <div class="photo" style="aspect-ratio:4/5"><img src="https://images.unsplash.com/photo-1598634222670-87c5f558119c?w=1000&q=80&auto=format&fit=crop" alt="A glass perfume bottle on a black background" loading="lazy"></div>
+    </div>
+  </div>
+
+  <div class="cols c3" style="margin-top:4rem">
+    <div class="card" style="border-color:rgba(243,238,229,.35)"><p class="label">Skills demonstrated</p><p style="margin-top:.6rem;color:#E2D6C6">Content strategy · Brand voice development · Website and e-commerce copywriting · SEO writing and metadata · Email marketing · Social media content and storyboarding · Editorial calendar planning · Research · Art direction and layout</p></div>
+    <div class="card" style="border-color:rgba(243,238,229,.35)"><p class="label">Portfolio project description</p><p style="margin-top:.6rem;color:#E2D6C6"><b style="color:var(--ivory)">Maison Élan: A Scent That Tells Your Story.</b> A speculative content writing project for a fictional fragrance brand. I built the brand strategy and voice, then wrote the homepage, three product pages, About and FAQ, an 890-word SEO article, a three-email campaign, six Instagram captions, three carousels, three Story sequences, a Reel storyboard and a seven-day calendar, and designed this 20-page case study.<br><span class="small" style="color:#BFAE98">Project type: speculative portfolio project. Not client work.</span></p></div>
+    <div class="card" style="border-color:rgba(243,238,229,.35)"><p class="label">Tools and resources actually used</p><p class="small" style="margin-top:.6rem;color:#E2D6C6">Hand-written HTML and CSS. Fonts: Instrument Serif and Instrument Sans from Google Fonts (SIL Open Font License). Design guidance from the AI design skills available in my workspace (frontend-design, premium-visual-design and font-library, the last two adapted from open-source GitHub collections). No templates, UI kits or third-party code libraries were used. Photographs were chosen on Unsplash and are hot-linked under the Unsplash License, credited below.</p></div>
+  </div>
+
+  <div style="margin-top:3.5rem;border-top:1px solid rgba(243,238,229,.25);padding-top:1.4rem">
+    <p class="label" style="margin-bottom:.8rem">Photography credits · all images from Unsplash, used under the Unsplash License</p>
+    <ul id="credits" class="small" style="list-style:none;columns:3;column-gap:2rem;color:#CDBEA9;line-height:1.75"><li>Round amber bottle on cream satin: <a href="https://unsplash.com/photos/q7zUMO9sDsw?utm_source=maison_elan_portfolio&utm_medium=referral">photo</a> by <a href="https://unsplash.com/@simplymersah?utm_source=maison_elan_portfolio&utm_medium=referral">Simply Mersah</a></li><li>Folds of white linen: <a href="https://unsplash.com/photos/2NDtPNiLcD0?utm_source=maison_elan_portfolio&utm_medium=referral">photo</a> by <a href="https://unsplash.com/@kate_gliz?utm_source=maison_elan_portfolio&utm_medium=referral">Kateryna Hliznitsova</a></li><li>Bottle with blank label among stones: <a href="https://unsplash.com/photos/-ZaKKlJUoHE?utm_source=maison_elan_portfolio&utm_medium=referral">photo</a> by <a href="https://unsplash.com/@contentpixie?utm_source=maison_elan_portfolio&utm_medium=referral">Content Pixie</a></li><li>Pears on linen: <a href="https://unsplash.com/photos/-FKE4iLtDUo?utm_source=maison_elan_portfolio&utm_medium=referral">photo</a> by <a href="https://unsplash.com/@dosejuice?utm_source=maison_elan_portfolio&utm_medium=referral">Dose Juice</a></li><li>White peony on a blush ground: <a href="https://unsplash.com/photos/g3ky6ps1AgU?utm_source=maison_elan_portfolio&utm_medium=referral">photo</a> by <a href="https://unsplash.com/@marianikolova?utm_source=maison_elan_portfolio&utm_medium=referral">Maria Nikolova</a></li><li>Sandalwood disc: <a href="https://unsplash.com/photos/2x-LQAMJ-YY?utm_source=maison_elan_portfolio&utm_medium=referral">photo</a> by <a href="https://unsplash.com/@sandalwoodaustralia?utm_source=maison_elan_portfolio&utm_medium=referral">Sandalwood Australia</a></li><li>Woman reading by a window: <a href="https://unsplash.com/photos/FzvVv0G3hgQ?utm_source=maison_elan_portfolio&utm_medium=referral">photo</a> by <a href="https://unsplash.com/@kellysikkema?utm_source=maison_elan_portfolio&utm_medium=referral">Kelly Sikkema</a></li><li>Unlabelled bottle resting on stone: <a href="https://unsplash.com/photos/nyz9sKkvBbA?utm_source=maison_elan_portfolio&utm_medium=referral">photo</a> by <a href="https://unsplash.com/@contentpixie?utm_source=maison_elan_portfolio&utm_medium=referral">Content Pixie</a></li><li>Clear rectangular bottle (3D render): <a href="https://unsplash.com/photos/MDMrNFnyFQk?utm_source=maison_elan_portfolio&utm_medium=referral">photo</a> by <a href="https://unsplash.com/@msulyman?utm_source=maison_elan_portfolio&utm_medium=referral">Muhammad Sulyman</a></li><li>Hand-crafted wooden bottle: <a href="https://unsplash.com/photos/AjjF3sTaV-A?utm_source=maison_elan_portfolio&utm_medium=referral">photo</a> by <a href="https://unsplash.com/@abhinav_ms?utm_source=maison_elan_portfolio&utm_medium=referral">Abhinav M S</a></li><li>White box tied with olive ribbon: <a href="https://unsplash.com/photos/KpWid3vV2nY?utm_source=maison_elan_portfolio&utm_medium=referral">photo</a> by <a href="https://unsplash.com/@raegocreative?utm_source=maison_elan_portfolio&utm_medium=referral">Raelle Cameron</a></li><li>Pale pink peony: <a href="https://unsplash.com/photos/K-paVcwOQ5E?utm_source=maison_elan_portfolio&utm_medium=referral">photo</a> by <a href="https://unsplash.com/@luandmario?utm_source=maison_elan_portfolio&utm_medium=referral">Maria Lupan</a></li><li>Pink rose, close up: <a href="https://unsplash.com/photos/NVipHh7UUrk?utm_source=maison_elan_portfolio&utm_medium=referral">photo</a> by <a href="https://unsplash.com/@paul_1865?utm_source=maison_elan_portfolio&utm_medium=referral">Paul Zoetemeijer</a></li><li>Pen on a blank notebook: <a href="https://unsplash.com/photos/3ym6i13Y9LU?utm_source=maison_elan_portfolio&utm_medium=referral">photo</a> by <a href="https://unsplash.com/@m15ky?utm_source=maison_elan_portfolio&utm_medium=referral">Mike Tinnion</a></li><li>Bottle shadow on a textured wall: <a href="https://unsplash.com/photos/0Foqyk__b8k?utm_source=maison_elan_portfolio&utm_medium=referral">photo</a> by <a href="https://unsplash.com/@maks_d?utm_source=maison_elan_portfolio&utm_medium=referral">maks_d</a></li><li>A single pear on white: <a href="https://unsplash.com/photos/f2COCAwL6Iw?utm_source=maison_elan_portfolio&utm_medium=referral">photo</a> by <a href="https://unsplash.com/@sud_studio?utm_source=maison_elan_portfolio&utm_medium=referral">Alex Lvrs</a></li><li>Warm window light on a wall: <a href="https://unsplash.com/photos/RIQ96s3Uzso?utm_source=maison_elan_portfolio&utm_medium=referral">photo</a> by <a href="https://unsplash.com/@allexx54?utm_source=maison_elan_portfolio&utm_medium=referral">Alexander Possingham</a></li><li>Leaf shadow on a beige wall: <a href="https://unsplash.com/photos/tgcWzSKauUY?utm_source=maison_elan_portfolio&utm_medium=referral">photo</a> by <a href="https://unsplash.com/@by_syeoni?utm_source=maison_elan_portfolio&utm_medium=referral">Suhyeon Choi</a></li><li>Two small bottles on white satin: <a href="https://unsplash.com/photos/UPjXnyeGXuA?utm_source=maison_elan_portfolio&utm_medium=referral">photo</a> by <a href="https://unsplash.com/@kaisniffin?utm_source=maison_elan_portfolio&utm_medium=referral">Kailey Sniffin</a></li><li>White jasmine flowers: <a href="https://unsplash.com/photos/Z4p5NHBAbds?utm_source=maison_elan_portfolio&utm_medium=referral">photo</a> by <a href="https://unsplash.com/@kuzminklk?utm_source=maison_elan_portfolio&utm_medium=referral">Daniel Cosmo</a></li><li>Collarbone in warm light: <a href="https://unsplash.com/photos/gUPznplBsLI?utm_source=maison_elan_portfolio&utm_medium=referral">photo</a> by <a href="https://unsplash.com/@evucrn?utm_source=maison_elan_portfolio&utm_medium=referral">El S</a></li><li>Window light on a white wall: <a href="https://unsplash.com/photos/PrZw3_3xUxI?utm_source=maison_elan_portfolio&utm_medium=referral">photo</a> by <a href="https://unsplash.com/@bernardhermant?utm_source=maison_elan_portfolio&utm_medium=referral">Bernard Hermant</a></li><li>Dried flowers against white: <a href="https://unsplash.com/photos/zo7-ZyvplAI?utm_source=maison_elan_portfolio&utm_medium=referral">photo</a> by <a href="https://unsplash.com/@anniespratt?utm_source=maison_elan_portfolio&utm_medium=referral">Annie Spratt</a></li><li>Peonies in a glass vase: <a href="https://unsplash.com/photos/3wazBys8ECo?utm_source=maison_elan_portfolio&utm_medium=referral">photo</a> by <a href="https://unsplash.com/@micheile?utm_source=maison_elan_portfolio&utm_medium=referral">micheile henderson</a></li><li>Glass bottle on black: <a href="https://unsplash.com/photos/Y8kwv9_Vay8?utm_source=maison_elan_portfolio&utm_medium=referral">photo</a> by <a href="https://unsplash.com/@spaablauw?utm_source=maison_elan_portfolio&utm_medium=referral">Joppe Spaa</a></li></ul>
+    <p class="small" style="color:#9f8f7b;margin-top:1.4rem">Maison Élan, its products, prices, policies and customer persona are fictional and were created for this portfolio. Bottles shown are unbranded stock photographs used as stand-ins. No sales, reviews, testimonials or analytics are claimed.</p>
+  </div>
+</div>
+</section>
+</main>
+
+<script>
+(function(){
+  var pages=[].slice.call(document.querySelectorAll('.page'));
+  var list=document.getElementById('tocList'), count=document.getElementById('count');
+  pages.forEach(function(p,i){var li=document.createElement('li');li.innerHTML='<a href="#'+p.id+'"><span>'+String(i+1).padStart(2,'0')+'</span>'+p.dataset.title+'</a>';list.appendChild(li)});
+  var toc=document.getElementById('toc'),btn=document.getElementById('tocBtn');
+  function setToc(o){toc.classList.toggle('open',o);btn.setAttribute('aria-expanded',o);if(o){toc.querySelector('a').focus()}else{btn.focus()}}
+  btn.onclick=function(){setToc(true)};document.getElementById('tocClose').onclick=function(){setToc(false)};
+  list.addEventListener('click',function(e){if(e.target.closest('a'))toc.classList.remove('open'),btn.setAttribute('aria-expanded',false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&toc.classList.contains('open'))setToc(false)});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var i=pages.indexOf(e.target);count.textContent=String(i+1).padStart(2,'0')+' / 20 · '+e.target.dataset.title}})},{rootMargin:'-45% 0px -50% 0px'});
+    pages.forEach(function(p){io.observe(p)});
+    var rv=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');rv.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('.rv').forEach(function(el){rv.observe(el)});
+  } else {document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in')})}
+})();
+</script>
+</body>
+</html>
