@@ -644,7 +644,7 @@ function layout(){
   const w=stage.clientWidth,h=stage.clientHeight; renderer.setSize(w,h,false);
   camera.aspect=w/h; const portrait=w/h<.85;
   camera.fov=portrait?36:30; camera.updateProjectionMatrix();
-  const d=narrow?3.7:portrait?4.3:3.7; camBase.set(narrow?.05:-.05,d*.78,d*.66);
+  const d=narrow?4.6:portrait?4.3:3.7; camBase.set(narrow?.05:-.05,d*.78,d*.66);
 }
 new ResizeObserver(layout).observe(stage); layout();
 const pointer=new THREE.Vector2(), pc=new THREE.Vector2();
