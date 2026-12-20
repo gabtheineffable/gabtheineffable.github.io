@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Niño Gabriel Sta. Ana · Virtual Assistant résumé</title>
+<meta name="description" content="Résumé of Niño Gabriel Sta. Ana, LPT: remote virtual assistant for admin, records, research and content work. Based in Isabela City, Philippines (GMT+8).">
+<meta property="og:title" content="Niño Gabriel Sta. Ana · Virtual Assistant résumé">
+<meta property="og:description" content="Admin, records, research and content support from a licensed teacher and DepEd records intern. Remote, GMT+8.">
+<meta property="og:image" content="https://gabtheineffable.github.io/og-image.jpg">
+<meta property="og:url" content="https://gabtheineffable.github.io/resume.html">
+<meta name="theme-color" content="#0e0f14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
+</script>
+<style>
+:root{
+  --bg:#f7fafb; --ink:#090a0b; --ink-2:#3b4148; --ink-3:#6b747c;
+  --dark:#0e0f14; --dark-2:#171920; --on-dark:#fff; --on-dark-2:#b6c1c8; --on-dark-3:#7d8891;
+  --line:#dfe5e9; --soft:#ebeef1;
+  --accent:#02d2e3; --accent-ink:#027f8a;
+  --sans:"Manrope",system-ui,sans-serif; --display:"Archivo","Arial Narrow",sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+  --ease:cubic-bezier(.2,0,0,1);
+  --pad:clamp(1.25rem,4vw,3.5rem); --max:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 1rem/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.print-only{display:none}
+
+/* ---------- top bar ---------- */
+.bar{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;gap:1.5rem;padding:.9rem max(var(--pad),calc((100vw - var(--max))/2 + var(--pad)));color:var(--on-dark);transition:background .3s,color .3s,box-shadow .3s}
+.bar.solid{background:rgb(247 250 251 / .88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.mark{font:800 1rem/1 var(--display);font-stretch:112%;text-decoration:none;letter-spacing:-.01em}
+.bar nav{display:flex;gap:1.4rem;margin-left:auto;font-size:.9rem;font-weight:600}
+.bar nav a{text-decoration:none;opacity:.78}
+.bar nav a:hover{opacity:1}
+.btn{display:inline-flex;align-items:center;gap:.55rem;min-height:44px;padding:.7rem 1.2rem;border-radius:999px;font:700 .92rem/1 var(--sans);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .2s var(--ease)}
+.btn:active{transform:translateY(1px)}
+.btn-accent{background:var(--accent);color:#04161a}
+.btn-accent:hover{background:#3fe3f0}
+.btn-ghost{border-color:currentColor;color:inherit;opacity:.9}
+.btn-ghost:hover{opacity:1;background:rgb(255 255 255 / .06)}
+.bar .btn{min-height:38px;padding:.55rem 1rem;font-size:.85rem}
+.btn svg{width:16px;height:16px;flex:none}
+
+/* ---------- hero ---------- */
+.hero{position:relative;background:var(--dark);color:var(--on-dark);overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:end;min-height:min(100dvh,980px);gap:2rem;padding-top:5.5rem}
+.hero-copy{padding-bottom:clamp(2.5rem,7vh,5rem);position:relative;z-index:2}
+.stamp{display:inline-flex;align-items:center;gap:.6rem;font:500 .8rem/1 var(--mono);color:var(--on-dark-2);margin-bottom:1.6rem}
+.stamp i{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgb(2 210 227 / .18)}
+.hero h1{font:850 clamp(2.3rem,4.9vw,4.6rem)/.92 var(--display);font-stretch:112%;letter-spacing:-.035em;margin-bottom:1.5rem}
+.hero h1 span{display:block;overflow:hidden;padding-bottom:.06em;white-space:nowrap}
+.hero h1 span b{display:block;font-weight:inherit}
+.role{font:700 clamp(1.15rem,2.1vw,1.55rem)/1.25 var(--display);font-stretch:100%;color:var(--accent);margin-bottom:1rem;max-width:30ch}
+.lede{color:var(--on-dark-2);max-width:52ch;font-size:1.05rem;margin-bottom:2rem;text-wrap:pretty}
+.cta{display:flex;flex-wrap:wrap;gap:.75rem}
+.facts{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;margin-top:2.2rem;font-size:.88rem;color:var(--on-dark-3)}
+.facts span{display:inline-flex;align-items:center;gap:.45rem}
+.facts svg{width:15px;height:15px;color:var(--on-dark-2)}
+
+.portrait{position:relative;align-self:stretch;min-height:520px}
+.portrait canvas,.portrait .still{position:absolute;inset:0;width:100%;height:100%}
+.portrait .still{object-fit:contain;object-position:bottom center;filter:grayscale(.15) contrast(1.05)}
+.portrait::after{content:"";position:absolute;inset:auto 0 0 0;height:22%;background:linear-gradient(transparent,var(--dark));pointer-events:none}
+.scan-note{position:absolute;right:0;bottom:1.6rem;z-index:2;font:500 .75rem/1.4 var(--mono);color:var(--on-dark-3);text-align:right}
+
+/* intro (one orchestrated moment) */
+.js .hero h1 span b,.js .hero .role,.js .hero .lede,.js .hero .cta,.js .hero .facts,.js .stamp{transform:translateY(110%);opacity:0}
+.js .hero .role,.js .hero .lede,.js .hero .cta,.js .hero .facts,.js .stamp{transform:translateY(14px)}
+.ready .hero h1 span b,.ready .hero .role,.ready .hero .lede,.ready .hero .cta,.ready .hero .facts,.ready .stamp{transform:none;opacity:1;transition:transform .9s var(--ease),opacity .7s var(--ease)}
+.ready .hero h1 span:nth-child(2) b{transition-delay:.08s}
+.ready .hero h1 span:nth-child(3) b{transition-delay:.16s}
+.ready .hero .role{transition-delay:.3s}.ready .hero .lede{transition-delay:.38s}.ready .hero .cta{transition-delay:.46s}.ready .hero .facts{transition-delay:.54s}
+
+/* ---------- stats ---------- */
+.stats{background:var(--dark);color:var(--on-dark);border-top:1px solid rgb(255 255 255 / .08)}
+.stats ul{list-style:none;display:grid;grid-template-columns:repeat(5,1fr)}
+.stats li{padding:1.8rem 1rem 2rem;border-left:1px solid rgb(255 255 255 / .08)}
+.stats li:first-child{border-left:0;padding-left:0}
+.stats strong{display:block;font:800 clamp(1.9rem,3.6vw,2.9rem)/1 var(--display);font-stretch:108%;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-bottom:.5rem}
+.stats strong em{font-style:normal;color:var(--accent)}
+.stats li>span{font-size:.88rem;color:var(--on-dark-2);line-height:1.4;display:block;max-width:20ch}
+
+/* ---------- sections ---------- */
+section.block{padding:clamp(4rem,9vw,7.5rem) 0}
+.head{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:2rem;align-items:end;margin-bottom:clamp(2.2rem,4vw,3.5rem)}
+.head h2{font:820 clamp(2rem,4.4vw,3.4rem)/.98 var(--display);font-stretch:112%;letter-spacing:-.03em;text-wrap:balance}
+.head p{color:var(--ink-2);max-width:56ch;text-wrap:pretty}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.svc article{padding:1.8rem 1.6rem 2rem 0;border-bottom:1px solid var(--line)}
+.svc article+article{padding-left:1.6rem;border-left:1px solid var(--line)}
+.svc article:nth-child(3n+1){padding-left:0;border-left:0}
+.svc h3{font:760 1.22rem/1.2 var(--display);font-stretch:106%;margin-bottom:.6rem;letter-spacing:-.01em}
+.svc p{color:var(--ink-2);font-size:.96rem;margin-bottom:1rem}
+.proof{font:500 .8rem/1.4 var(--mono);color:var(--accent-ink)}
+.proof a{text-decoration:underline;text-underline-offset:3px}
+.also{margin-top:1.6rem;color:var(--ink-3);font-size:.95rem}
+
+/* experience timeline */
+.xp{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tl{position:relative;list-style:none;padding-left:clamp(1.8rem,4vw,3rem)}
+.tl::before,.tl::after{content:"";position:absolute;left:6px;top:.5rem;bottom:.5rem;width:2px;background:var(--line)}
+.tl::after{background:var(--accent);transform-origin:top;transform:scaleY(var(--p,1))}
+.tl>li{position:relative;display:grid;grid-template-columns:minmax(0,.24fr) minmax(0,1fr);gap:1rem 2.5rem;padding:0 0 3rem}
+.tl>li:last-child{padding-bottom:0}
+.tl>li::before{content:"";position:absolute;left:calc(-1 * clamp(1.8rem,4vw,3rem) + 1px);top:.35rem;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--accent-ink);z-index:1}
+.when{font:500 .85rem/1.5 var(--mono);color:var(--ink-3)}
+.what h3{font:780 1.35rem/1.2 var(--display);font-stretch:108%;letter-spacing:-.015em;margin-bottom:.25rem}
+.what .org{color:var(--ink-2);font-weight:600;margin-bottom:.9rem}
+.what ul{list-style:none;display:grid;gap:.5rem}
+.what li{position:relative;padding-left:1.1rem;color:var(--ink-2);font-size:.97rem}
+.what li::before{content:"";position:absolute;left:0;top:.7em;width:6px;height:2px;background:var(--accent-ink)}
+.tag{display:inline-block;font:500 .74rem/1 var(--mono);padding:.35rem .55rem;border-radius:6px;background:var(--soft);color:var(--ink-2);margin-top:.3rem}
+
+/* proof (work samples) */
+.works{display:grid;grid-template-columns:repeat(6,1fr);gap:1rem}
+.work{grid-column:span 2;display:flex;flex-direction:column;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:border-color .2s,transform .3s var(--ease)}
+.work:nth-child(-n+2){grid-column:span 3}
+.work:hover{border-color:var(--accent-ink);transform:translateY(-3px)}
+.work figure{aspect-ratio:16/10;overflow:hidden;background:var(--soft)}
+.work img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.work:hover img{transform:scale(1.03)}
+.work div{padding:1rem 1.1rem 1.2rem}
+.work small{font:500 .75rem/1 var(--mono);color:var(--ink-3)}
+.work h3{font:760 1.08rem/1.25 var(--display);font-stretch:104%;margin:.4rem 0 .3rem}
+.work p{font-size:.9rem;color:var(--ink-2);line-height:1.5}
+.note{margin-top:1.2rem;font-size:.88rem;color:var(--ink-3)}
+
+/* tools + languages */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4.5rem)}
+.two h3{font:780 1.3rem/1.2 var(--display);font-stretch:108%;margin-bottom:1.2rem}
+.tools{display:grid;gap:1.1rem}
+.tools dt{font:500 .8rem/1 var(--mono);color:var(--ink-3);margin-bottom:.55rem}
+.tools dd{display:flex;flex-wrap:wrap;gap:.45rem}
+.chip{font-size:.88rem;font-weight:600;padding:.45rem .8rem;border-radius:999px;background:#fff;border:1px solid var(--line)}
+.langs{list-style:none;display:grid;gap:.85rem}
+.langs li{display:grid;grid-template-columns:8.5rem 1fr auto;align-items:center;gap:1rem;font-weight:600}
+.langs .meter{display:flex;gap:4px}
+.langs .meter i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.langs .meter i.on{background:var(--accent-ink)}
+.langs small{font:500 .78rem/1 var(--mono);color:var(--ink-3);min-width:6.5rem;text-align:right}
+
+/* education */
+.edu{background:var(--dark);color:var(--on-dark)}
+.edu .head p{color:var(--on-dark-2)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.card{background:var(--dark-2);border:1px solid rgb(255 255 255 / .08);border-radius:14px;padding:1.5rem}
+.card small{font:500 .78rem/1 var(--mono);color:var(--accent)}
+.card h3{font:760 1.2rem/1.25 var(--display);font-stretch:106%;margin:.7rem 0 .5rem}
+.card p{color:var(--on-dark-2);font-size:.93rem}
+.train{margin-top:3rem}
+.train h3{font:780 1.3rem/1.2 var(--display);font-stretch:108%;margin-bottom:.4rem}
+.train>p{color:var(--on-dark-2);margin-bottom:1.3rem;font-size:.95rem}
+.tlist{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 2.5rem}
+.tlist li{display:grid;grid-template-columns:1fr auto;gap:1rem;padding:.8rem 0;border-top:1px solid rgb(255 255 255 / .08);font-size:.93rem}
+.tlist li span{color:var(--on-dark-2);font-size:.82rem;display:block}
+.tlist li b{font:500 .8rem/1.6 var(--mono);color:var(--on-dark-3);white-space:nowrap}
+details.more summary{cursor:pointer;list-style:none;display:inline-flex;margin-top:1.1rem;font-weight:700;color:var(--accent);min-height:44px;align-items:center}
+details.more summary::-webkit-details-marker{display:none}
+details.more[open] summary .o{display:none}
+details.more:not([open]) summary .c{display:none}
+.lead-list{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem 2rem;margin-top:3rem;padding-top:2rem;border-top:1px solid rgb(255 255 255 / .08)}
+.lead-list li{font-size:.92rem;color:var(--on-dark-2)}
+.lead-list b{display:block;color:var(--on-dark);font-weight:700;margin-bottom:.2rem}
+
+/* contact */
+.contact{padding:clamp(4.5rem,10vw,8rem) 0}
+.contact h2{font:850 clamp(2.4rem,6.5vw,5.2rem)/.95 var(--display);font-stretch:116%;letter-spacing:-.035em;max-width:14ch;margin-bottom:1.5rem;text-wrap:balance}
+.contact p{color:var(--ink-2);max-width:54ch;margin-bottom:2rem}
+.contact .cta .btn-ghost{color:var(--ink)}
+.links{display:flex;flex-wrap:wrap;gap:.5rem 1.6rem;margin-top:2.4rem;font-weight:600;font-size:.95rem}
+.links a{text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px}
+.links a:hover{border-color:var(--accent-ink)}
+footer{border-top:1px solid var(--line);padding:1.5rem 0;font-size:.82rem;color:var(--ink-3)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem}
+
+/* ---------- responsive ---------- */
+@media (max-width:980px){
+  .hero-grid{grid-template-columns:1fr;align-items:start;min-height:0}
+  .portrait{order:-1;min-height:0;height:min(62vh,560px);margin:0 calc(-1 * var(--pad))}
+  .hero-copy{padding-top:0;margin-top:-3.5rem}
+  .scan-note{display:none}
+  .stats ul{grid-template-columns:repeat(3,1fr)}
+  .stats li:nth-child(4){border-left:0;padding-left:0}
+  .stats li{border-top:1px solid rgb(255 255 255 / .08)}
+  .stats li:nth-child(-n+3){border-top:0}
+  .head{grid-template-columns:1fr}
+  .svc{grid-template-columns:1fr 1fr}
+  .svc article,.svc article+article{padding:1.6rem 1.2rem 1.8rem 0;border-left:0}
+  .svc article:nth-child(even){padding-left:1.2rem;border-left:1px solid var(--line)}
+  .works{grid-template-columns:1fr 1fr}
+  .work,.work:nth-child(-n+2){grid-column:span 1}
+  .two,.cards{grid-template-columns:1fr}
+  .tlist,.lead-list{grid-template-columns:1fr}
+  .bar nav{display:none}
+  .bar .btn{margin-left:auto}
+}
+@media (max-width:620px){
+  .stats ul{grid-template-columns:1fr 1fr}
+  .stats li,.stats li:nth-child(4){border-left:0;padding-left:0}
+  .stats li:nth-child(even){padding-left:1rem;border-left:1px solid rgb(255 255 255 / .08)}
+  .stats li:nth-child(3){border-top:1px solid rgb(255 255 255 / .08)}
+  .stats li:last-child{grid-column:span 2;padding-left:0;border-left:0}
+  .svc{grid-template-columns:1fr}
+  .svc article:nth-child(even){padding-left:0;border-left:0}
+  .works{grid-template-columns:1fr}
+  .tl>li{grid-template-columns:1fr;gap:.6rem}
+  .langs li{grid-template-columns:6.5rem 1fr;}
+  .langs small{grid-column:2;text-align:left}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .js .hero h1 span b,.js .hero .role,.js .hero .lede,.js .hero .cta,.js .hero .facts,.js .stamp{transform:none;opacity:1}
+}
+
+/* ---------- print / PDF: a plain, ATS-readable résumé ---------- */
+@page{size:A4;margin:13mm 14mm}
+@media print{
+  :root{--ink-2:#222;--ink-3:#444}
+  body{background:#fff;color:#000;font-size:9.6pt;line-height:1.42}
+  .bar,.portrait,.cta,.stamp,.scan-note,.works figure,.note,.langs .meter,.contact .cta,details.more summary,.screen-only,footer{display:none!important}
+  .print-only{display:block}
+  .wrap{max-width:none;padding:0}
+  .hero,.stats,.edu,.xp{background:none!important;color:#000!important;border:0!important}
+  .hero-grid{display:block;min-height:0;padding:0}
+  .hero-copy{padding:0;margin:0}
+  .hero h1{font-size:23pt;line-height:1;margin-bottom:3pt;font-stretch:110%;letter-spacing:-.02em}
+  .hero h1 span{display:inline;overflow:visible}.hero h1 span b{display:inline}
+  .role{color:#000;font-size:11.5pt;margin-bottom:4pt;max-width:none}
+  .lede{color:#222;font-size:9.6pt;max-width:none;margin-bottom:4pt}
+  .facts{margin-top:2pt;color:#000;font-size:9pt;gap:2pt 12pt}.facts svg{display:none}
+  .stats ul{grid-template-columns:repeat(5,1fr);border:1px solid #bbb;border-radius:4pt;margin:6pt 0 2pt}
+  .stats li,.stats li:first-child{padding:5pt 7pt;border:0;border-left:1px solid #ddd}
+  .stats li:first-child{border-left:0}
+  .stats strong{font-size:13pt;margin-bottom:1pt}.stats strong em{color:#000}
+  .stats li>span{color:#333;font-size:8pt;max-width:none}
+  section.block,.contact{padding:7pt 0 0}
+  .head{display:block;margin:0 0 5pt;border-bottom:1.2pt solid #000;padding-bottom:2pt}
+  .head h2{font-size:12.5pt;letter-spacing:0;font-stretch:105%}
+  .head p{display:none}
+  .svc{grid-template-columns:repeat(3,1fr);border:0;gap:3pt 12pt}
+  .svc article,.svc article+article{padding:0!important;border:0!important}
+  .svc h3{font-size:10pt;margin-bottom:1pt}.svc p{font-size:8.8pt;margin-bottom:1pt}
+  .proof{color:#333;font-size:7.8pt}.proof a{text-decoration:none}
+  .also{margin-top:3pt;color:#222;font-size:8.8pt}
+  .tl{padding-left:0}.tl::before,.tl::after,.tl>li::before{display:none}
+  .tl>li{grid-template-columns:1fr;gap:0;padding:0 0 5pt;break-inside:auto}
+  .what h3,.what .org{break-after:avoid}
+  .tl>li{position:relative}.when{position:absolute;right:0;top:0;color:#333;font-size:8.4pt}
+  .what h3{font-size:10.5pt;margin:0;padding-right:90pt}.what .org{color:#000;margin-bottom:2pt;font-size:9.2pt}
+  .what ul{gap:1pt}.what li{font-size:9pt;color:#111}.what li::before{background:#000;top:.65em}
+  .tag{display:none}
+  .works{display:block}.work{display:block;border:0;border-radius:0;padding:0 0 2pt;transform:none!important}
+  .work div{padding:0}.work small{display:none}.work h3{display:inline;font-size:9.4pt}
+  .work p{display:inline;font-size:8.8pt}.work p::before{content:" — "}
+  .work .url{display:inline!important;font:400 8pt var(--mono);color:#333}
+  .two{grid-template-columns:1.25fr 1fr;gap:16pt}.two h3{font-size:10.5pt;margin-bottom:3pt}
+  .tools{gap:2pt}.tools div{display:flex;gap:6pt}.tools dt{color:#333;font-size:8pt;margin:0;min-width:64pt;line-height:1.6}
+  .tools dd{gap:0}.chip{border:0;padding:0;background:none;font-weight:400;font-size:9pt}
+  .chip:not(:last-child)::after{content:","}.chip{margin-right:3pt}
+  .langs{gap:1pt}.langs li{grid-template-columns:auto auto;justify-content:start;gap:6pt;font-size:9pt}
+  .langs small{color:#333;font-size:8pt;text-align:left;min-width:0}
+  .edu .head p,.card p,.train>p,.lead-list li{color:#222!important}
+  .cards{grid-template-columns:1fr;gap:3pt}.card{background:none;border:0;padding:0;break-inside:avoid}
+  .card small{color:#333;font-size:8pt}.card h3{font-size:10pt;margin:0}.card p{font-size:8.8pt}
+  .train{margin-top:7pt}.train h3{font-size:10.5pt;margin-bottom:2pt}.train>p{font-size:8.8pt;margin-bottom:3pt}
+  details.more>ul{display:grid!important}
+  .tlist{gap:0 14pt}.tlist li{padding:1.5pt 0;border-top:0;font-size:8.6pt;break-inside:avoid}
+  .tlist li span{color:#333;font-size:7.8pt;display:inline}.tlist li span::before{content:" · "}
+  .tlist li b{color:#333;font-size:7.8pt}
+  .lead-list{grid-template-columns:1fr 1fr;margin-top:6pt;padding-top:0;border:0;gap:2pt 14pt}
+  .lead-list li{font-size:8.6pt}.lead-list b{color:#000!important;display:inline;margin:0}.lead-list b::after{content:" — "}
+  .contact h2{font-size:12.5pt;max-width:none;margin:0 0 4pt;border-bottom:1.2pt solid #000;padding-bottom:2pt;letter-spacing:0;font-stretch:105%}
+  .contact p{margin-bottom:2pt;font-size:9pt}
+  .links{margin-top:2pt;gap:1pt 12pt;font-weight:400;font-size:8.8pt}
+  .links a{border:0}.links a .url{display:inline!important}
+  .print-contact{font-size:9pt;margin:2pt 0 4pt}
+  a{text-decoration:none!important;color:#000}
+  .xp-sec,.proof-sec{break-before:auto}
+  body,.lede,.svc p,.what li,.card p,.work p,.tlist li,.contact p,.links,.lead-list li,.also{font-weight:500}
+  .cards{grid-template-columns:repeat(3,1fr)!important;gap:10pt}
+  .tlist{grid-template-columns:1fr 1fr!important;gap:0 14pt}
+  .tlist li{font-size:8pt;grid-template-columns:1fr auto;gap:4pt}.tlist li span{display:block;font-size:7.4pt}.tlist li span::before{content:none}
+  .tlist li b{font-size:7.2pt}
+  .contact h2.web{display:none}.contact h2.print-only{display:block}
+  .links{display:grid;grid-template-columns:1fr 1fr}
+  .stats{margin-top:2pt}
+  .two{margin-top:6pt}
+  .work .url,.links a .url{display:none!important}
+  .work{display:inline}.work::after{content:"";display:block;height:2pt}
+  .links{display:flex;gap:0 14pt}
+  .lead-list{grid-template-columns:repeat(3,1fr);gap:2pt 10pt}.lead-list li{font-size:8pt}
+  .contact p{margin-bottom:1pt}
+}
+.url{display:none}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<header class="bar" id="bar">
+  <a class="mark" href="./" aria-label="Back to portfolio">NGS <small style="font:500 .75rem var(--mono);opacity:.6">résumé</small></a>
+  <nav aria-label="Résumé sections">
+    <a href="#services">Services</a><a href="#experience">Experience</a><a href="#proof">Work samples</a><a href="#education">Education</a><a href="#contact">Contact</a>
+  </nav>
+  <a class="btn btn-accent" href="NinoGabriel-StaAna-VA-Resume.pdf" download>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>Download PDF</a>
+</header>
+
+<main>
+<section class="hero" aria-label="Introduction">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="stamp"><i></i>Available for remote work · GMT+8</p>
+      <h1><span><b>Niño Gabriel</b></span> <span><b>Sta. Ana, LPT</b></span></h1>
+      <p class="role">Virtual assistant for admin, records, research and content</p>
+      <p class="lede">I’m a licensed teacher and a records intern at DepEd’s Schools Division of Isabela City. Every day I log, route and file official documents so nothing gets lost. I bring that same order to remote clients: tidy inboxes and files, clear reports, and content that goes out on schedule.</p>
+      <p class="print-only print-contact">Isabela City, Basilan, Philippines (GMT+8) · ningabrielstaana@gmail.com · +63 939 891 8308 · Portfolio: gabtheineffable.github.io</p>
+      <div class="cta">
+        <a class="btn btn-accent" href="mailto:ningabrielstaana@gmail.com?subject=VA%20inquiry">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email me</a>
+        <a class="btn btn-ghost" href="./">See my portfolio</a>
+        <a class="btn btn-ghost" href="NinoGabriel-StaAna-VA-Resume.pdf" download>Download PDF</a>
+      </div>
+      <p class="facts screen-only">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Isabela City, Basilan, PH</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Works on Philippine time, flexible for US/AU/UK overlap</span>
+      </p>
+    </div>
+    <div class="portrait" id="portrait" aria-hidden="true">
+      <img class="still" src="assets/me.webp" alt="" id="still">
+    </div>
+  </div>
+</section>
+
+<section class="stats" aria-label="At a glance">
+  <div class="wrap">
+    <ul>
+      <li><strong><span data-count="88.20" data-dec="2">88.20</span><em>%</em></strong><span>Licensure exam for teachers, Sept 2025</span></li>
+      <li><strong>Cum Laude</strong><span>Ateneo de Zamboanga University, 2025</span></li>
+      <li><strong><span data-count="355">355</span><em>h</em></strong><span>of training in admin, IT and AI, 2025–2026</span></li>
+      <li><strong><span data-count="5">5</span></strong><span>VA work samples you can open online</span></li>
+      <li><strong><span data-count="6">6</span></strong><span>languages, including English and Filipino</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="block" id="services">
+  <div class="wrap">
+    <div class="head">
+      <h2>What I can take off your plate</h2>
+      <p>Each service is backed by something you can check: a job I’ve done or a sample on my portfolio.</p>
+    </div>
+    <div class="svc">
+      <article><h3>Admin & records</h3><p>Receiving, logging and routing documents, keeping physical and digital files organized, and tracking items until they’re approved.</p><p class="proof">Proof: DepEd records internship</p></article>
+      <article><h3>Inbox, calendar & scheduling</h3><p>Coordinating meetings, requests and follow-ups so your day runs on time, the way I did for faculty at Ateneo de Zamboanga.</p><p class="proof">Proof: ADZU admin internship</p></article>
+      <article><h3>Research & reports</h3><p>Gathering information from several sources and turning it into a clear, well-organized report you can act on.</p><p class="proof">Proof: Best in Research Award</p></article>
+      <article><h3>Social media & content calendars</h3><p>Planning a posting schedule, writing captions and designing posts in Canva that match your brand.</p><p class="proof">Proof: <a href="works/insure-content-calendar.html">Work 02</a>, <a href="works/coffee-content-calendar.html">Work 04</a></p></article>
+      <article><h3>Content writing</h3><p>Website copy, SEO blog posts, email sequences and Instagram captions written in your brand’s voice.</p><p class="proof">Proof: <a href="works/maison-elan.html">Work 05</a></p></article>
+      <article><h3>Real estate VA support</h3><p>Listing pages, property tours, lead follow-up and social posts for agents and brokers.</p><p class="proof">Proof: <a href="works/insure-estate.html">Work 01</a>, <a href="works/verde-residence.html">Work 03</a></p></article>
+    </div>
+    <p class="also">I also use AI tools like ChatGPT and Claude to draft, research and speed up repeat tasks, and I check everything before it reaches you. Also open to general VA, medical admin and digital marketing roles.</p>
+  </div>
+</section>
+
+<section class="block xp xp-sec" id="experience">
+  <div class="wrap">
+    <div class="head">
+      <h2>Experience</h2>
+      <p>Government admin work, client-facing sales and classroom work: three settings where details and deadlines matter.</p>
+    </div>
+    <ol class="tl" id="tl">
+      <li>
+        <p class="when">May – Dec 2026</p>
+        <div class="what">
+          <h3>Government Intern, Admin & Records Unit</h3>
+          <p class="org">DepEd Schools Division of Isabela City · DOLE Government Internship Program</p>
+          <ul>
+            <li>Received, recorded and logged official documents from schools, including travel authorities, budget proposals, leave applications (Form 6), IPCRF and OPCRF.</li>
+            <li>Routed each document to the right office and official for review, action and approval, following standard procedures.</li>
+            <li>Encoded and processed documents in the e-Route System, which lets schools in remote areas submit paperwork online.</li>
+            <li>Kept an organized physical and digital filing system for every document received and released, ready for quick retrieval and audits.</li>
+          </ul>
+          <span class="tag">Records · e-Route · Filing · Coordination</span>
+        </div>
+      </li>
+      <li>
+        <p class="when">2025 – present</p>
+        <div class="what">
+          <h3>Financial Advisor</h3>
+          <p class="org">Pru Life UK · Remote and Zamboanga City</p>
+          <ul>
+            <li>Run client needs assessments and present insurance and investment-linked plans in face-to-face and online meetings.</li>
+            <li>Manage an active client pipeline with consistent follow-ups, policy paperwork and referral building.</li>
+          </ul>
+          <span class="tag">Client care · Pipeline · Documentation</span>
+        </div>
+      </li>
+      <li>
+        <p class="when">2024 – present</p>
+        <div class="what">
+          <h3>Freelance Sales Consultant & Digital Marketer</h3>
+          <p class="org">Self-employed · Remote</p>
+          <ul>
+            <li>Manage social media content and online sales for luxury products on Facebook and Instagram, using Canva for visuals, and turn inquiries into sales.</li>
+            <li>Lead a small remote team, assigning outreach tasks and keeping work on the agreed timeline.</li>
+            <li>Build lasting relationships with repeat customers through clear communication and follow-through.</li>
+          </ul>
+          <span class="tag">Social media · Canva · Remote team</span>
+        </div>
+      </li>
+      <li>
+        <p class="when">S.Y. 2024 – 2025</p>
+        <div class="what">
+          <h3>Administrative & Instructional Intern</h3>
+          <p class="org">Ateneo de Zamboanga University · Zamboanga City</p>
+          <ul>
+            <li>Handled confidential student and faculty records, managed schedules, coordinated meetings and supported daily department operations.</li>
+            <li>Researched and wrote departmental reports, and designed presentations, flyers and information packets in MS Office and Canva.</li>
+            <li>Taught MAPEH classes of 30–60 high school and senior high school students.</li>
+          </ul>
+          <span class="tag">Scheduling · Reports · Canva · Teaching</span>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="block proof-sec" id="proof">
+  <div class="wrap">
+    <div class="head">
+      <h2>Work samples</h2>
+      <p>Speculative projects I built to show how I’d work for a real client. Click any one to open it.</p>
+    </div>
+    <div class="works">
+      <a class="work" href="works/insure-estate.html"><figure><img src="works/insure-thumb.webp" alt="Insure Estate website homepage" loading="lazy"></figure><div><small>Work 01 · Real estate</small><h3>Insure Estate website</h3><p>A full brand website for a real estate business. <span class="url">gabtheineffable.github.io/works/insure-estate.html</span></p></div></a>
+      <a class="work" href="works/maison-elan.html"><figure><img src="https://images.unsplash.com/photo-1733660227163-01bc46e0d7d7?w=960&amp;h=600&amp;q=80&amp;auto=format&amp;fit=crop" alt="Maison Élan case study cover" loading="lazy"></figure><div><small>Work 05 · Content writing</small><h3>Maison Élan campaign</h3><p>A 20-page case study: brand voice, website copy, an SEO article, emails and Instagram content. <span class="url">gabtheineffable.github.io/works/maison-elan.html</span></p></div></a>
+      <a class="work" href="works/insure-content-calendar.html"><figure><img src="works/calendar-thumb.webp" alt="Insure Estate content calendar" loading="lazy"></figure><div><small>Work 02 · Social media</small><h3>December content calendar</h3><p>A month of planned real estate posts with captions. <span class="url">gabtheineffable.github.io/works/insure-content-calendar.html</span></p></div></a>
+      <a class="work" href="works/verde-residence.html"><figure><img src="works/verde-thumb.webp" alt="Verde Residence 3D tour" loading="lazy"></figure><div><small>Work 03 · Real estate</small><h3>Verde Residence 3D tour</h3><p>An interactive 3D listing tour of a home. <span class="url">gabtheineffable.github.io/works/verde-residence.html</span></p></div></a>
+      <a class="work" href="works/coffee-content-calendar.html"><figure><img src="https://images.unsplash.com/photo-1592663527359-cf6642f54cff?w=960&amp;h=600&amp;q=80&amp;auto=format&amp;fit=crop" alt="Coffee content calendar" loading="lazy"></figure><div><small>Work 04 · Social media</small><h3>Tasa & Tide coffee calendar</h3><p>A 7-day posting plan for a coffee shop. <span class="url">gabtheineffable.github.io/works/coffee-content-calendar.html</span></p></div></a>
+    </div>
+    <p class="note">Works 04 and 05 are for fictional brands, made as practice projects.</p>
+    <p class="print-only" style="font-size:8.4pt;margin-top:2pt">Open all samples at gabtheineffable.github.io (each title above is a clickable link).</p>
+  </div>
+</section>
+
+<section class="block" style="padding-top:0">
+  <div class="wrap two">
+    <div>
+      <h3>Tools I use</h3>
+      <dl class="tools">
+        <div><dt>Office</dt><dd><span class="chip">Word</span><span class="chip">Excel</span><span class="chip">PowerPoint</span><span class="chip">Outlook</span><span class="chip">Google Workspace</span></dd></div>
+        <div><dt>Design & video</dt><dd><span class="chip">Canva</span><span class="chip">CapCut</span></dd></div>
+        <div><dt>AI</dt><dd><span class="chip">ChatGPT</span><span class="chip">Claude</span></dd></div>
+        <div><dt>Social</dt><dd><span class="chip">Facebook</span><span class="chip">Instagram</span></dd></div>
+        <div><dt>Systems</dt><dd><span class="chip">e-Route System (DepEd)</span><span class="chip">Scheduling tools</span></dd></div>
+      </dl>
+    </div>
+    <div>
+      <h3>Languages</h3>
+      <ul class="langs">
+        <li>Filipino<span class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><small>Fluent</small></li>
+        <li>English<span class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><small>Proficient</small></li>
+        <li>Chavacano<span class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><small>Working</small></li>
+        <li>Bisaya<span class="meter"><i class="on"></i><i class="on"></i><i></i><i></i></span><small>Basic</small></li>
+        <li>Tagalog<span class="meter"><i class="on"></i><i class="on"></i><i></i><i></i></span><small>Basic</small></li>
+        <li>Tausug<span class="meter"><i class="on"></i><i class="on"></i><i></i><i></i></span><small>Basic</small></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="block edu" id="education">
+  <div class="wrap">
+    <div class="head">
+      <h2>Education & licenses</h2>
+      <p>A teacher’s training means I explain things clearly, plan ahead and stay calm with a room full of deadlines.</p>
+    </div>
+    <div class="cards">
+      <div class="card"><small>May 2025</small><h3>BSEd, Physical Education</h3><p>Ateneo de Zamboanga University. Cum Laude, Dean’s Lister 2021–2025, Best in Research Award. Thesis on kinesthetic learning through the traditional games of the Sama Badjao.</p></div>
+      <div class="card"><small>September 2025</small><h3>Licensed Professional Teacher</h3><p>Professional Regulation Commission. Passed the Licensure Examination for Teachers with a rating of 88.20%.</p></div>
+      <div class="card"><small>Civil Service</small><h3>Second Level Eligibility</h3><p>Honor Graduate Eligibility under Presidential Decree No. 907.</p></div>
+    </div>
+
+    <div class="train">
+      <h3>Recent training</h3>
+      <p>15 courses and 355 hours, mostly on office administration, IT and AI.</p>
+      <ul class="tlist">
+        <li><div>Digital Teacher Masterclass: AI in Education<span>DICT Region IX & BASULTA · 6 CPD units</span></div><b>Sept 2026 · 20h</b></li>
+        <li><div>Beyond Scrolling: Turn Social Media into a Skill<span>DICT Region IX & BASULTA</span></div><b>Oct 2026 · 4h</b></li>
+        <li><div>Cybersecurity Competency Framework<span>DICT Region IX & BASULTA</span></div><b>Oct 2026 · 20h</b></li>
+        <li><div>Administrative Officer Upskilling and Management<span>Stellar Training Consultancy Services</span></div><b>Aug 2026 · 6h</b></li>
+        <li><div>Public Administration and Office System Management<span>CPDCFT Training Center</span></div><b>Jul 2026 · 80h</b></li>
+        <li><div>Leadership Training: Effective Administration and Office Management<span>CPDCFT Training Center</span></div><b>Jun 2026 · 80h</b></li>
+      </ul>
+      <details class="more" id="more">
+        <summary><span class="o">Show all 15 trainings</span><span class="c">Show fewer</span></summary>
+        <ul class="tlist">
+          <li><div>Career Development and Office System Administration in Schools<span>CPDCFT Training Center</span></div><b>Jun 2026 · 80h</b></li>
+          <li><div>Basic Computer Literacy and IT Skills<span>Stellar Training Consultancy Services</span></div><b>Aug 2026 · 24h</b></li>
+          <li><div>Global Standards for Cybersecurity Governance and Management<span>DICT Region IX & BASULTA</span></div><b>Oct 2026 · 16h</b></li>
+          <li><div>Foundations of Computer Emergency Response Team (CERT)<span>DICT Region IX & BASULTA</span></div><b>Oct 2026 · 8h</b></li>
+          <li><div>Bookkeeping for Non-Accountants<span>Stellar Training Consultancy Services</span></div><b>Aug 2026 · 6h</b></li>
+          <li><div>Project Success: Effective Monitoring & Evaluation<span>Knowledge Horizons Training</span></div><b>Jul 2026 · 3h</b></li>
+          <li><div>Adaptive Leadership: Dynamic Work Environments<span>Knowledge Horizons Training</span></div><b>Jul 2026 · 3h</b></li>
+          <li><div>Office and Administrative Management<span>Stellar Training Consultancy Services</span></div><b>Aug 2026 · 2h</b></li>
+          <li><div>Bridging Generations: Leadership Across Ages<span>Knowledge Horizons Training</span></div><b>Aug 2025 · 3h</b></li>
+        </ul>
+      </details>
+    </div>
+
+    <ul class="lead-list">
+      <li><b>Event host</b>Batch Teachers Summit 2025, Zamboanga City</li>
+      <li><b>EAGLE associate</b>Leadership training in planning and community work, ADZU 2022–2023</li>
+      <li><b>Logistics Council</b>Ran setup and logistics for department seminars, ADZU 2022–2023</li>
+    </ul>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2 class="web">Let’s get your busywork handled</h2><h2 class="print-only">Contact</h2>
+    <p>Tell me what’s taking up your week. I’ll reply within 24 hours with how I’d handle it. I’m free for a short video call, even before you decide.</p>
+    <div class="cta">
+      <a class="btn btn-accent" href="mailto:ningabrielstaana@gmail.com?subject=VA%20inquiry"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>ningabrielstaana@gmail.com</a>
+      <a class="btn btn-ghost" href="tel:+639398918308">+63 939 891 8308</a>
+    </div>
+    <p class="links">
+      <a href="https://www.linkedin.com/in/ni%C3%B1o-gabriel-sta-ana-14764144a">LinkedIn <span class="url">linkedin.com/in/niño-gabriel-sta-ana-14764144a</span></a>
+      <a href="https://www.onlinejobs.ph/jobseekers/info/4795820">OnlineJobs.ph <span class="url">onlinejobs.ph/jobseekers/info/4795820</span></a>
+      <a href="https://ph.jobstreet.com/profiles/niogabriel-staana-h8pxqgtsnp">Jobstreet <span class="url">ph.jobstreet.com/profiles/niogabriel-staana-h8pxqgtsnp</span></a>
+      <a href="./">Portfolio <span class="url">gabtheineffable.github.io</span></a>
+    </p>
+    <p class="print-only" style="margin-top:6pt;font-size:8.6pt">Character references available on request.</p>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>© 2026 Niño Gabriel R. Sta. Ana, LPT</span><span>References available on request</span></div></footer>
+
+<script>
+/* top bar turns solid after the hero */
+const bar=document.getElementById('bar'), hero=document.querySelector('.hero');
+const solid=()=>bar.classList.toggle('solid',scrollY>hero.offsetHeight-64);
+addEventListener('scroll',solid,{passive:true}); solid();
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* counters */
+const fmt=(v,d)=>v.toFixed(d);
+const counted=new WeakSet();
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting||counted.has(e.target)) return; counted.add(e.target);
+  const el=e.target, to=parseFloat(el.dataset.count), d=+(el.dataset.dec||0);
+  if(reduce){el.textContent=fmt(to,d);return}
+  const t0=performance.now(), dur=1300;
+  el.dataset.anim=1; (function step(t){ if(!el.dataset.anim) return; const k=Math.min(1,(t-t0)/dur), e2=1-Math.pow(1-k,4); el.textContent=fmt(to*e2,d); if(k<1) requestAnimationFrame(step); else delete el.dataset.anim})(t0);
+}),{threshold:.6});
+document.querySelectorAll('[data-count]').forEach(el=>{ if(!reduce) el.textContent=fmt(0,+(el.dataset.dec||0)); io.observe(el)});
+
+/* timeline line draws with scroll */
+const tl=document.getElementById('tl');
+function tlProgress(){
+  const r=tl.getBoundingClientRect(), vh=innerHeight;
+  const p=Math.min(1,Math.max(0,(vh*.7-r.top)/r.height));
+  tl.style.setProperty('--p',reduce?1:p.toFixed(3));
+}
+addEventListener('scroll',tlProgress,{passive:true}); addEventListener('resize',tlProgress); tlProgress();
+
+/* print / PDF: show every training */
+const finalize=()=>{document.getElementById('more').open=true;
+  document.querySelectorAll('[data-count]').forEach(el=>{counted.add(el);delete el.dataset.anim;el.textContent=fmt(parseFloat(el.dataset.count),+(el.dataset.dec||0))});};
+addEventListener('beforeprint',finalize); matchMedia('print').addEventListener?.('change',e=>e.matches&&finalize());
+window.__finalize=finalize;
+
+/* start the intro once fonts are ready */
+(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>requestAnimationFrame(()=>document.documentElement.classList.add('ready')));
+setTimeout(()=>document.documentElement.classList.add('ready'),1800);
+</script>
+
+<script type="module">
+/* 3D depth portrait: the same photo, depth map and normal map as the portfolio hero,
+   rebuilt as a displaced mesh that tilts toward the cursor and is "scanned" in on load. */
+const box=document.getElementById('portrait'), still=document.getElementById('still');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const small=innerWidth<700;
+let THREE;
+try{ THREE=await import('three'); }catch(e){ THREE=null; }
+function webgl(){ try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){return false} }
+
+if(THREE && webgl() && !reduce){
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,small?1.4:1.8));
+  renderer.setClearColor(0x000000,0);
+  const cv=renderer.domElement; cv.style.opacity=0; cv.style.transition='opacity .8s';
+  box.prepend(cv);
+  const scene=new THREE.Scene();
+  const camera=new THREE.PerspectiveCamera(26,1,.1,20); camera.position.set(0,0,4.2);
+  const load=u=>new Promise((res,rej)=>new THREE.TextureLoader().load(u,t=>res(t),undefined,rej));
+  const [cTex,dTex,nTex]=await Promise.all([load('assets/me.webp'),load('assets/depth.png'),load('assets/normal.webp')]);
+  cTex.colorSpace=THREE.SRGBColorSpace;
+  const U0=.09,U1=.89,V1=.79; const ASPECT=((U1-U0)*948)/(V1*1288);
+
+  const mat=new THREE.ShaderMaterial({
+    transparent:true, depthWrite:false, extensions:{derivatives:true},
+    uniforms:{uColor:{value:cTex},uDepth:{value:dTex},uNormal:{value:nTex},uPointer:{value:new THREE.Vector2()},
+      uIntro:{value:0},uTime:{value:0},uAccent:{value:new THREE.Color(0x02d2e3)}},
+    vertexShader:/* glsl */`
+      uniform sampler2D uDepth; uniform float uIntro;
+      varying vec2 vUv; varying vec2 vP; varying float vD;
+      void main(){
+        vP=uv; vUv=vec2(mix(${U0.toFixed(3)},${U1.toFixed(3)},uv.x),uv.y*${V1.toFixed(3)}); float d=texture2D(uDepth,vUv).r; vD=d;
+        vec3 p=position; p.z+=d*.34*smoothstep(0.,.6,uIntro);
+        gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);
+      }`,
+    fragmentShader:/* glsl */`
+      precision highp float;
+      uniform sampler2D uColor,uNormal; uniform vec2 uPointer; uniform float uIntro,uTime; uniform vec3 uAccent;
+      varying vec2 vUv; varying vec2 vP; varying float vD;
+      float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+      float vnoise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+        return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
+      void main(){
+        vec4 c=texture2D(uColor,vUv); if(c.a<.02) discard;
+        vec3 n=normalize(texture2D(uNormal,vUv).rgb*2.-1.);
+        vec3 L=normalize(vec3(uPointer.x*1.2+.25,uPointer.y*1.1+.3,.75));
+        float diff=dot(n,L);
+        vec3 photo=c.rgb*(1.+.38*(diff-.6))+uAccent*pow(max(diff,0.),8.)*.08;
+        // depth contours: the blueprint layer
+        float f=vD*34.+vUv.y*4.;
+        float line=1.-clamp(abs(fract(f)-.5)/max(fwidth(f),1e-4)-.4,0.,1.);
+        vec3 ink=vec3(.055,.06,.08);
+        vec3 blue=ink+uAccent*line*.85;
+        // scan front climbs from the feet to the head
+        float t=vUv.y+vnoise(vUv*vec2(6.,9.))*.08;
+        float front=uIntro*.98-.1;
+        float shown=smoothstep(front,front-.05,t);
+        float edge=exp(-pow((t-front)/.012,2.));
+        // after the intro a slow band keeps passing, and contours glow near the cursor
+        float wy=fract(uTime*.07)*1.2-.2;
+        float band=exp(-pow((vUv.y-wy)/.035,2.))*step(.999,uIntro);
+        vec2 pp=uPointer*.5+.5;
+        float lens=.6*smoothstep(.2,.0,distance(vP*vec2(${ASPECT.toFixed(3)},1.),pp*vec2(${ASPECT.toFixed(3)},1.)))*step(.999,uIntro);
+        vec3 rgb=mix(blue,photo,shown);
+        rgb+=uAccent*line*(band*.55+lens*.45);
+        rgb+=uAccent*edge*1.2;
+        float a=c.a*smoothstep(0.,.08,vUv.y);
+        gl_FragColor=vec4(rgb,a);
+      }`
+  });
+  const geo=new THREE.PlaneGeometry(ASPECT,1,small?90:150,small?122:204);
+  const mesh=new THREE.Mesh(geo,mat); const grp=new THREE.Group(); grp.add(mesh); scene.add(grp);
+
+  function layout(){
+    const w=box.clientWidth,h=box.clientHeight; renderer.setSize(w,h,false);
+    camera.aspect=w/h; camera.updateProjectionMatrix();
+    const visH=2*camera.position.z*Math.tan(THREE.MathUtils.degToRad(camera.fov/2));
+    const s=Math.min(visH*.97, (visH*camera.aspect)/ASPECT*.96);
+    grp.scale.setScalar(s); grp.position.y=-visH/2+s/2-visH*.01;
+  }
+  new ResizeObserver(layout).observe(box); layout();
+
+  const target=new THREE.Vector2(), cur=new THREE.Vector2();
+  addEventListener('pointermove',e=>{ const r=box.getBoundingClientRect();
+    target.set(((e.clientX-r.left)/r.width)*2-1, -(((e.clientY-r.top)/r.height)*2-1)).clampScalar(-1.3,1.3); },{passive:true});
+  // gentle idle drift for touch screens
+  let lastMove=0; addEventListener('pointermove',()=>lastMove=performance.now(),{passive:true});
+
+  let visible=true; new IntersectionObserver(([e])=>visible=e.isIntersecting).observe(box);
+  const clock=new THREE.Clock(); let intro=0, started=false;
+  still.style.transition='opacity .6s';
+  function frame(){
+    requestAnimationFrame(frame);
+    if(!visible||document.hidden) { clock.getDelta(); return; }
+    const dt=Math.min(clock.getDelta(),.05);
+    if(!started){started=true; cv.style.opacity=1; still.style.opacity=0;}
+    intro=Math.min(1,intro+dt/2.4);
+    const t=clock.elapsedTime;
+    if(performance.now()-lastMove>4000) target.set(Math.sin(t*.35)*.45,Math.sin(t*.27)*.2);
+    cur.lerp(target,1-Math.pow(.004,dt));
+    mat.uniforms.uPointer.value.copy(cur);
+    mat.uniforms.uIntro.value=1-Math.pow(1-intro,3);
+    mat.uniforms.uTime.value=t;
+    grp.rotation.y=cur.x*.32; grp.rotation.x=-cur.y*.14;
+    renderer.render(scene,camera);
+  }
+  frame();
+  window.__portraitReady=true;
+}
+</script>
+</body>
+</html>
