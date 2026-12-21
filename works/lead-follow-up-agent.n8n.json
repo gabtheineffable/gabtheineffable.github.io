@@ -1,0 +1,1023 @@
+{
+  "name": "Larkspur Lane · Lead follow-up agent",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Larkspur Lane lead follow-up agent\n\n1. Fill in **Settings** (agent name, email, phone, Gemini model).\n2. Connect Google Sheets and Gmail credentials, and paste your Sheet ID into the four Sheets nodes.\n3. Make a Gemini API key at aistudio.google.com and add it as a Header Auth credential named `x-goog-api-key`.\n4. Sheet tabs: **Leads** (columns in the setup guide) and **Listings** (Address, Area, Price, Beds, Baths, SqFt).\n5. Activate, then share the form link or swap the trigger for Facebook Lead Ads.\n\nReplies are saved as Gmail **drafts**. Nothing is sent to a buyer without a person approving it.",
+        "height": 420,
+        "width": 420,
+        "color": 4
+      },
+      "id": "a89c3d80-8d6c-490b-875e-6692956b3285",
+      "name": "Sticky note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -560,
+        -360
+      ]
+    },
+    {
+      "parameters": {
+        "formTitle": "Ask about a home",
+        "formDescription": "Tell us what you're looking for and we'll get back to you within minutes.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Email",
+              "fieldType": "email",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Phone"
+            },
+            {
+              "fieldLabel": "How did you find us?",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Website form"
+                  },
+                  {
+                    "option": "Facebook"
+                  },
+                  {
+                    "option": "Zillow"
+                  },
+                  {
+                    "option": "Instagram"
+                  },
+                  {
+                    "option": "Other"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Message",
+              "fieldType": "textarea",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "dddf798a-aa8c-44ce-8ef3-5d2e4f2e6064",
+      "name": "New buyer inquiry",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        -560,
+        120
+      ],
+      "webhookId": "2b6dc151-7e8f-47de-8347-f2177a821ac5"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "be3dd9f3-6c28-4baa-a077-d69d23a4927f",
+              "name": "agentName",
+              "value": "Dana Whitfield",
+              "type": "string"
+            },
+            {
+              "id": "766ca5b2-73bd-42b7-9092-696d74748974",
+              "name": "agentEmail",
+              "value": "agent@yourbrokerage.com",
+              "type": "string"
+            },
+            {
+              "id": "46ea6649-7199-4f5c-8d22-b179658be200",
+              "name": "agentPhone",
+              "value": "(512) 555-0148",
+              "type": "string"
+            },
+            {
+              "id": "221d95fc-3e36-4cbd-babf-d7eec4c31060",
+              "name": "brokerage",
+              "value": "Larkspur Lane Realty",
+              "type": "string"
+            },
+            {
+              "id": "0a03bf84-07b5-4de6-823a-90c7f41ad635",
+              "name": "geminiModel",
+              "value": "gemini-2.5-flash",
+              "type": "string"
+            },
+            {
+              "id": "210288fc-83c0-4042-b9d4-840e8e7549d6",
+              "name": "name",
+              "value": "={{ $json.Name }}",
+              "type": "string"
+            },
+            {
+              "id": "f44e00e7-037b-458e-abd3-b419875c7c1b",
+              "name": "email",
+              "value": "={{ $json.Email }}",
+              "type": "string"
+            },
+            {
+              "id": "5fc7cf3f-65d4-45d6-8f2a-9483e989218e",
+              "name": "phone",
+              "value": "={{ $json.Phone || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "303596a5-d2af-46df-b211-eb412e60fcdf",
+              "name": "source",
+              "value": "={{ $json['How did you find us?'] || 'Website form' }}",
+              "type": "string"
+            },
+            {
+              "id": "6d9fef5f-0711-4871-acb9-0302b5e3e1b2",
+              "name": "message",
+              "value": "={{ $json.Message }}",
+              "type": "string"
+            },
+            {
+              "id": "11a45b7e-b7f9-402d-a006-1b29df863a54",
+              "name": "receivedAt",
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "ff1b9a54-c9e5-40d5-a1b2-a599db075b40",
+      "name": "Settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -320,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "PASTE_YOUR_GOOGLE_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Listings",
+          "mode": "name"
+        },
+        "options": {}
+      },
+      "id": "91ae8897-9a36-421c-bc8e-13db2086e805",
+      "name": "Get current listings",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        -80,
+        120
+      ],
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Combine the lead, the settings and current listings into one prompt for Gemini.\nconst s = $('Settings').first().json;\nconst listings = $input.all().map(i => i.json).filter(r => r.Address)\n  .map(r => `- ${r.Address}, ${r.Area}: ${r.Beds} bed, ${r.Baths} bath, ${r.SqFt} sq ft, $${r.Price}`).join('\\n') || '(no listings provided)';\n\nconst prompt = `You are the lead assistant for ${s.brokerage}, a real estate brokerage.\nA buyer just sent this inquiry through ${s.source}:\n\nName: ${s.name}\nPhone: ${s.phone || 'not given'}\nMessage: <<<${s.message}>>>\n\n1. Pull out: top budget in dollars, area, bedrooms, timeline, financing (cash, pre-approved, talking to a lender, or unknown), and whether they asked for a showing.\n2. Score the lead with this rubric and add up the points:\n   +3 wants to move within 30 days; +2 moving in 1 to 3 months; +0 six months or more, or just browsing\n   +3 pre-approved or paying cash; +1 talking to a lender but not approved\n   +2 asks about a specific home or a showing\n   +1 gives a budget; +1 names an area; +1 left a phone number\n   7 or more = hot, 4 to 6 = warm, 3 or less = cold.\n3. Write a short, warm reply email from ${s.agentName}. Use the buyer's first name, mention what they asked for, suggest up to two homes from the list below that fit (never invent a home), and end with ONE clear next step:\n   hot = offer two showing times in the next two days; warm = offer a 10-minute call; cold = offer to email new matching listings.\n   No more than 120 words. Plain text. Sign off with: ${s.agentName}, ${s.brokerage} · ${s.agentPhone}\n\nCurrent listings:\n${listings}`;\n\nreturn [{ json: { prompt } }];"
+      },
+      "id": "6ec3a137-f68f-4edf-bea3-d9e51425111a",
+      "name": "Build the prompt",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        160,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://generativelanguage.googleapis.com/v1beta/models/{{ $('Settings').first().json.geminiModel }}:generateContent",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ contents: [{ role: 'user', parts: [{ text: $json.prompt }] }], generationConfig: { temperature: 0.4, responseMimeType: 'application/json', responseSchema: {\"type\": \"OBJECT\", \"properties\": {\"budgetMax\": {\"type\": \"NUMBER\"}, \"area\": {\"type\": \"STRING\"}, \"bedrooms\": {\"type\": \"NUMBER\"}, \"timeline\": {\"type\": \"STRING\"}, \"financing\": {\"type\": \"STRING\"}, \"wantsShowing\": {\"type\": \"BOOLEAN\"}, \"score\": {\"type\": \"INTEGER\"}, \"tier\": {\"type\": \"STRING\", \"enum\": [\"hot\", \"warm\", \"cold\"]}, \"reasons\": {\"type\": \"ARRAY\", \"items\": {\"type\": \"STRING\"}}, \"replySubject\": {\"type\": \"STRING\"}, \"replyBody\": {\"type\": \"STRING\"}}, \"required\": [\"score\", \"tier\", \"reasons\", \"replySubject\", \"replyBody\"]} } }) }}",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "861a7f11-dab6-4619-b6fa-6c0d4c4b58a3",
+      "name": "Score and draft with Gemini",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        400,
+        120
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "Gemini API key"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3
+    },
+    {
+      "parameters": {
+        "jsCode": "// Turn Gemini's JSON answer into clean fields and decide when to follow up.\nconst s = $('Settings').first().json;\nconst text = $json.candidates?.[0]?.content?.parts?.[0]?.text || '{}';\nlet ai;\ntry { ai = JSON.parse(text); } catch (e) { throw new Error('Gemini did not return valid JSON: ' + text.slice(0, 200)); }\nconst tier = ['hot', 'warm', 'cold'].includes(ai.tier) ? ai.tier : 'warm';\nconst followUpDays = { hot: 1, warm: 2, cold: 7 }[tier];\nconst due = new Date(Date.now() + followUpDays * 86400000);\nreturn [{ json: {\n  ...s, ...ai, tier,\n  firstName: (s.name || '').trim().split(/\\s+/)[0] || 'there',\n  reasonsText: (ai.reasons || []).join('; '),\n  followUpDays,\n  followUpDue: due.toISOString().slice(0, 10),\n} }];"
+      },
+      "id": "cbabac5c-4d9b-4368-a5b3-89fb167a82a6",
+      "name": "Read the AI answer",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        640,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "PASTE_YOUR_GOOGLE_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Leads",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Received": "={{ $json.receivedAt }}",
+            "Name": "={{ $json.name }}",
+            "Email": "={{ $json.email }}",
+            "Phone": "={{ $json.phone }}",
+            "Source": "={{ $json.source }}",
+            "Message": "={{ $json.message }}",
+            "Budget": "={{ $json.budgetMax || '' }}",
+            "Area": "={{ $json.area || '' }}",
+            "Bedrooms": "={{ $json.bedrooms || '' }}",
+            "Timeline": "={{ $json.timeline || '' }}",
+            "Financing": "={{ $json.financing || '' }}",
+            "Score": "={{ $json.score }}",
+            "Tier": "={{ $json.tier }}",
+            "Reasons": "={{ $json.reasonsText }}",
+            "Status": "Reply drafted",
+            "Replied": "No",
+            "Follow-up due": "={{ $json.followUpDue }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Received",
+              "displayName": "Received",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Source",
+              "displayName": "Source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Message",
+              "displayName": "Message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Budget",
+              "displayName": "Budget",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Area",
+              "displayName": "Area",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Bedrooms",
+              "displayName": "Bedrooms",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Timeline",
+              "displayName": "Timeline",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Financing",
+              "displayName": "Financing",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Score",
+              "displayName": "Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Tier",
+              "displayName": "Tier",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Reasons",
+              "displayName": "Reasons",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Replied",
+              "displayName": "Replied",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Follow-up due",
+              "displayName": "Follow-up due",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "20bc7459-69d2-4e20-9c96-a5a8dcd2bfc6",
+      "name": "Add lead to sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        880,
+        120
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "draft",
+        "subject": "={{ $('Read the AI answer').item.json.replySubject }}",
+        "emailType": "text",
+        "message": "={{ $('Read the AI answer').item.json.replyBody }}",
+        "options": {
+          "sendTo": "={{ $('Read the AI answer').item.json.email }}"
+        }
+      },
+      "id": "e1fb27a2-c2e5-4217-a6e9-4119ea528cb6",
+      "name": "Save reply as Gmail draft",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1120,
+        120
+      ],
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "6dc0481e-2aa0-470d-ad4d-52f13c81aac2",
+              "leftValue": "={{ $('Read the AI answer').item.json.tier }}",
+              "rightValue": "hot",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "5553cc51-a3cd-4957-a47e-ddbb28578d56",
+      "name": "Hot lead?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1360,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Read the AI answer').item.json.agentEmail }}",
+        "subject": "=Hot lead: {{ $('Read the AI answer').item.json.name }} ({{ $('Read the AI answer').item.json.score }} points)",
+        "emailType": "text",
+        "message": "={{ $('Read the AI answer').item.json.name }} just asked about a home through {{ $('Read the AI answer').item.json.source }}.\n\nPhone: {{ $('Read the AI answer').item.json.phone || 'not given' }}\nEmail: {{ $('Read the AI answer').item.json.email }}\nWhy it's hot: {{ $('Read the AI answer').item.json.reasonsText }}\n\nTheir message:\n{{ $('Read the AI answer').item.json.message }}\n\nA reply is waiting in your Gmail drafts. Call while they're still online.",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "f2843564-2430-4045-830e-e393789acdc7",
+      "name": "Alert the agent",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1600,
+        0
+      ],
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "amount": "={{ $('Read the AI answer').item.json.followUpDays }}",
+        "unit": "days"
+      },
+      "id": "78f3ba41-f695-4bc4-980d-0300ec73d0ea",
+      "name": "Wait before follow-up",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1840,
+        120
+      ],
+      "webhookId": "07b44ed1-bd85-401c-b42c-d82168e9cfb2"
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "value": "PASTE_YOUR_GOOGLE_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Leads",
+          "mode": "name"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Email",
+              "lookupValue": "={{ $('Read the AI answer').item.json.email }}"
+            }
+          ]
+        },
+        "options": {
+          "returnFirstMatch": true
+        }
+      },
+      "id": "6fde7dc5-fa87-41ad-b18d-f0974c281980",
+      "name": "Check if they replied",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        2080,
+        120
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "a7e36fad-4882-469d-809b-122ccc182c23",
+              "leftValue": "={{ $json.Replied }}",
+              "rightValue": "Yes",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "40f28dee-eb6b-452d-920a-a23f61f76bcf",
+      "name": "Still no reply?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2320,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "draft",
+        "subject": "=Still looking in {{ $('Read the AI answer').item.json.area || 'Austin' }}?",
+        "emailType": "text",
+        "message": "=Hi {{ $('Read the AI answer').item.json.firstName }},\n\nJust checking in on your home search. Are you still looking{{ $('Read the AI answer').item.json.area ? ' in ' + $('Read the AI answer').item.json.area : '' }}? A few new homes have come up, and I'm happy to send them over or set up a time to see them.\n\nBest,\n{{ $('Read the AI answer').item.json.agentName }}\n{{ $('Read the AI answer').item.json.brokerage }} · {{ $('Read the AI answer').item.json.agentPhone }}",
+        "options": {
+          "sendTo": "={{ $('Read the AI answer').item.json.email }}"
+        }
+      },
+      "id": "e7ce6ac0-f43e-4869-93f0-83de8a2fa7e7",
+      "name": "Draft a follow-up",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        2560,
+        40
+      ],
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "PASTE_YOUR_GOOGLE_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Leads",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Email": "={{ $('Read the AI answer').item.json.email }}",
+            "Status": "Follow-up drafted"
+          },
+          "matchingColumns": [
+            "Email"
+          ],
+          "schema": [
+            {
+              "id": "Received",
+              "displayName": "Received",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Source",
+              "displayName": "Source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Message",
+              "displayName": "Message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Budget",
+              "displayName": "Budget",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Area",
+              "displayName": "Area",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Bedrooms",
+              "displayName": "Bedrooms",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Timeline",
+              "displayName": "Timeline",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Financing",
+              "displayName": "Financing",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Score",
+              "displayName": "Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Tier",
+              "displayName": "Tier",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Reasons",
+              "displayName": "Reasons",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Replied",
+              "displayName": "Replied",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Follow-up due",
+              "displayName": "Follow-up due",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b550bfe1-13f9-4c42-825d-b49aff83cb2f",
+      "name": "Mark follow-up drafted",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        2800,
+        40
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "New buyer inquiry": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Settings": {
+      "main": [
+        [
+          {
+            "node": "Get current listings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get current listings": {
+      "main": [
+        [
+          {
+            "node": "Build the prompt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build the prompt": {
+      "main": [
+        [
+          {
+            "node": "Score and draft with Gemini",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Score and draft with Gemini": {
+      "main": [
+        [
+          {
+            "node": "Read the AI answer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read the AI answer": {
+      "main": [
+        [
+          {
+            "node": "Add lead to sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add lead to sheet": {
+      "main": [
+        [
+          {
+            "node": "Save reply as Gmail draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save reply as Gmail draft": {
+      "main": [
+        [
+          {
+            "node": "Hot lead?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Alert the agent": {
+      "main": [
+        [
+          {
+            "node": "Wait before follow-up",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait before follow-up": {
+      "main": [
+        [
+          {
+            "node": "Check if they replied",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check if they replied": {
+      "main": [
+        [
+          {
+            "node": "Still no reply?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Draft a follow-up": {
+      "main": [
+        [
+          {
+            "node": "Mark follow-up drafted",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Hot lead?": {
+      "main": [
+        [
+          {
+            "node": "Alert the agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait before follow-up",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Still no reply?": {
+      "main": [
+        [
+          {
+            "node": "Draft a follow-up",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

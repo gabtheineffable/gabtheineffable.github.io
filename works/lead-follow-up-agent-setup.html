@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setup guide · Lead follow-up agent</title>
+<meta name="description" content="How to set up the real estate lead follow-up agent in n8n with Google Sheets, Gmail and Gemini.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&family=Public+Sans:wght@400..700&display=swap">
+<style>
+:root{--pine-900:#0f2a23;--pine-700:#1f4a3e;--pine-100:#e6efea;--mist:#eef1ec;--paper:#fdfdfb;--line:#dbe1db;--ink:#14201c;--ink-2:#4b5a55;
+  --display:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;--body:"Public Sans","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--body);font-size:17px;line-height:1.6;color:var(--ink);background:var(--mist)}
+.top{background:var(--pine-900);color:#eaf2ee;padding:18px 0}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px}
+.top a{color:#cfe0d8;font-size:15px}
+h1{font-family:var(--display);font-size:clamp(30px,4vw,42px);line-height:1.1;letter-spacing:-.025em;margin:36px 0 10px}
+.lead{color:var(--ink-2);margin:0 0 28px;max-width:62ch}
+section{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin:0 0 14px}
+h2{font-family:var(--display);font-size:21px;letter-spacing:-.01em;margin:0 0 10px;display:flex;gap:12px;align-items:center}
+h2 span{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:var(--pine-100);color:var(--pine-700);font-size:15px;flex:none}
+p{margin:0 0 10px} ul,ol{margin:0 0 10px;padding-left:22px} li{margin:4px 0}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;background:#eef1ee;border-radius:5px;padding:1px 6px}
+pre{background:#14201c;color:#e6efea;border-radius:10px;padding:14px 16px;overflow-x:auto;font-size:14px;line-height:1.5;margin:6px 0 10px}
+.note{font-size:15px;color:var(--ink-2)}
+a{color:var(--pine-700)}
+.btn{display:inline-block;background:var(--pine-700);color:#fff;text-decoration:none;font-weight:600;border-radius:10px;padding:11px 16px;font-size:15px}
+footer{font-size:14px;color:var(--ink-2);padding:20px 0 40px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a href="lead-follow-up-agent.html">← Back to the lead agent demo</a></div></header>
+<main class="wrap">
+  <h1>Set up the lead follow-up agent</h1>
+  <p class="lead">This takes about 30 minutes. You need an n8n account (cloud or self-hosted), a Google account for Sheets and Gmail, and a free Gemini API key.</p>
+  <p><a class="btn" href="lead-follow-up-agent.n8n.json" download>Download the n8n workflow</a></p>
+
+  <section>
+    <h2><span>1</span>Make the Google Sheet</h2>
+    <p>Create a sheet with two tabs. Paste these header rows into row 1 of each tab.</p>
+    <p><b>Leads</b></p>
+    <pre>Received	Name	Email	Phone	Source	Message	Budget	Area	Bedrooms	Timeline	Financing	Score	Tier	Reasons	Status	Replied	Follow-up due</pre>
+    <p><b>Listings</b>, one row per home you're selling right now:</p>
+    <pre>Address	Area	Price	Beds	Baths	SqFt</pre>
+    <p class="note">Copy the Sheet ID from the address bar. It's the long code between <code>/d/</code> and <code>/edit</code>.</p>
+  </section>
+
+  <section>
+    <h2><span>2</span>Get a Gemini API key</h2>
+    <ol>
+      <li>Go to <a href="https://aistudio.google.com/" target="_blank" rel="noopener">Google AI Studio</a> and create an API key.</li>
+      <li>In n8n, add a credential of type <b>Header Auth</b> named <code>Gemini API key</code>. Set the header name to <code>x-goog-api-key</code> and the value to your key.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2><span>3</span>Import the workflow</h2>
+    <ol>
+      <li>In n8n, open a new workflow, click the three dots in the top right and choose <b>Import from file</b>.</li>
+      <li>Open <b>Settings</b> and fill in the agent's name, email and phone. Check that <code>geminiModel</code> is a model listed in AI Studio.</li>
+      <li>In the four Google Sheets nodes, replace <code>PASTE_YOUR_GOOGLE_SHEET_ID</code> with your Sheet ID and pick your Google Sheets credential.</li>
+      <li>Pick your Gmail credential in the three Gmail nodes, and the Gemini credential in <b>Score and draft with Gemini</b>.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2><span>4</span>Test it</h2>
+    <ol>
+      <li>Click <b>Test workflow</b>. n8n opens the form. Send an inquiry like: <i>“Pre-approved up to $480k, 4 bedroom in Cedar Park, our lease is up next month. Can we tour this weekend?”</i></li>
+      <li>Check that a new row appears in <b>Leads</b>, a reply is waiting in Gmail <b>Drafts</b>, and, for a hot lead, the agent got an alert email.</li>
+      <li>To test the follow-up without waiting days, set <b>Wait before follow-up</b> to minutes while testing, then change it back.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2><span>5</span>Go live</h2>
+    <ul>
+      <li>Activate the workflow and put the form link on the website, link-in-bio and listing posts.</li>
+      <li>To catch Facebook ads directly, replace the form with the <b>Facebook Lead Ads Trigger</b> and map its fields in <b>Settings</b>.</li>
+      <li>Zillow and other portals usually email new inquiries. A Gmail trigger that watches for those emails can feed the same flow.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span>6</span>The VA's daily routine</h2>
+    <ul>
+      <li>Morning and afternoon: open Gmail Drafts, read each reply, edit if needed, and send.</li>
+      <li>When a buyer answers, set <b>Replied</b> to <code>Yes</code> in the sheet so the agent stops the follow-up.</li>
+      <li>Update <b>Status</b> as leads move: Contacted, Showing set, Offer made, Closed.</li>
+      <li>Keep the <b>Listings</b> tab current so replies only suggest homes that are still available.</li>
+    </ul>
+    <p class="note">Every reply is saved as a draft. The only email the workflow sends by itself is the hot lead alert to the agent.</p>
+  </section>
+</main>
+<footer><div class="wrap">Built by Niño Gabriel Sta. Ana, virtual assistant. Larkspur Lane Realty is a fictional brokerage made for practice.</div></footer>
+</body>
+</html>
