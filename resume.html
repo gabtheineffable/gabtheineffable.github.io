@@ -777,7 +777,7 @@ setP(.8);
 /* ---------- post ---------- */
 const composer=new EffectComposer(renderer);
 composer.addPass(new RenderPass(scene,camera));
-composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),.32,.55,.86));
+composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),.2,.5,.9));
 composer.addPass(new OutputPass());
 
 /* ---------- camera rig ---------- */
@@ -844,10 +844,10 @@ let painted=false;
 function frame(){
   requestAnimationFrame(frame);
   if(state==='os'||document.hidden){ clk.getDelta(); return; }
-  const dt=Math.min(clk.getDelta(),.05), now=performance.now(); t+=dt;
+  const rawDt=clk.getDelta(), dt=Math.min(rawDt,.05), now=performance.now(); t+=dt;
   if(tween) tween.step(now);
-  lidA+=(lidTarget-lidA)*(1-Math.pow(.03,dt)); hinge.rotation.x=lidA;
-  if(bootT>=0){ bootT+=dt; screenMat.color.setScalar(Math.min(1,bootT*2));
+  lidA+=(lidTarget-lidA)*(1-Math.pow(.03,Math.min(rawDt,.25))); hinge.rotation.x=lidA;
+  if(bootT>=0){ bootT+=Math.min(rawDt,.25); screenMat.color.setScalar(Math.min(1,bootT*2));
     if(bootT<1.5) drawBoot(bootT/1.4); else if(!painted){ painted=true; drawDesktop(); }
     if(bootT>1.5&&state==='opening'){ state='desk'; setCaption('The laptop is on. Click the screen to use it.','Use the laptop'); } }
   glowLight.intensity+=((bootT>0?.9:0)-glowLight.intensity)*(1-Math.pow(.05,dt));
