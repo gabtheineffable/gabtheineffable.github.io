@@ -64,7 +64,7 @@ svg{flex:none}
 .zoom{display:inline-flex;gap:6px}
 .chip.back{background:var(--amber,#e58a45);color:#1a1209;border-color:transparent;margin-left:8px}
 .chip.back:hover{filter:brightness(1.08)}
-.chip.back[hidden]{display:none}
+.chip.back[hidden],.btn[hidden]{display:none}
 .chip.zb{width:40px;justify-content:center;padding:0;font:600 20px/1 var(--ui)}
 .chip.mode b{display:inline-block;width:34px;height:20px;border-radius:999px;background:#3a4758;position:relative;transition:background-color .3s}
 .chip.mode b::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .35s var(--spring)}
@@ -399,6 +399,7 @@ svg{flex:none}
     <p id="capText">Virtual assistant and DICT SPARK Medalist. Welcome to my work-from-home office. Open the laptop to see my résumé, achievements and work.</p>
     <div class="row">
       <button class="btn btn-amber" id="openBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg><span id="openLbl">Open the laptop</span></button>
+      <button class="btn btn-ghost" id="backBtn" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Back to the room</button>
       <button class="btn btn-ghost" id="skipBtn">Skip to résumé</button>
     </div>
   </section>
@@ -1105,7 +1106,7 @@ addEventListener('pointermove',e=>{ parT.set(e.clientX/innerWidth*2-1,e.clientY/
 renderer.domElement.addEventListener('pointerdown',e=>{ drag={x:e.clientX,y:e.clientY,yaw:yawT,pitch:pitchT,moved:false}; });
 addEventListener('pointerup',e=>{ if(!drag) return; const d=drag; drag=null; if(d.moved||e.target!==renderer.domElement) return; click(pick(e.clientX,e.clientY)); });
 
-const CAP0=capText.textContent, roomBtn=$('roomBtn');
+const CAP0=capText.textContent, roomBtn=$('roomBtn'), backBtn=$('backBtn'), skipBtn=$('skipBtn');
 function goRoom(){ if(!['desk','wall','opening','wall-fly'].includes(state)) return; state='room-fly'; tip.classList.remove('on'); yawT=pitchT=0; setZoom(0); flyTo(V.room,reduce?0:1.5,()=>{ state='room'; setCap(CAP0, painted?'Use the laptop':'Open the laptop'); }); }
 function setCap(t,b){ capText.textContent=t; openLbl.textContent=b; caption.classList.remove('hide'); }
 let bootT=-1, painted=false;
@@ -1129,7 +1130,7 @@ function click(id){
   else if(id==='cabinet') say('Records, client files and invoices, labelled and easy to find, the way I kept files at DepEd.');
 }
 $('openBtn').onclick=()=>{ if(state==='room'||state==='wall') openLaptop(); else if(state==='desk') useLaptop(); };
-$('roomBtn').onclick=()=>goRoom();
+$('roomBtn').onclick=()=>goRoom(); $('backBtn').onclick=()=>goRoom();
 addEventListener('keydown',e=>{ if(document.body.classList.contains('room-hidden')||state==='os') return; const t=e.target; if(t&&(t.isContentEditable||/INPUT|TEXTAREA|SELECT/.test(t.tagName))) return; if(e.key==='Escape'||e.key==='Backspace'){ if(['desk','wall'].includes(state)){ e.preventDefault(); goRoom(); } } });
 $('wallBtn').onclick=()=>{ if(state==='room'||state==='desk'||state==='wall') toWall(); };
 addEventListener('os-closed',()=>{ state='desk'; if(lidT!==OPEN){ lidT=OPEN; } if(bootT<0) bootT=1.6; flyTo(V.desk,1.3); setCap('The laptop is on. Click the screen to use it, or drag to look around the office.','Use the laptop'); });
@@ -1163,7 +1164,7 @@ scene.traverse(o=>{ o.updateMatrix(); o.matrixAutoUpdate=false; });
 [hinge,lid,handH,handM,...steam].forEach(o=>o.matrixAutoUpdate=true);
 function frame(){
   requestAnimationFrame(frame);
-  { const rb=state==='desk'||state==='wall'||state==='opening'||state==='wall-fly'; if(roomBtn.hidden===rb) roomBtn.hidden=!rb; }
+  { const rb=state==='desk'||state==='wall'||state==='opening'||state==='wall-fly'; if(roomBtn.hidden===rb){ roomBtn.hidden=!rb; backBtn.hidden=!rb; skipBtn.hidden=rb; } }
   if(state==='os'||document.hidden||document.body.classList.contains('room-hidden')){ clk.getDelta(); return; }
   const raw=clk.getDelta(), dt=Math.min(raw,.05), now=performance.now(); t+=dt; introT+=raw;
   // adaptive resolution: drop pixel density when frames are slow, restore when smooth
