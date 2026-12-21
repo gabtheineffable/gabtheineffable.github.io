@@ -476,10 +476,10 @@ function syncDock(){ document.querySelectorAll('#dock button').forEach(b=>b.clas
 function makeWin(key,title,html,{w=760,h=520,x,y,cls=''}={}){
   if(openWins[key]){ const ex=openWins[key]; ex.classList.remove('mini'); ex.style.display=''; front(ex); return ex; }
   const el=document.createElement('section'); el.className='win '+cls; el.dataset.title=title; el.setAttribute('aria-label',title);
-  const W=Math.min(w,innerWidth-40), H=Math.min(h,innerHeight-130);
+  const W=Math.min(w,innerWidth-(small()?12:170)), H=Math.min(h,innerHeight-130);
   const n=Object.keys(openWins).length;
   el.style.width=W+'px'; el.style.height=H+'px';
-  el.style.left=(x??Math.max(130,(innerWidth-W)/2+n*28-40))+'px'; el.style.top=(y??Math.max(44,(innerHeight-H)/2-30+n*24))+'px';
+  el.style.left=Math.max(small()?6:130,Math.min(x??((innerWidth-W)/2+n*28-40),innerWidth-W-20))+'px'; el.style.top=(y??Math.max(44,(innerHeight-H)/2-30+n*24))+'px';
   el.innerHTML=`<div class="tb"><div class="lights"><button class="c" aria-label="Close"></button><button class="m" aria-label="Minimize"></button><button class="x" aria-label="Full size"></button></div><div class="t">${title}</div></div><div class="body">${html}</div>`;
   wins.appendChild(el); openWins[key]=el; front(el); syncDock();
   el.addEventListener('pointerdown',()=>front(el));
@@ -524,7 +524,7 @@ const tick=()=>{document.getElementById('clock').textContent=new Date().toLocale
 let osFirst=true;
 window.showOS=(pane)=>{
   os.classList.remove('leave'); os.classList.add('show','enter'); document.body.classList.add('room-hidden');
-  if(osFirst){ osFirst=false; openApp('resume'); if(!small()) openApp('note'); front(openWins.resume); }
+  if(osFirst){ osFirst=false; if(innerWidth>=1340) openApp('note'); openApp('resume'); }
   if(pane) showPane(pane);
 };
 window.hideOS=()=>{ os.classList.remove('enter'); os.classList.add('leave'); setTimeout(()=>{os.classList.remove('show','leave'); document.body.classList.remove('room-hidden'); window.dispatchEvent(new Event('os-closed'));},420); };
