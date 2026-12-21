@@ -349,7 +349,7 @@ h1 .line{display:block;white-space:nowrap}
           <p class="eyebrow">Open for</p>
           <dl class="list"><dt>Virtual assistant for</dt><dd class="niche-line"><span id="niche">Social media management</span></dd><dd class="niche-sub">08 niches · fully remote</dd></dl>
           <p class="live"><i id="liveDot"></i>Taking new clients</p>
-          <a href="#" class="latest" data-tour="elan"><span>Latest work</span><b>Maison Élan content writing case study →</b></a>
+          <a href="#" class="latest" data-tour="lead"><span>Latest work</span><b>AI lead follow-up agent for real estate →</b></a>
         </div>
         <div class="panel">
           <svg class="corner tr" viewBox="0 0 10.5 10.5"><path d="M0 .5H10V10.5"/></svg><svg class="corner tl" viewBox="0 0 10.5 10.5"><path d="M0 .5H10V10.5"/></svg><svg class="corner bl" viewBox="0 0 10.5 10.5"><path d="M0 .5H10V10.5"/></svg><svg class="corner br" viewBox="0 0 10.5 10.5"><path d="M0 .5H10V10.5"/></svg>
@@ -439,12 +439,12 @@ const SPOTS = [
     <p class="lead">Eight ways I can take work off your plate. Pick one niche, or combine a few into one support role.</p>
     <dl class="rows niche">
       <div><dt><s>01</s>Social media management</dt><dd>Content calendars, Canva graphics, scheduling posts and community management.<br><a href="#" class="see" data-open="work">See samples: Tasa &amp; Tide and Insure Estate content calendars →</a></dd></div>
-      <div><dt><s>02</s>Real estate VA</dt><dd>Listing upkeep, lead follow-up, appointment setting and client coordination.<br><a href="#" class="see" data-open="work">See samples: Insure Estate website, Verde 3D tour →</a></dd></div>
+      <div><dt><s>02</s>Real estate VA</dt><dd>Listing upkeep, lead follow-up, appointment setting and client coordination.<br><a href="#" class="see" data-tour="lead">See sample: AI lead follow-up agent →</a><br><a href="#" class="see" data-open="work">See samples: Insure Estate website, Verde 3D tour →</a></dd></div>
       <div><dt><s>03</s>General VA</dt><dd>Inbox and calendar management, data entry and day-to-day admin.</dd></div>
       <div><dt><s>04</s>Digital marketing</dt><dd>Campaign support, content writing and growing brand presence online.<br><a href="#" class="see" data-tour="elan">See sample: Maison Élan content writing case study →</a><br><a href="#" class="see" data-open="work">See sample: Insure Estate website →</a></dd></div>
       <div><dt><s>05</s>Medical VA</dt><dd>Appointment scheduling, patient communication and confidential records.</dd></div>
       <div><dt><s>06</s>Research</dt><dd>Multi-source research turned into clear reports and summaries.</dd></div>
-      <div><dt><s>07</s>AI workflows</dt><dd>ChatGPT and Claude for drafting, research and automating routine tasks.</dd></div>
+      <div><dt><s>07</s>AI workflows</dt><dd>ChatGPT and Claude for drafting, research and automating routine tasks, plus n8n agents that run on their own.<br><a href="#" class="see" data-tour="lead">See sample: AI lead follow-up agent →</a></dd></div>
       <div><dt><s>08</s>Records management</dt><dd>Document logging, routing and audit-ready filing, from hands-on government records work.</dd></div>
     </dl>
     <ul class="chips" aria-label="Tools"><li>Google Workspace</li><li>Microsoft suite</li><li>Canva</li><li>n8n</li><li>Zapier</li><li>Notion</li><li>Slack</li><li>Claude Code</li></ul>
@@ -577,7 +577,15 @@ const EXTRA = {
     <dl class="rows wide">
       <div><dt><s>05</s>Content writing · 20-page campaign case study · Maison Élan</dt><dd>A launch campaign for a fictional fragrance house: brand strategy and voice guide, homepage and product page copy, an About page and FAQ, an 890-word SEO article with keyword plan, a three-email series, six Instagram captions, three carousels, Story sequences, a Reel storyboard and a seven-day calendar, all shown in realistic mockups.</dd></div>
     </dl>
-    <ul class="chips" aria-label="Case study features"><li>Brand voice &amp; strategy</li><li>Website &amp; product copy</li><li>SEO article</li><li>3-email campaign</li><li>Instagram content</li></ul>`},
+    <ul class="chips" aria-label="Case study features"><li>Brand voice &amp; strategy</li><li>Website &amp; product copy</li><li>SEO article</li><li>3-email campaign</li><li>Instagram content</li></ul>
+    <button type="button" class="work-thumb" data-tour="lead" aria-label="Open the Larkspur Lane AI lead agent">
+      <img src="works/lead-thumb.webp" alt="Larkspur Lane lead agent: a map of Austin with buyer inquiries flowing into the AI, next to the headline Every buyer gets a reply in minutes" width="1200" height="750" loading="lazy">
+      <span class="work-play"><i></i>Open the agent</span>
+    </button>
+    <dl class="rows wide">
+      <div><dt><s>06</s>Real estate VA · AI workflows · lead follow-up agent · Larkspur Lane Realty</dt><dd>An AI agent for a fictional Austin brokerage. It catches inquiries from the website, Facebook and Zillow, reads each message in English or Spanish, scores the buyer hot, warm or cold, matches homes, offers open showing times and drafts the reply for a person to approve, then follows up. Includes a working lead desk, live charts, the n8n workflow, a Google Sheets CRM and accuracy tests on 75 sample messages.</dd></div>
+    </dl>
+    <ul class="chips" aria-label="Agent features"><li>n8n · Gemini · Gmail · Sheets · Calendar</li><li>English &amp; Spanish</li><li>Lead scoring</li><li>Follow-up sequence</li><li>Tested on 75 messages</li></ul>`},
 };
 SPOTS.forEach((s,i)=>{ s.n=String(i+1).padStart(2,"0"); s.u=s.px[0]/IMG_W; s.v=1-s.px[1]/IMG_H; });
 
@@ -971,7 +979,8 @@ const WORKS={ insure:{src:"works/insure-estate.html",n:"01",label:"Insure Estate
   calendar:{src:"works/insure-content-calendar.html",n:"02",label:"Insure Estate · December content calendar",title:"Insure Estate December content calendar"},
   verde:{src:"works/verde-residence.html",n:"03",label:"Verde Residence · interactive 3D listing tour",title:"Verde Residence interactive 3D tour"},
   coffee:{src:"works/coffee-content-calendar.html",n:"04",label:"Tasa & Tide Coffee Co. · 7-day content calendar",title:"Tasa & Tide 7-day content calendar"},
-  elan:{src:"works/maison-elan.html",n:"05",label:"Maison Élan · content writing case study",title:"Maison Élan content writing case study"} };
+  elan:{src:"works/maison-elan.html",n:"05",label:"Maison Élan · content writing case study",title:"Maison Élan content writing case study"},
+  lead:{src:"works/lead-follow-up-agent.html",n:"06",label:"Larkspur Lane · AI lead follow-up agent",title:"Larkspur Lane AI lead follow-up agent"} };
 let tourKey=null;
 function openTour(key="insure"){ const w=WORKS[key]||WORKS.insure;
   if(tourKey!==key){ tourKey=key; tourFrame.src=w.src; tourFrame.title=w.title; tourWrap.setAttribute("aria-label",w.title); $("#tourLabel").innerHTML=`<b>Work ${w.n}</b>${w.label}`; }
