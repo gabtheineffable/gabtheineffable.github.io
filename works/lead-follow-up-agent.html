@@ -11,7 +11,7 @@
 :root{
   --pine-900:#0f2a23; --pine-800:#173a31; --pine-700:#1f4a3e; --pine-500:#3f7564; --pine-200:#cfe0d8; --pine-100:#e6efea;
   --mist:#eef1ec; --paper:#fdfdfb; --line:#dbe1db; --line-2:#c7cfc8;
-  --ink:#14201c; --ink-2:#4b5a55; --ink-3:#77857f;
+  --ink:#14201c; --ink-2:#4b5a55; --ink-3:#5d6b65;
   --hot:#c8412b; --hot-bg:#fbe7e2; --warm:#b7800f; --warm-bg:#fbf0d6; --cold:#4d6d8a; --cold-bg:#e5edf4;
   --ok:#2f7a52; --ok-bg:#e1f1e7;
   --display:"Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
@@ -20,6 +20,8 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0}
+::selection{background:#cfe0d8;color:var(--pine-900)}
+html{scrollbar-color:#b9c4bc transparent;accent-color:var(--pine-700);caret-color:var(--pine-700)}
 body{font-family:var(--body);font-size:16px;line-height:1.5;color:var(--ink);background:var(--mist);-webkit-font-smoothing:antialiased}
 button,input,textarea,select{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -77,8 +79,7 @@ a{color:var(--pine-700)}
 .list{overflow:auto;flex:1}
 .lead{display:grid;grid-template-columns:auto 1fr auto;gap:4px 12px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:13px 14px;position:relative}
 .lead:hover{background:#f6f8f5}
-.lead[aria-current="true"]{background:var(--pine-100)}
-.lead[aria-current="true"]::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:0 3px 3px 0;background:var(--pine-700)}
+.lead[aria-current="true"]{background:var(--pine-100);box-shadow:inset 0 0 0 1.5px var(--pine-500)}
 .av{grid-row:span 2;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:14px;color:#fff;background:var(--pine-500)}
 .lead b{font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lead .when{font-size:12px;color:var(--ink-3);white-space:nowrap}
@@ -122,7 +123,8 @@ a{color:var(--pine-700)}
 .reasons li.zero b{color:var(--ink-3)}
 .match{display:flex;flex-direction:column;gap:8px;margin-bottom:6px}
 .home{display:grid;grid-template-columns:56px 1fr auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px}
-.home .ph{width:56px;height:44px;border-radius:7px}
+.home .ph{width:56px;height:44px;border-radius:7px;display:grid;place-items:center}
+.home .ph svg{width:28px;height:28px}
 .home b{display:block;font-size:14px}
 .home span{font-size:13px;color:var(--ink-2)}
 .home strong{font-size:14px}
@@ -533,7 +535,7 @@ function detail(){
         <div class="score"><div class="meter" role="img" aria-label="${s.pts} of 13 points"><span style="width:${Math.min(100,s.pts/13*100)}%;background:${seg}"></span></div><b class="num">${s.pts}</b>${tag(s.tier)}</div>
         <ul class="reasons">${s.reasons.map(([p,t])=>`<li class="${p?'':'zero'}"><b>${p?'+'+p:'0'}</b>${t}</li>`).join('')}</ul>
         <h3>Homes it suggested</h3>
-        <div class="match">${l.homes.map(h=>`<div class="home"><span class="ph" style="background:linear-gradient(160deg,${h.c[0]} 0 55%,${h.c[1]} 55%)"></span><div><b>${h.addr}</b><span>${h.area} · ${h.beds} bed · ${h.baths} bath · ${h.sqft.toLocaleString()} sq ft</span></div><strong class="num">${money(h.price)}</strong></div>`).join('')}</div>
+        <div class="match">${l.homes.map(h=>`<div class="home"><span class="ph" style="background:${h.c[0]};color:${h.c[1]}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg></span><div><b>${h.addr}</b><span>${h.area} · ${h.beds} bed · ${h.baths} bath · ${h.sqft.toLocaleString()} sq ft</span></div><strong class="num">${money(h.price)}</strong></div>`).join('')}</div>
       </div>
       <div class="d-col">
         <h3>Reply draft<em>${l.sentAt?'sent':'waiting for your approval'}</em></h3>

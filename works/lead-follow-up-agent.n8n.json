@@ -3,12 +3,12 @@
   "nodes": [
     {
       "parameters": {
-        "content": "## Larkspur Lane lead follow-up agent\n\n1. Fill in **Settings** (agent name, email, phone, Gemini model).\n2. Connect Google Sheets and Gmail credentials, and paste your Sheet ID into the four Sheets nodes.\n3. Make a Gemini API key at aistudio.google.com and add it as a Header Auth credential named `x-goog-api-key`.\n4. Sheet tabs: **Leads** (columns in the setup guide) and **Listings** (Address, Area, Price, Beds, Baths, SqFt).\n5. Activate, then share the form link or swap the trigger for Facebook Lead Ads.\n\nReplies are saved as Gmail **drafts**. Nothing is sent to a buyer without a person approving it.",
+        "content": "## Larkspur Lane lead follow-up agent\n\nIf the AI step fails, the lead is still saved and the agent gets an email to reply by hand.\n\n1. Fill in **Settings** (agent name, email, phone, Gemini model).\n2. Connect Google Sheets and Gmail credentials, and paste your Sheet ID into the four Sheets nodes.\n3. Make a Gemini API key at aistudio.google.com and add it as a Header Auth credential named `x-goog-api-key`.\n4. Sheet tabs: **Leads** (columns in the setup guide) and **Listings** (Address, Area, Price, Beds, Baths, SqFt).\n5. Activate, then share the form link or swap the trigger for Facebook Lead Ads.\n\nReplies are saved as Gmail **drafts**. Nothing is sent to a buyer without a person approving it.",
         "height": 420,
         "width": 420,
         "color": 4
       },
-      "id": "a89c3d80-8d6c-490b-875e-6692956b3285",
+      "id": "7fa233e5-0816-437b-8785-75335b22e5af",
       "name": "Sticky note",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
@@ -67,7 +67,7 @@
         },
         "options": {}
       },
-      "id": "dddf798a-aa8c-44ce-8ef3-5d2e4f2e6064",
+      "id": "578444bd-c3ed-472a-8138-ae5446e02318",
       "name": "New buyer inquiry",
       "type": "n8n-nodes-base.formTrigger",
       "typeVersion": 2.2,
@@ -75,74 +75,74 @@
         -560,
         120
       ],
-      "webhookId": "2b6dc151-7e8f-47de-8347-f2177a821ac5"
+      "webhookId": "f6d862e0-e690-463f-86ff-f57c4909f0a6"
     },
     {
       "parameters": {
         "assignments": {
           "assignments": [
             {
-              "id": "be3dd9f3-6c28-4baa-a077-d69d23a4927f",
+              "id": "c26582a1-d227-46c7-9f3a-57064919a81e",
               "name": "agentName",
               "value": "Dana Whitfield",
               "type": "string"
             },
             {
-              "id": "766ca5b2-73bd-42b7-9092-696d74748974",
+              "id": "e8766251-f16b-4479-89b2-ac30d99c4eac",
               "name": "agentEmail",
               "value": "agent@yourbrokerage.com",
               "type": "string"
             },
             {
-              "id": "46ea6649-7199-4f5c-8d22-b179658be200",
+              "id": "6cfebda4-7224-4cde-ad61-0b35de02fe5e",
               "name": "agentPhone",
               "value": "(512) 555-0148",
               "type": "string"
             },
             {
-              "id": "221d95fc-3e36-4cbd-babf-d7eec4c31060",
+              "id": "a23fbc5c-1194-4f67-adcb-b0f100a38b8d",
               "name": "brokerage",
               "value": "Larkspur Lane Realty",
               "type": "string"
             },
             {
-              "id": "0a03bf84-07b5-4de6-823a-90c7f41ad635",
+              "id": "e44f9634-1677-4b08-ad78-fc4a7379d42b",
               "name": "geminiModel",
               "value": "gemini-2.5-flash",
               "type": "string"
             },
             {
-              "id": "210288fc-83c0-4042-b9d4-840e8e7549d6",
+              "id": "4f2cced4-33f9-4bd0-9541-b564ff7457c1",
               "name": "name",
               "value": "={{ $json.Name }}",
               "type": "string"
             },
             {
-              "id": "f44e00e7-037b-458e-abd3-b419875c7c1b",
+              "id": "e321ce8e-71ce-4cd4-b7d7-de3c38eb3515",
               "name": "email",
               "value": "={{ $json.Email }}",
               "type": "string"
             },
             {
-              "id": "5fc7cf3f-65d4-45d6-8f2a-9483e989218e",
+              "id": "6e378e5c-9624-4141-aa2f-19db38b559ca",
               "name": "phone",
               "value": "={{ $json.Phone || '' }}",
               "type": "string"
             },
             {
-              "id": "303596a5-d2af-46df-b211-eb412e60fcdf",
+              "id": "9c2cc1bf-8e33-4e49-9101-58ce35e7701d",
               "name": "source",
               "value": "={{ $json['How did you find us?'] || 'Website form' }}",
               "type": "string"
             },
             {
-              "id": "6d9fef5f-0711-4871-acb9-0302b5e3e1b2",
+              "id": "9e5d1faf-9386-4bad-a984-4b2dd3cba360",
               "name": "message",
               "value": "={{ $json.Message }}",
               "type": "string"
             },
             {
-              "id": "11a45b7e-b7f9-402d-a006-1b29df863a54",
+              "id": "ad0070f1-81a3-464d-a6e5-ac49cbf9787b",
               "name": "receivedAt",
               "value": "={{ $now.toISO() }}",
               "type": "string"
@@ -151,7 +151,7 @@
         },
         "options": {}
       },
-      "id": "ff1b9a54-c9e5-40d5-a1b2-a599db075b40",
+      "id": "50fda5a5-328c-4c99-bcac-95d444363d57",
       "name": "Settings",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
@@ -165,16 +165,18 @@
         "documentId": {
           "__rl": true,
           "value": "PASTE_YOUR_GOOGLE_SHEET_ID",
-          "mode": "id"
+          "mode": "id",
+          "cachedResultName": "Larkspur leads"
         },
         "sheetName": {
           "__rl": true,
           "value": "Listings",
-          "mode": "name"
+          "mode": "name",
+          "cachedResultName": "Listings"
         },
         "options": {}
       },
-      "id": "91ae8897-9a36-421c-bc8e-13db2086e805",
+      "id": "48a3ebb3-656a-4555-9e8e-0062e5e04f42",
       "name": "Get current listings",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
@@ -182,6 +184,9 @@
         -80,
         120
       ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
       "alwaysOutputData": true,
       "credentials": {
         "googleSheetsOAuth2Api": {
@@ -194,7 +199,7 @@
       "parameters": {
         "jsCode": "// Combine the lead, the settings and current listings into one prompt for Gemini.\nconst s = $('Settings').first().json;\nconst listings = $input.all().map(i => i.json).filter(r => r.Address)\n  .map(r => `- ${r.Address}, ${r.Area}: ${r.Beds} bed, ${r.Baths} bath, ${r.SqFt} sq ft, $${r.Price}`).join('\\n') || '(no listings provided)';\n\nconst prompt = `You are the lead assistant for ${s.brokerage}, a real estate brokerage.\nA buyer just sent this inquiry through ${s.source}:\n\nName: ${s.name}\nPhone: ${s.phone || 'not given'}\nMessage: <<<${s.message}>>>\n\n1. Pull out: top budget in dollars, area, bedrooms, timeline, financing (cash, pre-approved, talking to a lender, or unknown), and whether they asked for a showing.\n2. Score the lead with this rubric and add up the points:\n   +3 wants to move within 30 days; +2 moving in 1 to 3 months; +0 six months or more, or just browsing\n   +3 pre-approved or paying cash; +1 talking to a lender but not approved\n   +2 asks about a specific home or a showing\n   +1 gives a budget; +1 names an area; +1 left a phone number\n   7 or more = hot, 4 to 6 = warm, 3 or less = cold.\n3. Write a short, warm reply email from ${s.agentName}. Use the buyer's first name, mention what they asked for, suggest up to two homes from the list below that fit (never invent a home), and end with ONE clear next step:\n   hot = offer two showing times in the next two days; warm = offer a 10-minute call; cold = offer to email new matching listings.\n   No more than 120 words. Plain text. Sign off with: ${s.agentName}, ${s.brokerage} · ${s.agentPhone}\n\nCurrent listings:\n${listings}`;\n\nreturn [{ json: { prompt } }];"
       },
-      "id": "6ec3a137-f68f-4edf-bea3-d9e51425111a",
+      "id": "962b3595-5c5e-4598-a69c-92ee36db1a3f",
       "name": "Build the prompt",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -216,7 +221,7 @@
           "timeout": 60000
         }
       },
-      "id": "861a7f11-dab6-4619-b6fa-6c0d4c4b58a3",
+      "id": "d0131be5-f285-45fa-9f2e-5aafe98850e6",
       "name": "Score and draft with Gemini",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -231,20 +236,24 @@
         }
       },
       "retryOnFail": true,
-      "maxTries": 3
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueErrorOutput"
     },
     {
       "parameters": {
-        "jsCode": "// Turn Gemini's JSON answer into clean fields and decide when to follow up.\nconst s = $('Settings').first().json;\nconst text = $json.candidates?.[0]?.content?.parts?.[0]?.text || '{}';\nlet ai;\ntry { ai = JSON.parse(text); } catch (e) { throw new Error('Gemini did not return valid JSON: ' + text.slice(0, 200)); }\nconst tier = ['hot', 'warm', 'cold'].includes(ai.tier) ? ai.tier : 'warm';\nconst followUpDays = { hot: 1, warm: 2, cold: 7 }[tier];\nconst due = new Date(Date.now() + followUpDays * 86400000);\nreturn [{ json: {\n  ...s, ...ai, tier,\n  firstName: (s.name || '').trim().split(/\\s+/)[0] || 'there',\n  reasonsText: (ai.reasons || []).join('; '),\n  followUpDays,\n  followUpDue: due.toISOString().slice(0, 10),\n} }];"
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Turn Gemini's JSON answer into clean fields and decide when to follow up.\nconst s = $('Settings').first().json;\nconst text = $json.candidates?.[0]?.content?.parts?.[0]?.text || '{}';\nlet ai;\ntry { ai = JSON.parse(text); } catch (e) { throw new Error('Gemini did not return valid JSON: ' + text.slice(0, 200)); }\nconst tier = ['hot', 'warm', 'cold'].includes(ai.tier) ? ai.tier : 'warm';\nconst followUpDays = { hot: 1, warm: 2, cold: 7 }[tier];\nconst due = new Date(Date.now() + followUpDays * 86400000);\nreturn { json: {\n  ...s, ...ai, tier,\n  firstName: (s.name || '').trim().split(/\\s+/)[0] || 'there',\n  reasonsText: (ai.reasons || []).join('; '),\n  followUpDays,\n  followUpAt: due.toISOString(),\n  followUpDue: due.toISOString().slice(0, 10),\n} };"
       },
-      "id": "cbabac5c-4d9b-4368-a5b3-89fb167a82a6",
+      "id": "8cfcd58c-d061-4d54-9242-0eb5fd26fcf8",
       "name": "Read the AI answer",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
         640,
         120
-      ]
+      ],
+      "onError": "continueErrorOutput"
     },
     {
       "parameters": {
@@ -252,12 +261,14 @@
         "documentId": {
           "__rl": true,
           "value": "PASTE_YOUR_GOOGLE_SHEET_ID",
-          "mode": "id"
+          "mode": "id",
+          "cachedResultName": "Larkspur leads"
         },
         "sheetName": {
           "__rl": true,
           "value": "Leads",
-          "mode": "name"
+          "mode": "name",
+          "cachedResultName": "Leads"
         },
         "columns": {
           "mappingMode": "defineBelow",
@@ -437,9 +448,11 @@
             }
           ]
         },
-        "options": {}
+        "options": {
+          "cellFormat": "USER_ENTERED"
+        }
       },
-      "id": "20bc7459-69d2-4e20-9c96-a5a8dcd2bfc6",
+      "id": "b48e4137-79a9-4ae9-bf92-994d36699e9b",
       "name": "Add lead to sheet",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
@@ -447,6 +460,9 @@
         880,
         120
       ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
       "credentials": {
         "googleSheetsOAuth2Api": {
           "id": "",
@@ -464,7 +480,7 @@
           "sendTo": "={{ $('Read the AI answer').item.json.email }}"
         }
       },
-      "id": "e1fb27a2-c2e5-4217-a6e9-4119ea528cb6",
+      "id": "0bfb2aa6-d7b4-4de1-8a17-ef0ebe25299e",
       "name": "Save reply as Gmail draft",
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.1,
@@ -472,6 +488,9 @@
         1120,
         120
       ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
       "credentials": {
         "gmailOAuth2": {
           "id": "",
@@ -490,7 +509,7 @@
           },
           "conditions": [
             {
-              "id": "6dc0481e-2aa0-470d-ad4d-52f13c81aac2",
+              "id": "35b5e3d6-7437-4f70-b3b3-066adc5e155e",
               "leftValue": "={{ $('Read the AI answer').item.json.tier }}",
               "rightValue": "hot",
               "operator": {
@@ -504,7 +523,7 @@
         "looseTypeValidation": true,
         "options": {}
       },
-      "id": "5553cc51-a3cd-4957-a47e-ddbb28578d56",
+      "id": "2ae9ed6a-d244-420b-a74e-2697da64bda6",
       "name": "Hot lead?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
@@ -523,7 +542,7 @@
           "appendAttribution": false
         }
       },
-      "id": "f2843564-2430-4045-830e-e393789acdc7",
+      "id": "2dd7df64-912d-462c-ae98-8a141bd65c93",
       "name": "Alert the agent",
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.1,
@@ -531,6 +550,9 @@
         1600,
         0
       ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
       "credentials": {
         "gmailOAuth2": {
           "id": "",
@@ -540,10 +562,10 @@
     },
     {
       "parameters": {
-        "amount": "={{ $('Read the AI answer').item.json.followUpDays }}",
-        "unit": "days"
+        "resume": "specificTime",
+        "dateTime": "={{ $('Read the AI answer').item.json.followUpAt }}"
       },
-      "id": "78f3ba41-f695-4bc4-980d-0300ec73d0ea",
+      "id": "a593397a-eb9c-4095-ad40-72ed6805dcd8",
       "name": "Wait before follow-up",
       "type": "n8n-nodes-base.wait",
       "typeVersion": 1.1,
@@ -551,7 +573,7 @@
         1840,
         120
       ],
-      "webhookId": "07b44ed1-bd85-401c-b42c-d82168e9cfb2"
+      "webhookId": "037c1a98-e83a-4387-984f-f1f86f90ce54"
     },
     {
       "parameters": {
@@ -559,12 +581,14 @@
         "documentId": {
           "__rl": true,
           "value": "PASTE_YOUR_GOOGLE_SHEET_ID",
-          "mode": "id"
+          "mode": "id",
+          "cachedResultName": "Larkspur leads"
         },
         "sheetName": {
           "__rl": true,
           "value": "Leads",
-          "mode": "name"
+          "mode": "name",
+          "cachedResultName": "Leads"
         },
         "filtersUI": {
           "values": [
@@ -578,7 +602,7 @@
           "returnFirstMatch": true
         }
       },
-      "id": "6fde7dc5-fa87-41ad-b18d-f0974c281980",
+      "id": "be8a10b2-1ec1-4287-a257-273b024406bf",
       "name": "Check if they replied",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
@@ -586,6 +610,9 @@
         2080,
         120
       ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
       "credentials": {
         "googleSheetsOAuth2Api": {
           "id": "",
@@ -604,7 +631,7 @@
           },
           "conditions": [
             {
-              "id": "a7e36fad-4882-469d-809b-122ccc182c23",
+              "id": "51784489-cf97-4a4e-bb08-c45910e9fae6",
               "leftValue": "={{ $json.Replied }}",
               "rightValue": "Yes",
               "operator": {
@@ -618,7 +645,7 @@
         "looseTypeValidation": true,
         "options": {}
       },
-      "id": "40f28dee-eb6b-452d-920a-a23f61f76bcf",
+      "id": "ae4061fe-8ba9-4982-bb26-9f980b65d990",
       "name": "Still no reply?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
@@ -637,7 +664,7 @@
           "sendTo": "={{ $('Read the AI answer').item.json.email }}"
         }
       },
-      "id": "e7ce6ac0-f43e-4869-93f0-83de8a2fa7e7",
+      "id": "e1b3aece-60a0-45ed-8f74-d451e207e118",
       "name": "Draft a follow-up",
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.1,
@@ -645,6 +672,9 @@
         2560,
         40
       ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
       "credentials": {
         "gmailOAuth2": {
           "id": "",
@@ -658,12 +688,14 @@
         "documentId": {
           "__rl": true,
           "value": "PASTE_YOUR_GOOGLE_SHEET_ID",
-          "mode": "id"
+          "mode": "id",
+          "cachedResultName": "Larkspur leads"
         },
         "sheetName": {
           "__rl": true,
           "value": "Leads",
-          "mode": "name"
+          "mode": "name",
+          "cachedResultName": "Leads"
         },
         "columns": {
           "mappingMode": "defineBelow",
@@ -830,9 +862,11 @@
             }
           ]
         },
-        "options": {}
+        "options": {
+          "cellFormat": "USER_ENTERED"
+        }
       },
-      "id": "b550bfe1-13f9-4c42-825d-b49aff83cb2f",
+      "id": "6e7e7f4f-6cbf-4675-8354-538c62676707",
       "name": "Mark follow-up drafted",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
@@ -840,10 +874,247 @@
         2800,
         40
       ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
       "credentials": {
         "googleSheetsOAuth2Api": {
           "id": "",
           "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "PASTE_YOUR_GOOGLE_SHEET_ID",
+          "mode": "id",
+          "cachedResultName": "Larkspur leads"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Leads",
+          "mode": "name",
+          "cachedResultName": "Leads"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Received": "={{ $('Settings').first().json.receivedAt }}",
+            "Name": "={{ $('Settings').first().json.name }}",
+            "Email": "={{ $('Settings').first().json.email }}",
+            "Phone": "={{ $('Settings').first().json.phone }}",
+            "Source": "={{ $('Settings').first().json.source }}",
+            "Message": "={{ $('Settings').first().json.message }}",
+            "Status": "Needs a manual reply",
+            "Replied": "No"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Received",
+              "displayName": "Received",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Source",
+              "displayName": "Source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Message",
+              "displayName": "Message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Budget",
+              "displayName": "Budget",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Area",
+              "displayName": "Area",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Bedrooms",
+              "displayName": "Bedrooms",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Timeline",
+              "displayName": "Timeline",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Financing",
+              "displayName": "Financing",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Score",
+              "displayName": "Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Tier",
+              "displayName": "Tier",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Reasons",
+              "displayName": "Reasons",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Replied",
+              "displayName": "Replied",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Follow-up due",
+              "displayName": "Follow-up due",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {
+          "cellFormat": "USER_ENTERED"
+        }
+      },
+      "id": "5d0e8c7d-ffd9-4855-8966-bbaf147e5ef6",
+      "name": "Save lead for a manual reply",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        880,
+        380
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Settings').first().json.agentEmail }}",
+        "subject": "=New lead needs a manual reply: {{ $('Settings').first().json.name }}",
+        "emailType": "text",
+        "message": "=The AI step could not score this inquiry, so no draft was written. The lead is saved in the sheet as \"Needs a manual reply\".\n\nName: {{ $('Settings').first().json.name }}\nEmail: {{ $('Settings').first().json.email }}\nPhone: {{ $('Settings').first().json.phone || 'not given' }}\nSource: {{ $('Settings').first().json.source }}\n\nMessage:\n{{ $('Settings').first().json.message }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "7fc6f28f-3d66-42a0-bee1-5e8a0c5b4c05",
+      "name": "Tell the agent the AI step failed",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1120,
+        380
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "",
+          "name": "Gmail account"
         }
       }
     }
@@ -901,6 +1172,13 @@
             "type": "main",
             "index": 0
           }
+        ],
+        [
+          {
+            "node": "Save lead for a manual reply",
+            "type": "main",
+            "index": 0
+          }
         ]
       ]
     },
@@ -909,6 +1187,13 @@
         [
           {
             "node": "Add lead to sheet",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Save lead for a manual reply",
             "type": "main",
             "index": 0
           }
@@ -1004,6 +1289,17 @@
         [
           {
             "node": "Draft a follow-up",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save lead for a manual reply": {
+      "main": [
+        [
+          {
+            "node": "Tell the agent the AI step failed",
             "type": "main",
             "index": 0
           }
