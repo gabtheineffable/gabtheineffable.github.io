@@ -898,7 +898,7 @@ cyl(.006,.006,.6,MAT.black,[.62,.4,-.36],[0,0,0],desk,8,{cast:false});
 setP(.7);
 
 /* ---------- chair (ergonomic, mesh back) ---------- */
-const chair=grp([DX+.75,0,DZ+1.05],[0,-.95,0]);
+const chair=grp([DX-1.05,0,DZ+.95],[0,.85,0]);
 const mesh=ctex(256,256,(x,w,h)=>{ x.fillStyle='#1d2027'; x.fillRect(0,0,w,h); x.strokeStyle='rgba(255,255,255,.07)'; x.lineWidth=1; for(let i=0;i<w;i+=6){x.beginPath();x.moveTo(i,0);x.lineTo(i,h);x.stroke();x.beginPath();x.moveTo(0,i);x.lineTo(w,i);x.stroke();} },{rep:[3,3]});
 rbox(.52,.08,.5,.035,std(0x222631,.92),[0,.48,0],null,chair);
 const back=rbox(.48,.62,.05,.05,std(0xffffff,.9,0,{map:mesh}),[0,.9,.25],[-.12,0,0],chair);
@@ -1131,7 +1131,7 @@ addEventListener('resize',()=>{ camera.aspect=innerWidth/innerHeight; camera.upd
 const pins=$('pins');
 const PINS=[{o:laptop,t:'Open the laptop',id:'laptop',off:[0,.2,0]},{o:fGrad,t:'Achievements',id:'wall',off:[0,.36,0]},{o:hs,t:'Book a call',id:'headset',off:[0,.36,0]}];
 PINS.forEach(p=>{ const b=document.createElement('button'); b.className='pin off'; b.innerHTML=`<i></i>${p.t}`; b.onclick=()=>{ if(p.id==='wall') toWall(); else click(p.id); }; pins.appendChild(b); p.el=b; });
-function updPins(){ const show=state==='room'&&introT>3; PINS.forEach(p=>{ p.o.getWorldPosition(W); W.add(new THREE.Vector3(...p.off)); const v=W.clone().project(camera); const vis=show&&v.z<1&&Math.abs(v.x)<.95&&Math.abs(v.y)<.95; p.el.classList.toggle('off',!vis); if(vis) p.el.style.transform=`translate(${(v.x*.5+.5)*innerWidth-14}px,${(-v.y*.5+.5)*innerHeight-16}px)`; }); }
+function updPins(){ const show=state==='room'&&introT>3; PINS.forEach(p=>{ p.o.getWorldPosition(W); W.add(new THREE.Vector3(...p.off)); const v=W.clone().project(camera); const py=(-v.y*.5+.5)*innerHeight, px=(v.x*.5+.5)*innerWidth; const vis=show&&v.z<1&&px>20&&px<innerWidth-160&&py>84&&py<innerHeight-40&&zoom<.25; p.el.classList.toggle('off',!vis); if(vis) p.el.style.transform=`translate(${(v.x*.5+.5)*innerWidth-14}px,${(-v.y*.5+.5)*innerHeight-16}px)`; }); }
 
 /* ---------- loop ---------- */
 const clk=new THREE.Clock(); let t=0, introT=0;
