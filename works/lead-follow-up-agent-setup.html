@@ -33,64 +33,66 @@ footer{font-size:14px;color:var(--ink-2);padding:20px 0 40px}
 <header class="top"><div class="wrap"><a href="lead-follow-up-agent.html">← Back to the lead agent demo</a></div></header>
 <main class="wrap">
   <h1>Set up the lead follow-up agent</h1>
-  <p class="lead">This takes about 30 minutes. You need an n8n account (cloud or self-hosted), a Google account for Sheets and Gmail, and a free Gemini API key.</p>
-  <p><a class="btn" href="lead-follow-up-agent.n8n.json" download>Download the n8n workflow</a></p>
+  <p class="lead">About 30 minutes. You need an n8n account (cloud or self-hosted), a Google account for Sheets, Gmail and Calendar, and a free Gemini API key. Version 2 of the agent: three lead sources, duplicate merging, English and Spanish, calendar showing times, two follow-ups, automatic reply detection and a morning summary.</p>
+  <p><a class="btn" href="lead-follow-up-agent.n8n.json" download>Download the n8n workflow</a> &nbsp; <a class="btn" style="background:#3f7564" href="https://docs.google.com/spreadsheets/d/1Crw85-Dpi-iSNDYLw_7f8Pi7RZQWzRGp-K8GWvgs13A/copy" target="_blank" rel="noopener">Copy the lead sheet</a></p>
 
   <section>
-    <h2><span>1</span>Make the Google Sheet</h2>
-    <p>Create a sheet with two tabs. Paste these header rows into row 1 of each tab.</p>
-    <p><b>Leads</b></p>
-    <pre>Received	Name	Email	Phone	Source	Message	Budget	Area	Bedrooms	Timeline	Financing	Score	Tier	Reasons	Status	Replied	Follow-up due</pre>
-    <p><b>Listings</b>, one row per home you're selling right now:</p>
-    <pre>Address	Area	Price	Beds	Baths	SqFt</pre>
-    <p class="note">Copy the Sheet ID from the address bar. It's the long code between <code>/d/</code> and <code>/edit</code>.</p>
+    <h2><span>1</span>Copy the lead sheet</h2>
+    <p>Open the template and choose <b>Make a copy</b>. It has three tabs:</p>
+    <ul>
+      <li><b>Dashboard</b>: live counts of hot, warm and cold leads, follow-ups due and leads by source.</li>
+      <li><b>Leads</b>: one row per buyer, filled by the workflow. Dropdowns for Tier, Status and Replied, colors for each rating, and a highlight on follow-ups that are due. Row 2 is an example; delete it before going live.</li>
+      <li><b>Listings</b>: the homes you're selling. Set Status to Pending or Sold and the agent stops suggesting that home.</li>
+    </ul>
+    <p class="note">Copy the Sheet ID from the address bar of your copy: the long code between <code>/d/</code> and <code>/edit</code>.</p>
   </section>
 
   <section>
     <h2><span>2</span>Get a Gemini API key</h2>
     <ol>
       <li>Go to <a href="https://aistudio.google.com/" target="_blank" rel="noopener">Google AI Studio</a> and create an API key.</li>
-      <li>In n8n, add a credential of type <b>Header Auth</b> named <code>Gemini API key</code>. Set the header name to <code>x-goog-api-key</code> and the value to your key.</li>
+      <li>In n8n, add a <b>Header Auth</b> credential named <code>Gemini API key</code>, header name <code>x-goog-api-key</code>, value your key.</li>
     </ol>
   </section>
 
   <section>
-    <h2><span>3</span>Import the workflow</h2>
+    <h2><span>3</span>Import and fill in Settings</h2>
     <ol>
-      <li>In n8n, open a new workflow, click the three dots in the top right and choose <b>Import from file</b>.</li>
-      <li>Open <b>Settings</b> and fill in the agent's name, email and phone. Check that <code>geminiModel</code> is a model listed in AI Studio.</li>
-      <li>In the four Google Sheets nodes, replace <code>PASTE_YOUR_GOOGLE_SHEET_ID</code> with your Sheet ID and pick your Google Sheets credential.</li>
-      <li>Pick your Gmail credential in the three Gmail nodes, and the Gemini credential in <b>Score and draft with Gemini</b>.</li>
+      <li>In n8n, create a workflow and choose <b>Import from file</b>.</li>
+      <li>Open <b>Settings</b>: brokerage name, the main agent's name, email and phone, a Spanish-speaking agent, time zone, calendar ID (<code>primary</code> works) and the Gemini model. Check the model name against AI Studio.</li>
+      <li>In every Google Sheets node, replace <code>PASTE_YOUR_GOOGLE_SHEET_ID</code> with your Sheet ID. Pick your Google Sheets, Gmail and Google Calendar accounts in their nodes, and the Gemini credential in the two Gemini nodes.</li>
+      <li>In <b>Email the summary</b>, put the address that should get the morning summary.</li>
     </ol>
   </section>
 
   <section>
     <h2><span>4</span>Test it</h2>
     <ol>
-      <li>Click <b>Test workflow</b>. n8n opens the form. Send an inquiry like: <i>“Pre-approved up to $480k, 4 bedroom in Cedar Park, our lease is up next month. Can we tour this weekend?”</i></li>
-      <li>Check that a new row appears in <b>Leads</b>, a reply is waiting in Gmail <b>Drafts</b>, and, for a hot lead, the agent got an alert email.</li>
-      <li>To test the follow-up without waiting days, set <b>Wait before follow-up</b> to minutes while testing, then change it back.</li>
+      <li>Click <b>Test workflow</b> and send the form: <i>“Pre-approved up to $480k, 4 bedroom in Cedar Park, our lease is up next month. Can we tour this weekend?”</i></li>
+      <li>Check the new row on <b>Leads</b>, the reply in Gmail <b>Drafts</b>, and the hot lead alert.</li>
+      <li>Send it again from the same email: the row updates and <b>Inquiries</b> goes to 2 instead of adding a duplicate.</li>
+      <li>Try Spanish, a seller message and “unsubscribe” too. While testing, set the waits to minutes, then change them back.</li>
     </ol>
   </section>
 
   <section>
     <h2><span>5</span>Go live</h2>
     <ul>
-      <li>Activate the workflow and put the form link on the website, link-in-bio and listing posts.</li>
-      <li>To catch Facebook ads directly, replace the form with the <b>Facebook Lead Ads Trigger</b> and map its fields in <b>Settings</b>.</li>
-      <li>Zillow and other portals usually email new inquiries. A Gmail trigger that watches for those emails can feed the same flow.</li>
+      <li>Activate the workflow and share the form link on the website and in your bio.</li>
+      <li><b>Facebook Lead Ads</b>: connect your page and form in that trigger, then switch it on (it starts turned off).</li>
+      <li><b>Zillow, Realtor.com, Trulia, Homes.com</b>: the Gmail trigger reads their lead emails from the inbox every minute.</li>
+      <li><b>Buyer replies</b>: a second Gmail trigger watches the inbox. When a lead writes back, their row is marked Replied and the follow-ups stop.</li>
     </ul>
   </section>
 
   <section>
-    <h2><span>6</span>The VA's daily routine</h2>
+    <h2><span>6</span>How it decides, and the VA's routine</h2>
     <ul>
-      <li>Morning and afternoon: open Gmail Drafts, read each reply, edit if needed, and send.</li>
-      <li>When a buyer answers, set <b>Replied</b> to <code>Yes</code> in the sheet so the agent stops the follow-up.</li>
-      <li>Update <b>Status</b> as leads move: Contacted, Showing set, Offer made, Closed.</li>
-      <li>Keep the <b>Listings</b> tab current so replies only suggest homes that are still available.</li>
+      <li>Gemini reads the message, the built-in rules read it too, and any difference is written to <b>AI check</b> for a person to look at. The score itself always comes from the rules, so the same message always gets the same rating.</li>
+      <li>If Gemini is down, the rules still score the lead and a template reply is drafted, marked “rules only”.</li>
+      <li>Every reply is a Gmail draft. The workflow only sends email to the agent: hot lead alerts and the 8 AM summary.</li>
+      <li>Daily: open Drafts, check each reply, send. Update Status as leads move. Keep Listings current.</li>
     </ul>
-    <p class="note">Every reply is saved as a draft. The workflow only emails the agent: a hot lead alert, or a notice when the AI step fails so the lead gets a manual reply. Sheets, Gmail and Gemini steps retry automatically before giving up.</p>
   </section>
 </main>
 <footer><div class="wrap">Built by Niño Gabriel Sta. Ana, virtual assistant. Larkspur Lane Realty is a fictional brokerage made for practice.</div></footer>
