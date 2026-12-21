@@ -70,7 +70,7 @@ svg{display:block}
 .hstats div span{font-size:14px;color:var(--text-d2)}
 .mapbox{position:relative;aspect-ratio:1/1;max-height:min(78dvh,680px);justify-self:end;width:100%}
 #map{position:absolute;inset:0;width:100%;height:100%}
-.feed{position:absolute;left:-6%;bottom:6%;width:min(330px,72%);display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.feed{position:absolute;left:0;bottom:-2%;width:min(290px,58%);display:flex;flex-direction:column;gap:8px;pointer-events:none}
 .ping{background:rgb(18 48 42 / .86);backdrop-filter:blur(8px);border-radius:12px;padding:10px 12px;box-shadow:0 0 0 1px var(--line-d),0 14px 30px -14px rgb(0 0 0 / .7);display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;align-items:center;font-size:13px;color:var(--text-d2);animation:pingIn .7s var(--ease) both}
 .ping b{color:var(--text-d);font-weight:600;font-size:14px}
 .ping .t{grid-column:2/4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1101,7 +1101,7 @@ function emit(){
   pulses.push({x,y,t,c}); packets.push({x,y,t:t+200,c});
   const feed = $('feed'); const el = document.createElement('div'); el.className = 'ping';
   el.innerHTML = `<span class="dot" style="background:${c}"></span><b>${esc(l.name)}</b><span>${TIER[l.s.tier]} · ${l.s.pts} pts</span><span class="t">${esc(nb[0])} · ${esc(l.msg)}</span>`;
-  feed.prepend(el); while (feed.children.length > 3) feed.lastChild.remove();
+  feed.prepend(el); while (feed.children.length > 2) feed.lastChild.remove();
 }
 function loop(t){ if (mapRun) drawMap(t); requestAnimationFrame(loop); }
 sizeMap(); addEventListener('resize', sizeMap);
