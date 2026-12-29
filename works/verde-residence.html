@@ -127,8 +127,16 @@
     .panel h2 { font-size: 28px; }
     .views { bottom: calc(env(safe-area-inset-bottom, 0px) + 12px); }
     .seg .n { display: none; }
-    .tag, .hint { display: none; }
+    .hint { display: none; }
     .facts { font-size: 11px; }
+    .panel, .views { left: 16px; right: 16px; width: auto; max-width: none; box-sizing: border-box; }
+    .right { flex-direction: row; flex-wrap: wrap; align-items: center; }
+    .tag { order: 1; letter-spacing: 0; padding: 7px 10px; }
+  }
+  @media (max-width: 480px) {
+    .views { display: grid; grid-template-columns: 1fr 1fr; }
+    .tour { justify-content: center; }
+    .panel { bottom: calc(env(safe-area-inset-bottom, 0px) + 122px); }
   }
   @media (prefers-reduced-motion: reduce) {
     .enter, .reveal span, .panel.swap > * { animation: none; }

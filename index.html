@@ -72,8 +72,8 @@ h1,#cardTitle,.logo,.stats dd,.figs dd,.rows .hrs,#sheet nav a{font-stretch:72%;
 .logo i{display:inline-block;width:.42rem;height:.42rem;background:var(--accent);transform:rotate(45deg) translateY(-.15rem)}
 .logo small{font-family:var(--font-sans);font-weight:500;font-size:.75rem;letter-spacing:.08em;color:var(--foreground-muted)}
 .nav{display:none}
-.nav ul{display:flex;gap:4rem}
-.nav a,.hire-link{font-size:1rem;text-transform:uppercase;line-height:.9;transition:color 150ms var(--ease-entrance)}
+.nav ul{display:flex;gap:4rem;width:max-content}
+.nav a,.hire-link{white-space:nowrap;font-size:1rem;text-transform:uppercase;line-height:.9;transition:color 150ms var(--ease-entrance)}
 .nav a:hover,.hire-link:hover{color:var(--accent-ink)}
 .hire-link{display:none;font-weight:700}
 .burger{padding:.5rem;margin-right:-.5rem;display:grid;gap:.3125rem}
@@ -347,7 +347,7 @@ h1 .line{display:block;white-space:nowrap}
         <div class="panel">
           <svg class="corner tr" viewBox="0 0 10.5 10.5"><path d="M0 .5H10V10.5"/></svg><svg class="corner tl" viewBox="0 0 10.5 10.5"><path d="M0 .5H10V10.5"/></svg><svg class="corner bl" viewBox="0 0 10.5 10.5"><path d="M0 .5H10V10.5"/></svg><svg class="corner br" viewBox="0 0 10.5 10.5"><path d="M0 .5H10V10.5"/></svg>
           <p class="eyebrow">Open for</p>
-          <dl class="list"><dt>Virtual assistant for</dt><dd class="niche-line"><span id="niche">Social media management</span></dd><dd class="niche-sub">08 niches · fully remote</dd></dl>
+          <dl class="list"><dt>Virtual assistant for</dt><dd class="niche-line"><span id="niche">Social media management</span></dd><dd class="niche-sub">13 niches · fully remote</dd></dl>
           <p class="live"><i id="liveDot"></i>Taking new clients</p>
           <a href="#" class="latest" data-tour="lead"><span>Latest work</span><b>AI lead follow-up agent for real estate →</b></a>
         </div>
@@ -541,8 +541,8 @@ const EXTRA = {
       <div><dt>OnlineJobs</dt><dd><a href="https://www.onlinejobs.ph/jobseekers/info/4795820" target="_blank" rel="noopener">View profile ↗</a></dd></div>
       <div><dt>Jobstreet</dt><dd><a href="https://ph.jobstreet.com/profiles/niogabriel-staana-h8pxqgtsnp" target="_blank" rel="noopener">View profile ↗</a></dd></div>
     </dl>`},
-  work:{ eyebrow:"work · 05 projects", title:"Selected work", html:`
-    <p class="lead">Websites, content calendars, a 3D listing tour and a full content writing campaign. Works 04 and 05 are speculative projects for fictional brands.</p>
+  work:{ eyebrow:"work · 06 projects", title:"Selected work", html:`
+    <p class="lead">Websites, content calendars, a 3D listing tour, a full content writing campaign and an AI lead agent. Works 01 and 02 are for Insure Estate, a real business. Works 03 to 06 are fictional, made for practice.</p>
     <button type="button" class="work-thumb" data-tour="insure" aria-label="Open the Insure Estate website">
       <img src="works/insure-thumb.webp" alt="Insure Estate website hero: Find the property. Protect what you build. We execute." width="1200" height="750">
       <span class="work-play"><i></i>Open website</span>
@@ -673,7 +673,7 @@ eyebrowEls.forEach(e=>e.textContent="");
 const metaS=[...document.querySelectorAll("#meta li")].map(li=>riser(li,.75,ITEM));
 const panelsS=riser($("#panels"),1.25), actionsS=riser($("#actions"));
 const statNums=[...document.querySelectorAll("#stats .num")]; statNums.forEach(e=>e.textContent=fmt(0,+e.dataset.d));
-const NICHES=["Social media management","Real estate VA","General VA","Digital marketing","Medical VA","Research","AI workflows","Records management"];
+const NICHES=["Social media management","Real estate VA","General VA","Digital marketing","Medical VA","Research","AI workflows","Records management","SEO","Email marketing","Web design","AI apps","Web3 operations"];
 const nicheEl=$("#niche"); nicheEl.textContent="";
 /* focus fade for the hero chrome */
 const chrome=new Spring(1,CLEAR,p=>{
