@@ -73,7 +73,7 @@ em,i{font-style:italic}
 .card ul{padding-left:1.1rem}
 .photo{position:relative;overflow:hidden;background:var(--stone)}
 .photo img{width:100%;height:100%;object-fit:cover}
-.photo figcaption{position:absolute;left:10px;bottom:8px;font:500 11px/1 var(--sans);color:#fff;opacity:.85;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.photo figcaption{position:absolute;left:10px;bottom:8px;font:500 12px/1 var(--sans);color:#fff;opacity:.85;text-shadow:0 1px 3px rgba(0,0,0,.5)}
 .chip{display:inline-block;font:500 12.5px/1 var(--sans);padding:7px 11px;border:1px solid var(--line-strong);border-radius:99px;margin:0 6px 6px 0}
 .dark .chip{border-color:rgba(243,238,229,.35)}
 .btn{display:inline-flex;align-items:center;gap:.6rem;font:600 14px/1 var(--sans);letter-spacing:.02em;padding:15px 22px;border-radius:2px;text-decoration:none;border:1px solid var(--espresso)}
@@ -113,7 +113,7 @@ blockquote.pull{font:400 clamp(1.6rem,2.6vw,2.3rem)/1.2 var(--serif);max-width:2
 .inbox .row:last-child{border-bottom:0}
 .inbox .row b{font-weight:600}
 .inbox .row .pv{color:#8a7d70}
-.inbox .tag{font:600 10.5px/1 var(--sans);letter-spacing:.04em;color:var(--olive);background:#E6E8DA;padding:4px 6px;border-radius:3px;margin-right:6px}
+.inbox .tag{font:600 12px/1 var(--sans);letter-spacing:.04em;color:var(--olive);background:#E6E8DA;padding:4px 6px;border-radius:3px;margin-right:6px}
 .email{max-width:600px;margin:0 auto;background:#FBF8F3;box-shadow:0 30px 80px -40px rgba(42,33,26,.45);border:1px solid rgba(42,33,26,.1)}
 .email .ehead{text-align:center;padding:26px 0 18px;font:400 30px/1 var(--serif);border-bottom:1px solid var(--line)}
 .email .ebody{padding:36px 44px 40px}
@@ -149,7 +149,7 @@ blockquote.pull{font:400 clamp(1.6rem,2.6vw,2.3rem)/1.2 var(--serif);max-width:2
 .phone .who i{width:24px;height:24px;border-radius:50%;background:var(--ivory);color:var(--espresso);display:grid;place-items:center;font:400 14px/1 var(--serif);font-style:normal}
 .phone h5{font:400 clamp(1.05rem,1.4vw,1.35rem)/1.15 var(--serif);text-shadow:0 1px 10px rgba(0,0,0,.35)}
 .sticker{background:#fff;color:#1d1814;border-radius:12px;padding:10px 12px;font:600 12px/1.3 var(--sans);box-shadow:0 6px 20px rgba(0,0,0,.25)}
-.sticker .opts{display:flex;gap:6px;margin-top:8px} .sticker .opts span{flex:1;text-align:center;border:1px solid #e2dbd2;border-radius:8px;padding:7px 4px;font-weight:600}
+.sticker .opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px} .sticker .opts span{flex:1;text-align:center;border:1px solid #e2dbd2;border-radius:8px;padding:7px 4px;font-weight:600}
 .sticker .slider{height:6px;border-radius:3px;background:linear-gradient(90deg,#E8D9D3,#C9A39A);margin-top:10px;position:relative} .sticker .slider b{position:absolute;left:62%;top:-9px;font-size:18px}
 
 /* table */
@@ -771,7 +771,7 @@ table.cal td:first-child{font:400 1.5rem/1 var(--serif)}
 .capcard{display:grid;grid-template-rows:auto 1fr;background:#FBF8F3;border:1px solid var(--line)}
 .capcard .body{padding:18px 18px 20px;font-size:14.5px;line-height:1.55}
 .capcard .body p{margin-bottom:8px}
-.capcard .k{font:600 11.5px/1 var(--sans);letter-spacing:.03em;color:var(--olive);display:block;margin-bottom:3px}
+.capcard .k{font:600 12.5px/1 var(--sans);letter-spacing:.03em;color:var(--olive);display:block;margin-bottom:3px}
 .tags{color:#7a6550;font-size:13px}
 .cmeta{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem;margin-bottom:1rem}
 @media (max-width:980px){.cmeta{grid-template-columns:1fr 1fr}}
@@ -786,18 +786,18 @@ table.cal td:first-child{font:400 1.5rem/1 var(--serif)}
 .igicons{display:flex;gap:14px;padding:10px 14px 0;color:var(--espresso)}
 .igicons svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6}
 .igicons .bm{margin-left:auto}
-.strip{grid-template-columns:repeat(7,minmax(160px,1fr));container-type:inline-size}
-.slide{padding:1.15cqi}
-.slide .sn{font-size:max(10px,.66cqi)}
+.strip{grid-template-columns:repeat(7,minmax(215px,1fr));container-type:inline-size}
+.slide{padding:max(14px,1.15cqi)}
+.slide .sn{font-size:max(12px,.66cqi)}
 .slide h4{font-size:max(17px,1.5cqi)}
-.slide p{font-size:max(11px,.86cqi)}
+.slide p{font-size:max(13px,.86cqi)}
 .slide .big{font-size:max(22px,2.05cqi)}
-.slide.img .in{padding:1.15cqi}
+.slide.img .in{padding:max(14px,1.15cqi)}
 .phone h5{background:rgba(251,248,243,.94);color:#2a211a;padding:.5em .65em;border-radius:6px;text-shadow:none;align-self:flex-start}
 .reel{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
 .reel .phone{border-radius:14px}
 .reel .phone h5{font-size:.85rem}
-.reel .t{position:absolute;top:10px;left:10px;z-index:2;font:600 10.5px/1 var(--sans);background:rgba(0,0,0,.45);padding:4px 6px;border-radius:4px}
+.reel .t{position:absolute;top:10px;left:10px;z-index:2;font:600 12px/1 var(--sans);background:rgba(0,0,0,.6);padding:4px 6px;border-radius:4px}
 @media (max-width:980px){.reel{grid-template-columns:repeat(3,1fr)}}
 details summary{list-style:none}details summary::-webkit-details-marker{display:none}
 
@@ -1007,19 +1007,19 @@ details summary{list-style:none}details summary::-webkit-details-marker{display:
     <div>
       <p class="label">Story sequence 2 · Behind the brand</p>
       <div class="cols c4" style="margin-top:1rem;gap:10px">
-        <div><div class="phone"><img src="https://images.unsplash.com/photo-1501618669935-18b6ecb13d6d?w=400&q=80&auto=format&fit=crop" alt="" loading="lazy"><div class="in"><div><div class="bars"><i class="on"></i><i></i><i></i><i></i></div></div><h5 style="font-size:1rem">Every scent starts here.</h5><div class="sticker" style="font-size:10.5px">Question<br><span style="font-weight:400">What moment would you bottle?</span></div></div></div><p class="frame-note"><b>1.</b> Notebook. Question sticker.</p></div>
+        <div><div class="phone"><img src="https://images.unsplash.com/photo-1501618669935-18b6ecb13d6d?w=400&q=80&auto=format&fit=crop" alt="" loading="lazy"><div class="in"><div><div class="bars"><i class="on"></i><i></i><i></i><i></i></div></div><h5 style="font-size:1rem">Every scent starts here.</h5><div class="sticker" style="font-size:12px">Question<br><span style="font-weight:400">What moment would you bottle?</span></div></div></div><p class="frame-note"><b>1.</b> Notebook. Question sticker.</p></div>
         <div><div class="phone"><img src="https://images.unsplash.com/photo-1652164055648-102e8719ae05?w=400&q=80&auto=format&fit=crop" alt="" loading="lazy"><div class="in"><div><div class="bars"><i class="on"></i><i class="on"></i><i></i><i></i></div></div><h5 style="font-size:1rem">Velvet Bloom began with peonies by a window.</h5><span></span></div></div><p class="frame-note"><b>2.</b> Peonies in a vase. No sticker, let it breathe.</p></div>
-        <div><div class="phone"><img src="https://images.unsplash.com/photo-1612100616857-c056b93628b4?w=400&q=80&auto=format&fit=crop" alt="" loading="lazy"><div class="in"><div><div class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div><h5 style="font-size:1rem">Then we chose notes to match.</h5><div class="sticker" style="font-size:10.5px">Quiz · which do you smell first?<div class="opts"><span>Pear</span><span>Rose</span></div></div></div></div><p class="frame-note"><b>3.</b> Pear. Quiz sticker.</p></div>
-        <div><div class="phone"><img src="https://images.unsplash.com/photo-1668127039852-0e7c8b3a1601?w=400&q=80&auto=format&fit=crop" alt="" loading="lazy"><div class="in"><div><div class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div><h5 style="font-size:1rem">The story is printed inside every box.</h5><div class="sticker" style="text-align:center;font-size:10.5px">🔗 Read the stories</div></div></div><p class="frame-note"><b>4.</b> Gift box. Link sticker.</p></div>
+        <div><div class="phone"><img src="https://images.unsplash.com/photo-1612100616857-c056b93628b4?w=400&q=80&auto=format&fit=crop" alt="" loading="lazy"><div class="in"><div><div class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div><h5 style="font-size:1rem">Then we chose notes to match.</h5><div class="sticker" style="font-size:12px">Quiz · which do you smell first?<div class="opts"><span>Pear</span><span>Rose</span></div></div></div></div><p class="frame-note"><b>3.</b> Pear. Quiz sticker.</p></div>
+        <div><div class="phone"><img src="https://images.unsplash.com/photo-1668127039852-0e7c8b3a1601?w=400&q=80&auto=format&fit=crop" alt="" loading="lazy"><div class="in"><div><div class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div><h5 style="font-size:1rem">The story is printed inside every box.</h5><div class="sticker" style="text-align:center;font-size:12px">🔗 Read the stories</div></div></div><p class="frame-note"><b>4.</b> Gift box. Link sticker.</p></div>
       </div>
     </div>
     <div>
       <p class="label">Story sequence 3 · Introducing Velvet Bloom</p>
       <div class="cols c4" style="margin-top:1rem;gap:10px">
-        <div><div class="phone"><img src="https://images.unsplash.com/photo-1733660227163-01bc46e0d7d7?w=400&q=80&auto=format&fit=crop" alt="" loading="lazy"><div class="in"><div><div class="bars"><i class="on"></i><i></i><i></i><i></i></div></div><h5 style="font-size:1rem">Meet Velvet Bloom.</h5><div class="sticker" style="font-size:10.5px">How much do you love florals?<div class="slider"><b>🌹</b></div></div></div></div><p class="frame-note"><b>1.</b> Hero bottle. Emoji slider.</p></div>
+        <div><div class="phone"><img src="https://images.unsplash.com/photo-1733660227163-01bc46e0d7d7?w=400&q=80&auto=format&fit=crop" alt="" loading="lazy"><div class="in"><div><div class="bars"><i class="on"></i><i></i><i></i><i></i></div></div><h5 style="font-size:1rem">Meet Velvet Bloom.</h5><div class="sticker" style="font-size:12px">How much do you love florals?<div class="slider"><b>🌹</b></div></div></div></div><p class="frame-note"><b>1.</b> Hero bottle. Emoji slider.</p></div>
         <div><div class="phone"><img src="https://images.unsplash.com/photo-1760789369196-7ab460403974?w=400&q=80&auto=format&fit=crop" alt="" loading="lazy"><div class="in"><div><div class="bars"><i class="on"></i><i class="on"></i><i></i><i></i></div></div><h5 style="font-size:1rem">Pear → rose &amp; jasmine → sandalwood.</h5><span></span></div></div><p class="frame-note"><b>2.</b> Rose macro. Notes as text.</p></div>
-        <div><div class="phone"><img src="https://images.unsplash.com/photo-1778434505630-2ddcd46d33d5?w=400&q=80&auto=format&fit=crop" alt="" loading="lazy"><div class="in"><div><div class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div><h5 style="font-size:1rem">Where would you wear it first?</h5><div class="sticker" style="font-size:10.5px">Poll<div class="opts"><span>Brunch</span><span>A wedding</span></div></div></div></div><p class="frame-note"><b>3.</b> Peony. Poll sticker.</p></div>
-        <div><div class="phone"><img src="https://images.unsplash.com/photo-1571206508927-2ef3026ada5d?w=400&q=80&auto=format&fit=crop" alt="" loading="lazy"><div class="in"><div><div class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div><h5 style="font-size:1rem">Try it at home first.</h5><div class="sticker" style="text-align:center;font-size:10.5px">🔗 Discover Velvet Bloom</div></div></div><p class="frame-note"><b>4.</b> Story Set. Link sticker.</p></div>
+        <div><div class="phone"><img src="https://images.unsplash.com/photo-1778434505630-2ddcd46d33d5?w=400&q=80&auto=format&fit=crop" alt="" loading="lazy"><div class="in"><div><div class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div><h5 style="font-size:1rem">Where would you wear it first?</h5><div class="sticker" style="font-size:12px">Poll<div class="opts"><span>Brunch</span><span>A wedding</span></div></div></div></div><p class="frame-note"><b>3.</b> Peony. Poll sticker.</p></div>
+        <div><div class="phone"><img src="https://images.unsplash.com/photo-1571206508927-2ef3026ada5d?w=400&q=80&auto=format&fit=crop" alt="" loading="lazy"><div class="in"><div><div class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div><h5 style="font-size:1rem">Try it at home first.</h5><div class="sticker" style="text-align:center;font-size:12px">🔗 Discover Velvet Bloom</div></div></div><p class="frame-note"><b>4.</b> Story Set. Link sticker.</p></div>
       </div>
     </div>
   </div>

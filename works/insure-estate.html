@@ -198,6 +198,7 @@
   #world { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
   .flight-head { position: absolute; z-index: 3; top: clamp(84px, 12vh, 120px); left: 0; right: 0; pointer-events: none; transition: opacity .6s, transform .8s cubic-bezier(.2,.8,.2,1); }
   .flying .flight-head { opacity: 0; transform: translateY(-24px); }
+  .flight-head h2 { width: fit-content; }
   .flight-head p { margin: 14px 0 0; color: var(--stone); max-width: 40ch; }
   .rail { position: absolute; z-index: 4; right: var(--gr); top: 50%; transform: translateY(-50%); display: grid; gap: 4px; }
   .rail button { display: flex; align-items: center; justify-content: flex-end; gap: 12px; font-family: var(--mono); font-size: 12.5px; color: var(--stone); padding: 6px 0; transition: color .3s; }
@@ -218,7 +219,7 @@
   .card h4 { font-family: var(--serif); font-weight: 400; font-size: 25px; line-height: 1.02; margin: 0; }
   .card .where { font-size: 13px; color: var(--stone); margin-top: 3px; }
   .card .price { font-weight: 400; font-variation-settings: "opsz" 48, "wdth" 85; font-size: 22px; letter-spacing: -0.01em; color: var(--gold-hi); margin-top: 6px; line-height: 1.1; }
-  .card .note { display: block; font-family: var(--mono); font-size: 11px; color: var(--stone); margin-top: 2px; }
+  .card .note { display: block; font-family: var(--mono); font-size: 12.5px; color: var(--stone); margin-top: 2px; }
   .card ul { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 5px; }
   .card li { font-size: 12px; border: 1px solid var(--line-2); border-radius: 999px; padding: 4px 11px; }
   .flight.static .flight-stage { height: auto; overflow: visible; padding-block: 100px 40px; }
@@ -729,11 +730,18 @@ else {
   });
   const labels = REG.map((r) => { const el = document.createElement("div"); el.className = "plabel"; el.textContent = r.name + (r.hq ? " · HQ" : ""); document.getElementById("labels").appendChild(el); return el; });
 
+  const headText = [...stage.querySelectorAll(".flight-head h2, .flight-head p")], rail = document.getElementById("rail"), topBar = [...document.querySelector("header.top").children], spotOf = REG.map(() => 0);
+
   // the flight path: overview, five regions north to south, then a wide farewell
   const center = new THREE.Vector3(0, 0, .2);
   const keys = [{ pos: new THREE.Vector3(.4, 7.6, 6.4), look: center.clone() }];
   for (const r of REG) keys.push({ pos: r.p.clone().add(new THREE.Vector3(1.7, 1.75, 2.5)), look: r.p.clone().add(new THREE.Vector3(0, .25, 0)) });
   keys.push({ pos: new THREE.Vector3(3.2, 5.2, 7.4), look: new THREE.Vector3(-.2, 0, 1.2) });
+  if (innerWidth <= 900) { // narrow screens: center the first and last views on the regions
+    const cx = REG.reduce((s, r) => s + r.p.x, 0) / REG.length;
+    keys[0] = { pos: new THREE.Vector3(cx + .4, 7.6, 5.2), look: new THREE.Vector3(cx, 0, -1) };
+    keys[keys.length - 1] = { pos: new THREE.Vector3(cx + 2.4, 6.4, 6.4), look: new THREE.Vector3(cx, 0, -.8) };
+  }
   const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
   let progress = 0, active = -1, pulseAt = 0, visible = false, ptrX = 0, ptrY = 0;
   addEventListener("pointermove", (e) => { ptrX = e.clientX / innerWidth - .5; ptrY = e.clientY / innerHeight - .5; });
@@ -777,11 +785,19 @@ else {
     });
     renderer.render(scene, camera);
     const w = stage.clientWidth, h = stage.clientHeight;
-    REG.forEach((r, k) => {
-      v.copy(r.p); v.y += .28 + beacons[k].k * 1.05; v.project(camera);
+    // labels step aside for the heading, the listing card, the region buttons and each other
+    const sr = stage.getBoundingClientRect(), taken = [...(active >= 0 ? [stops[active]] : headText), rail, ...topBar].map((el) => { const q = el.getBoundingClientRect(); return [q.left - sr.left, q.top - sr.top, q.right - sr.left, q.bottom - sr.top]; });
+    const size = labels.map((el) => [el.offsetWidth, el.offsetHeight]);
+    REG.map((r, k) => k).sort((a, b) => (b === active) - (a === active)).forEach((k) => {
+      v.copy(REG[k].p); v.y += .28 + beacons[k].k * 1.05; v.project(camera);
       const el = labels[k], off = v.z > 1 || Math.abs(v.x) > 1.05 || Math.abs(v.y) > 1.05;
-      el.style.opacity = off ? 0 : 1; el.classList.toggle("on", k === active);
-      el.style.transform = `translate(${((v.x + 1) / 2) * w}px, ${((1 - v.y) / 2) * h}px) translate(-50%, -140%)`;
+      const x = ((v.x + 1) / 2) * w, y = ((1 - v.y) / 2) * h, [lw, lh] = size[k];
+      const spots = [[x - lw / 2, y - lh * 1.4], [x + 14, y - lh / 2], [x - lw - 14, y - lh / 2], [x - lw / 2, y + lh * .4]];
+      const free = ([l, t]) => l >= 4 && l + lw <= w - 4 && t >= 4 && !taken.some((q) => l < q[2] + 4 && l + lw > q[0] - 4 && t < q[3] + 4 && t + lh > q[1] - 4);
+      const last = spotOf[k], pick = off ? -1 : [last, 0, 1, 2, 3].find((n) => n >= 0 && free(spots[n])) ?? -1;
+      el.classList.toggle("on", k === active); el.style.opacity = pick < 0 ? 0 : 1;
+      const [l, t] = spots[pick < 0 ? Math.max(0, last) : pick]; el.style.transform = `translate(${l}px, ${t}px)`;
+      spotOf[k] = pick; if (pick >= 0) taken.push([l, t, l + lw, t + lh]);
     });
   });
 }
