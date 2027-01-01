@@ -583,6 +583,7 @@ const ACH=[
   {id:'grad',img:'assets/portrait.jpg',t:'Graduation · Cum Laude',k:'Ateneo de Zamboanga University · May 2025',d:['Bachelor of Secondary Education, Major in Physical Education. Cum Laude, Dean’s Lister 2021–2025 and Best in Research Award.','Licensed Professional Teacher since September 2025 with a LET rating of 88.20%.']}
 ];
 const WORKS=[
+  {id:'leadstone',t:'Leadstone bookkeeping app',d:'One place for the books of many businesses, with a 3D core that shows where each peso went',tag:'AI app builder',img:GH+'works/leadstone-thumb.webp',src:'works/leadstone/'},
   {id:'clinic',t:'Lorikeet Lane booking app',d:'Booking app and front desk for a dental clinic, with an AI assistant and a 3D diary',tag:'AI app builder',img:GH+'works/lorikeet-thumb.webp',url:'https://lorikeet-lane.vercel.app/'},
   {id:'lead',t:'Larkspur Lane lead agent',d:'AI agent that scores real estate leads, matches homes and drafts replies in English or Spanish, with the n8n workflow',tag:'AI workflows',img:GH+'works/lead-thumb.webp',src:'works/lead-follow-up-agent.html'},
   {id:'elan',t:'Maison Élan',d:'Brand voice and marketing copy for a luxury fragrance brand, as a full case study',tag:'Content writing',img:'https://images.unsplash.com/photo-1733660227163-01bc46e0d7d7?w=640&h=400&q=75&auto=format&fit=crop',src:'works/maison-elan.html'},
@@ -642,7 +643,7 @@ document.getElementById('closeAllBtn').onclick=()=>Object.keys(open).forEach(clo
 function openApp(id,opt){
   if(id==='resume'){ const el=makeWin('resume','resume','Résumé — Niño Gabriel Sta. Ana',document.getElementById('t-resume').innerHTML); wireResume(el); return el; }
   if(id==='awards'){ const el=makeWin('awards','awards','Achievements',`<div class="gal">${ACH.map(a=>`<button class="shot" data-ach="${a.id}"><span class="ph${a.medal?' medal':''}"><img src="${a.img}" alt=""></span><div><b>${a.t}</b><span>${a.k}</span></div></button>`).join('')}</div>`); return el; }
-  if(id==='samples') return makeWin('samples','samples','Work samples',`<div class="finder">${WORKS.map(k=>`<button class="card" data-work="${k.id}"><img src="${k.img}" alt="" loading="lazy"><div><small>${k.tag}</small><b>${k.t}</b><span>${k.d}</span></div></button>`).join('')}</div><p class="foot">Insure Estate is a real business. Lorikeet Lane, Larkspur Lane, Maison Élan, Verde Residence and Tasa &amp; Tide are fictional, made for practice.</p>`);
+  if(id==='samples') return makeWin('samples','samples','Work samples',`<div class="finder">${WORKS.map(k=>`<button class="card" data-work="${k.id}"><img src="${k.img}" alt="" loading="lazy"><div><small>${k.tag}</small><b>${k.t}</b><span>${k.d}</span></div></button>`).join('')}</div><p class="foot">Insure Estate is a real business. Leadstone, Lorikeet Lane, Larkspur Lane, Maison Élan, Verde Residence and Tasa &amp; Tide are fictional, made for practice.</p>`);
   if(id==='portfolio') return browser('portfolio','portfolio','Portfolio',GH,'gabtheineffable.github.io');
   if(id==='time'){ const el=makeWin('time','time','Availability',availHTML()); tickAvail(el); return el; }
   if(id==='mail'){ const el=makeWin('mail','mail','New message',document.getElementById('t-mail').innerHTML); wireMail(el); return el; }
