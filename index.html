@@ -349,7 +349,7 @@ h1 .line{display:block;white-space:nowrap}
           <p class="eyebrow">Open for</p>
           <dl class="list"><dt>Virtual assistant for</dt><dd class="niche-line"><span id="niche">Social media management</span></dd><dd class="niche-sub">13 niches · fully remote</dd></dl>
           <p class="live"><i id="liveDot"></i>Taking new clients</p>
-          <a href="#" class="latest" data-tour="lead"><span>Latest work</span><b>AI lead follow-up agent for real estate →</b></a>
+          <a href="#" class="latest" data-tour="clinic"><span>Latest work</span><b>AI booking app for a dental clinic →</b></a>
         </div>
         <div class="panel">
           <svg class="corner tr" viewBox="0 0 10.5 10.5"><path d="M0 .5H10V10.5"/></svg><svg class="corner tl" viewBox="0 0 10.5 10.5"><path d="M0 .5H10V10.5"/></svg><svg class="corner bl" viewBox="0 0 10.5 10.5"><path d="M0 .5H10V10.5"/></svg><svg class="corner br" viewBox="0 0 10.5 10.5"><path d="M0 .5H10V10.5"/></svg>
@@ -442,14 +442,14 @@ const SPOTS = [
       <div><dt><s>02</s>Real estate VA</dt><dd>Listing upkeep, lead follow-up, appointment setting and client coordination.<br><a href="#" class="see" data-tour="lead">See sample: AI lead follow-up agent →</a><br><a href="#" class="see" data-open="work">See samples: Insure Estate website, Verde 3D tour →</a></dd></div>
       <div><dt><s>03</s>General VA</dt><dd>Inbox and calendar management, data entry and day-to-day admin.</dd></div>
       <div><dt><s>04</s>Digital marketing</dt><dd>Campaign support, content writing and growing brand presence online.<br><a href="#" class="see" data-tour="elan">See sample: Maison Élan content writing case study →</a><br><a href="#" class="see" data-open="work">See sample: Insure Estate website →</a></dd></div>
-      <div><dt><s>05</s>Medical VA</dt><dd>Appointment scheduling, patient communication and confidential records.</dd></div>
+      <div><dt><s>05</s>Medical VA</dt><dd>Appointment scheduling, patient communication and confidential records.<br><a href="#" class="see" data-tour="clinic">See sample: dental clinic booking app →</a></dd></div>
       <div><dt><s>06</s>Research</dt><dd>Multi-source research turned into clear reports and summaries.</dd></div>
       <div><dt><s>07</s>AI workflows</dt><dd>ChatGPT and Claude for drafting, research and automating routine tasks, plus n8n agents that run on their own.<br><a href="#" class="see" data-tour="lead">See sample: AI lead follow-up agent →</a></dd></div>
       <div><dt><s>08</s>Records management</dt><dd>Document logging, routing and audit-ready filing, from hands-on government records work.</dd></div>
       <div><dt><s>09</s>SEO specialist</dt><dd>Keyword research, on-page fixes, search-friendly blog posts and monthly ranking reports. Trained through DICT SPARK, where my capstone was an AI-driven SEO strategy.</dd></div>
       <div><dt><s>10</s>Email marketing specialist</dt><dd>Welcome and follow-up sequences, newsletters, list cleanup and campaign reports.<br><a href="#" class="see" data-tour="lead">See sample: automated follow-up emails in the lead agent →</a></dd></div>
       <div><dt><s>11</s>Web designer</dt><dd>Landing pages and small business websites that load fast, work on phones and are easy to update.<br><a href="#" class="see" data-tour="insure">See sample: Insure Estate website →</a><br><a href="https://ngsva-desk.vercel.app/" class="see" target="_blank" rel="noopener">See sample: my 3D work-from-home desk ↗</a></dd></div>
-      <div><dt><s>12</s>AI app builder</dt><dd>Working tools powered by AI: lead agents, admin dashboards, chatbots and n8n automations, built around how your team works.<br><a href="#" class="see" data-tour="lead">See sample: AI lead follow-up agent →</a></dd></div>
+      <div><dt><s>12</s>AI app builder</dt><dd>Working tools powered by AI: lead agents, admin dashboards, chatbots and n8n automations, built around how your team works.<br><a href="#" class="see" data-tour="clinic">See sample: AI booking app and staff dashboard →</a><br><a href="#" class="see" data-tour="lead">See sample: AI lead follow-up agent →</a></dd></div>
       <div><dt><s>13</s>Web3 operations VA</dt><dd>Day-to-day support for crypto and Web3 teams: scheduling, docs, Discord and Telegram upkeep, research and task tracking.</dd></div>
     </dl>
     <ul class="chips" aria-label="Tools"><li>Google Workspace</li><li>Microsoft suite</li><li>Canva</li><li>n8n</li><li>Zapier</li><li>Notion</li><li>Slack</li><li>Claude Code</li></ul>
@@ -543,8 +543,8 @@ const EXTRA = {
       <div><dt>OnlineJobs</dt><dd><a href="https://www.onlinejobs.ph/jobseekers/info/4795820" target="_blank" rel="noopener">View profile ↗</a></dd></div>
       <div><dt>Jobstreet</dt><dd><a href="https://ph.jobstreet.com/profiles/niogabriel-staana-h8pxqgtsnp" target="_blank" rel="noopener">View profile ↗</a></dd></div>
     </dl>`},
-  work:{ eyebrow:"work · 06 projects", title:"Selected work", html:`
-    <p class="lead">Websites, content calendars, a 3D listing tour, a full content writing campaign and an AI lead agent. Works 01 and 02 are for Insure Estate, a real business. Works 03 to 06 are fictional, made for practice.</p>
+  work:{ eyebrow:"work · 07 projects", title:"Selected work", html:`
+    <p class="lead">Websites, content calendars, a 3D listing tour, a full content writing campaign, an AI lead agent and a clinic booking app. Works 01 and 02 are for Insure Estate, a real business. Works 03 to 07 are fictional, made for practice.</p>
     <button type="button" class="work-thumb" data-tour="insure" aria-label="Open the Insure Estate website">
       <img src="works/insure-thumb.webp" alt="Insure Estate website hero: Find the property. Protect what you build. We execute." width="1200" height="750">
       <span class="work-play"><i></i>Open website</span>
@@ -592,7 +592,15 @@ const EXTRA = {
     <dl class="rows wide">
       <div><dt><s>06</s>Real estate VA · AI workflows · lead follow-up agent · Larkspur Lane Realty</dt><dd>An AI agent for a fictional Austin brokerage. It catches inquiries from the website, Facebook and Zillow, reads each message in English or Spanish, scores the buyer hot, warm or cold, matches homes, offers open showing times and drafts the reply for a person to approve, then follows up. Includes a working lead desk, live charts, the n8n workflow, a Google Sheets CRM and accuracy tests on 75 sample messages.</dd></div>
     </dl>
-    <ul class="chips" aria-label="Agent features"><li>n8n · Gemini · Gmail · Sheets · Calendar</li><li>English &amp; Spanish</li><li>Lead scoring</li><li>Follow-up sequence</li><li>Tested on 75 messages</li></ul>`},
+    <ul class="chips" aria-label="Agent features"><li>n8n · Gemini · Gmail · Sheets · Calendar</li><li>English &amp; Spanish</li><li>Lead scoring</li><li>Follow-up sequence</li><li>Tested on 75 messages</li></ul>
+    <button type="button" class="work-thumb" data-tour="clinic" aria-label="Open the Lorikeet Lane Dental booking app">
+      <img src="works/lorikeet-thumb.webp" alt="Lorikeet Lane Dental booking app: a front desk where each tooth in a 3D model is a half-hour appointment, next to the patient's phone" width="1200" height="750" loading="lazy">
+      <span class="work-play"><i></i>Open the app</span>
+    </button>
+    <dl class="rows wide">
+      <div><dt><s>07</s>AI app builder · booking app and front desk · Lorikeet Lane Dental</dt><dd>A booking app for a fictional dental clinic, with the patient's phone and the front desk side by side. Patients book, move or cancel a visit and ask an AI assistant for times, prices and hours. It gives no medical advice and passes health questions to the front desk. Staff run the day from a 3D diary, with a weekly view, client notes, simple reports and message drafts a person approves. It can be installed on a phone.</dd></div>
+    </dl>
+    <ul class="chips" aria-label="App features"><li>Patient app &amp; staff dashboard</li><li>AI assistant</li><li>3D diary</li><li>Message drafts to approve</li><li>Installs on phones</li></ul>`},
 };
 SPOTS.forEach((s,i)=>{ s.n=String(i+1).padStart(2,"0"); s.u=s.px[0]/IMG_W; s.v=1-s.px[1]/IMG_H; });
 
@@ -987,7 +995,8 @@ const WORKS={ insure:{src:"works/insure-estate.html",n:"01",label:"Insure Estate
   verde:{src:"works/verde-residence.html",n:"03",label:"Verde Residence · interactive 3D listing tour",title:"Verde Residence interactive 3D tour"},
   coffee:{src:"works/coffee-content-calendar.html",n:"04",label:"Tasa & Tide Coffee Co. · 7-day content calendar",title:"Tasa & Tide 7-day content calendar"},
   elan:{src:"works/maison-elan.html",n:"05",label:"Maison Élan · content writing case study",title:"Maison Élan content writing case study"},
-  lead:{src:"works/lead-follow-up-agent.html",n:"06",label:"Larkspur Lane · AI lead follow-up agent",title:"Larkspur Lane AI lead follow-up agent"} };
+  lead:{src:"works/lead-follow-up-agent.html",n:"06",label:"Larkspur Lane · AI lead follow-up agent",title:"Larkspur Lane AI lead follow-up agent"},
+  clinic:{src:"https://lorikeet-lane.vercel.app/",n:"07",label:"Lorikeet Lane Dental · AI booking app",title:"Lorikeet Lane Dental booking app"} };
 let tourKey=null;
 function openTour(key="insure"){ const w=WORKS[key]||WORKS.insure;
   if(tourKey!==key){ tourKey=key; tourFrame.src=w.src; tourFrame.title=w.title; tourWrap.setAttribute("aria-label",w.title); $("#tourLabel").innerHTML=`<b>Work ${w.n}</b>${w.label}`; }
